@@ -11,6 +11,7 @@ import dataRoutes from './routes/data.js';
 import actionRoutes from './routes/actions.js';
 import collectionRoutes from './routes/collections.js';
 import dashboardRoutes from './routes/dashboard.js';
+import aboutUsRoutes from './routes/aboutus.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -93,6 +94,7 @@ export function createApp({ store, models, User, engine, secret, options = {} })
   });
   if (options.corsOrigin) app.use('/api', cors({ origin: options.corsOrigin.split(',').map(s => s.trim()) }));   // only for local development of a separate dashboard
   app.use('/api/collection', express.json({ limit: '4mb' }));     // the admin's lists can hold photos, so they may be larger
+  app.use('/api/admin/about-us', express.json({ limit: '4mb' }));
   app.use(express.json({ limit: '100kb' }));                       // everything else is small
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
@@ -101,6 +103,8 @@ export function createApp({ store, models, User, engine, secret, options = {} })
   actionRoutes(app, ctx);
   collectionRoutes(app, ctx);
   dashboardRoutes(app, ctx);
+  console.log('Registering About Us routes now!');
+  aboutUsRoutes(app, ctx);
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
   // the React dashboard, once built with: npm run build (in the dashboard folder) and copied to ./dashboard

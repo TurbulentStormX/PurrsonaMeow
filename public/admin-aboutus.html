@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purrsona Meow - Edit About Us</title>
+
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="admin-design.css">
+
+  <style>
+    .about-editor-page {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .editor-card {
+      background: #FFFDF9;
+      border: 1px solid #EADFD2;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .editor-card h2 {
+      color: #5C5048;
+      margin-top: 0;
+    }
+
+    .editor-field {
+      margin: 18px 0;
+    }
+
+    .editor-field label {
+      display: block;
+      color: #5C5048;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .editor-field input,
+    .editor-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #DCCFC2;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #5C5048;
+      background: white;
+    }
+
+    .editor-field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .editor-section {
+      border: 1px solid #EADFD2;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+      background: #FFFEFC;
+    }
+
+    .editor-section h3 {
+      color: #856B5B;
+      margin-top: 0;
+    }
+
+    .editor-button {
+      background: #85B09A;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .editor-button:hover {
+      opacity: 0.88;
+    }
+
+    .editor-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .editor-message {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .editor-message.error {
+      color: #B34B42;
+    }
+
+    .editor-message.success {
+      color: #4E8969;
+    }
+
+    .editor-hint {
+      color: #8B7C70;
+      font-size: 13px;
+    }
+
+    #galleryPreview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .gallery-preview-item {
+      position: relative;
+      background: #FFFEFC;
+      border: 1px solid #EADFD2;
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .gallery-preview-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .gallery-preview-item button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      border: none;
+      border-radius: 7px;
+      background: #C38D9E;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Two-column editor with a sticky live preview */
+    .about-editor-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .editor-panel {
+      min-width: 0;
+    }
+
+    .live-preview-panel {
+      position: sticky;
+      top: 18px;
+      min-width: 0;
+      background: #FFFDF9;
+      border: 1px solid #EADFD2;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 5px 18px rgba(92, 80, 72, 0.06);
+    }
+
+    .preview-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-heading h2 {
+      margin: 0 0 5px;
+      color: #5C5048;
+      font-size: 20px;
+    }
+
+    .preview-heading p {
+      margin: 0;
+      color: #8B7C70;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .preview-live-label {
+      flex: 0 0 auto;
+      border-radius: 20px;
+      padding: 6px 9px;
+      background: #E7F1EA;
+      color: #4E8969;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .preview-frame-wrap {
+      overflow: hidden;
+      border: 1px solid #EADFD2;
+      border-radius: 9px;
+      background: #FFF9F2;
+    }
+
+    #aboutUsLivePreview {
+      display: block;
+      width: 100%;
+      height: 780px;
+      border: 0;
+      background: #FFF9F2;
+    }
+
+    .editor-field input:focus,
+    .editor-field textarea:focus {
+      outline: 2px solid rgba(133, 176, 154, 0.35);
+      border-color: #85B09A;
+    }
+
+    @media (max-width: 1100px) {
+      .about-editor-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .live-preview-panel {
+        position: static;
+      }
+
+      #aboutUsLivePreview {
+        height: 700px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .editor-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <div class="layout">
+    <nav id="side-nav" class="side-nav"></nav>
+
+    <main class="about-editor-page">
+      <div class="about-editor-workspace">
+        <div class="editor-panel">
+
+          <div class="editor-card">
+            <h1>Admin: Edit About Us</h1>
+            <p>Manage the information displayed on the public About Us page.</p>
+          </div>
+
+          
+<div class="editor-card">
+  <h2>Hero Section Settings</h2>
+  <p>Edit the main banner at the top of your public About Us page.</p>
+
+  <div class="editor-field">
+    <label for="heroEyebrow">Small Heading</label>
+    <input
+      type="text"
+      id="heroEyebrow"
+      maxlength="80"
+      placeholder="A LITTLE PLACE FULL OF LOVE"
+    >
+  </div>
+
+  <div class="editor-field">
+    <label for="pageTitle">Main Page Heading</label>
+    <input
+      type="text"
+      id="pageTitle"
+      maxlength="80"
+      placeholder="About Us"
+    >
+  </div>
+
+  <div class="editor-field">
+    <label for="heroSubtitle">Subtitle</label>
+    <input
+      type="text"
+      id="heroSubtitle"
+      maxlength="150"
+      placeholder="Sipping Happiness, Purrfectly Brewed."
+    >
+  </div>
+
+  <div class="editor-field">
+    <label for="heroDecoration">Decorative Text / Emoji</label>
+    <input
+      type="text"
+      id="heroDecoration"
+      maxlength="40"
+      placeholder="♡ 🐾 ♡"
+    >
+  </div>
+</div>
+
+          <div class="editor-card">
+            <h2>About Us Sections</h2>
+            <p>Edit the headings, descriptions and images for each section.</p>
+
+            <div id="sectionsContainer">
+              <p>Loading About Us content...</p>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h2>Social Media Links</h2>
+            <p>Update the links displayed on the public About Us page.</p>
+
+            <div class="editor-field">
+              <label for="instagramLink">Instagram URL</label>
+              <input type="url" id="instagramLink"
+                placeholder="https://www.instagram.com/">
+            </div>
+
+            <div class="editor-field">
+              <label for="xLink">X (Twitter) URL</label>
+              <input type="url" id="xLink"
+                placeholder="https://x.com/">
+            </div>
+
+            <div class="editor-field">
+              <label for="youtubeLink">YouTube URL</label>
+              <input type="url" id="youtubeLink"
+                placeholder="https://www.youtube.com/">
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h2>Cat Gallery</h2>
+            <p>Upload pictures of the cats to display in the public About Us gallery.</p>
+
+            <div class="editor-field">
+              <label for="galleryUpload">Choose Cat Pictures</label>
+              <input
+                type="file"
+                id="galleryUpload"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+              >
+              <p class="editor-hint">You can upload up to 12 pictures.</p>
+            </div>
+
+            <div id="galleryPreview"></div>
+          </div>
+
+          <div class="editor-card">
+            <h2>Save Changes</h2>
+            <p>Save your changes to update the public About Us page.</p>
+
+            <button type="button" class="editor-button" id="saveAboutUs">
+              Save Changes
+            </button>
+
+            <p id="editorMessage" class="editor-message"></p>
+          </div>
+
+        </div>
+
+        <aside class="live-preview-panel">
+          <div class="preview-heading">
+            <div>
+              <h2>Live Page Preview</h2>
+              <p>Changes appear here as you edit. They are not published until you save.</p>
+            </div>
+            <span class="preview-live-label">LIVE PREVIEW</span>
+          </div>
+
+          <div class="preview-frame-wrap">
+            <iframe
+              id="aboutUsLivePreview"
+              title="Live preview of the public About Us page"
+              loading="eager"
+              sandbox="allow-same-origin"
+            ></iframe>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="data.js"></script>
+  <script src="bookings.js"></script>
+  <script src="actions.js"></script>
+  <script src="layout.js"></script>
+
+  <script>
+  onDataReady(async function () {
+    renderLayout('admin-aboutus.html');
+
+    if (!guardPage(['admin'], 'edit About Us')) return;
+
+    const el = id => document.getElementById(id);
+
+    const DEFAULT_CONTENT = {
+    pageTitle: 'About Us',
+
+    hero: {
+      eyebrow: 'A LITTLE PLACE FULL OF LOVE',
+      subtitle: 'Sipping Happiness, Purrfectly Brewed.',
+      decoration: '♡ 🐾 ♡'
+    },
+
+    sections: [
+        {
+          id: 'welcome',
+          heading: 'Welcome to Purrsona Meow! 🐾',
+          paragraphs: [
+            'Welcome to Purrsona Meow, a cosy little haven created for cat lovers and their furry companions! Whether you are looking to unwind, enjoy some quality time with cats, or simply take a break from your busy day, our café offers a warm and relaxing environment where everyone can feel at home.'
+          ],
+          image: ''
+        },
+        {
+          id: 'story',
+          heading: 'Our Story 🐱',
+          paragraphs: [
+            'Purrsona Meow was created out of a genuine love for cats and a desire to give them a happier, safer and more comfortable environment. We believe that every cat deserves love, care and a place where they can feel safe. We also understand that not everyone has the opportunity to keep a cat at home, even if they love them. That is why we wanted to create a space where people can enjoy the company of cats, make memories and experience the happiness that these little companions bring.'
+          ],
+          image: ''
+        },
+        {
+          id: 'mission',
+          heading: 'Our Mission ❤️',
+          paragraphs: [
+            'Our mission goes beyond providing a place for people to enjoy their time with cats. We hope to contribute to the well-being of cats, especially those that have been abandoned or are in need of care. We want to create awareness about responsible cat ownership and encourage kindness towards animals. Every cat deserves a chance to live a safe and happy life.'
+          ],
+          image: ''
+        },
+        {
+          id: 'catLover',
+          heading: 'A Place for Every Cat Lover 🐈',
+          paragraphs: [
+            'Whether you are a lifelong cat lover or simply looking for a little furry companionship, Purrsona Meow welcomes you! Spend time with our lovely resident cats, enjoy their playful personalities and experience the happiness they bring. Have a cat of your own? You are welcome to bring your furry companion along too! Our café provides opportunities for cats to socialise, play and make new friends in a supervised environment. We understand that not every cat feels comfortable around unfamiliar cats. That is why we also offer private rooms where owners and their cats can enjoy some quiet time together in their own space.'
+          ],
+          image: ''
+        },
+        {
+          id: 'privateSpace',
+          heading: 'A Little Space of Their Own 🏡',
+          paragraphs: [
+            'Every cat has its own personality. Some love making new friends, while others prefer a quieter environment. Our private rooms provide a comfortable alternative for cats that need their own space or are not ready to interact with other cats. We want every visitor, both human and feline, to feel safe, relaxed and comfortable during their visit.'
+          ],
+          image: ''
+        },
+        {
+          id: 'foundCat',
+          heading: 'Found a Cat in Need? 🐾',
+          paragraphs: [
+            'Sometimes, a little kindness can make a big difference. If you come across an abandoned, stray or vulnerable cat that needs help, please reach out to us. We would love to hear from you and see how we can help provide the care and support that the cat needs. Together, we can make a difference, one little paw at a time!'
+          ],
+          image: ''
+        },
+        {
+          id: 'stayConnected',
+          heading: 'Stay Connected With Us! 💗',
+          paragraphs: [
+            'Follow Purrsona Meow for cute cat moments, café updates, upcoming events and special promotions!'
+          ],
+          image: ''
+        }
+      ],
+
+      socialLinks: {
+        instagram: 'https://www.instagram.com/purrsonameows/',
+        x: 'https://x.com/purrsonameow',
+        youtube: 'https://www.youtube.com/@purrsonameow'
+      },
+
+      gallery: []
+    };
+
+    let currentContent = null;
+
+    // Escape text before inserting it into the preview.
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    // Build a preview that resembles the public scrapbook About Us page.
+    function renderLivePreview() {
+      if (!currentContent) return;
+
+      const title = el('pageTitle').value.trim() || 'About Us';
+
+      const eyebrow =
+        el('heroEyebrow').value.trim() || 'A LITTLE PLACE FULL OF LOVE';
+
+      const subtitle =
+        el('heroSubtitle').value.trim() || 'Sipping Happiness, Purrfectly Brewed.';
+
+      const decoration =
+        el('heroDecoration').value.trim() || '♡ 🐾 ♡';
+
+      const sections = collectSections();
+      const gallery = currentContent.gallery || [];
+
+      const sectionHTML = sections.map((section, index) => {
+        const paragraphs = section.paragraphs
+          .filter(paragraph => paragraph.trim())
+          .map(paragraph => `<p>${escapeHTML(paragraph)}</p>`)
+          .join('');
+
+        const imageHTML = section.image
+          ? `<img class="section-image" src="${escapeHTML(section.image)}" alt="About Us section picture">`
+          : '';
+
+        return `
+          <article class="story-card card-${index + 1}">
+            <span class="card-label">${String(index + 1).padStart(2, '0')} · PURRSONA MEOW</span>
+            <h2>${escapeHTML(section.heading)}</h2>
+            ${imageHTML}
+            ${paragraphs}
+          </article>
+        `;
+      }).join('');
+
+      const floatingPhotos = gallery.map((image, index) => `
+        <img
+          class="floating-photo"
+          src="${escapeHTML(image)}"
+          alt=""
+          style="--photo-index:${index}"
+        >
+      `).join('');
+
+      const galleryHTML = gallery.map(image => `
+        <div class="gallery-photo">
+          <img src="${escapeHTML(image)}" alt="Purrsona Meow cat">
+        </div>
+      `).join('');
+
+      const socials = [
+        ['Instagram', el('instagramLink').value],
+        ['X (Twitter)', el('xLink').value],
+        ['YouTube', el('youtubeLink').value]
+      ];
+
+      const socialHTML = socials.map(([name, url]) => `
+        <span class="social-pill">${escapeHTML(name)}</span>
+      `).join('');
+
+      const previewHTML = `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <base href="${escapeHTML(window.location.origin)}/">
+          <style>
+            * {
+              box-sizing: border-box;
+            }
+
+            body {
+              margin: 0;
+              padding: 18px;
+              background: #fff9f2;
+              color: #79523f;
+              font-family: Arial, sans-serif;
+              line-height: 1.7;
+            }
+
+            .preview-page {
+              max-width: 760px;
+              margin: auto;
+            }
+
+            .hero {
+              position: relative;
+              text-align: center;
+              padding: 48px 18px;
+              margin-bottom: 38px;
+              background: #f5dce2;
+              border-radius: 18px;
+              overflow: hidden;
+            }
+
+            .hero-label {
+              display: inline-block;
+              padding: 6px 13px;
+              background: rgba(255,255,255,.7);
+              border-radius: 30px;
+              font-size: 10px;
+              letter-spacing: 2px;
+            }
+
+            .hero h1 {
+              margin: 15px 0 5px;
+              font-family: Georgia, serif;
+              font-size: clamp(30px, 6vw, 48px);
+              color: #79523f;
+              line-height: 1.2;
+            }
+
+            .hero p {
+              margin: 8px 0 0;
+              font-size: 13px;
+            }
+
+            .hero-heart {
+              font-size: 23px;
+              margin-top: 10px;
+            }
+
+            .content {
+              position: relative;
+              isolation: isolate;
+            }
+
+            .story-card {
+              position: relative;
+              z-index: 1;
+              padding: 25px;
+              margin: 0 0 27px;
+              background: #fffdf9;
+              border: 1px solid #eadfd6;
+              border-radius: 13px;
+              box-shadow: 0 5px 15px rgba(80,55,40,.06);
+            }
+
+            .card-label {
+              display: inline-block;
+              margin-bottom: 10px;
+              padding: 5px 10px;
+              border-radius: 20px;
+              background: #f5dce2;
+              color: #79523f;
+              font-size: 9px;
+              font-weight: bold;
+              letter-spacing: 1px;
+            }
+
+            .story-card h2 {
+              margin: 0 0 13px;
+              font-family: Georgia, serif;
+              font-size: 22px;
+              line-height: 1.35;
+              color: #79523f;
+            }
+
+            .story-card p {
+              font-size: 13px;
+              line-height: 1.8;
+              white-space: pre-wrap;
+            }
+
+            .section-image {
+              display: block;
+              width: 100%;
+              max-height: 230px;
+              object-fit: cover;
+              border-radius: 10px;
+              margin: 12px 0;
+            }
+
+            .floating-photo {
+              position: absolute;
+              z-index: 2;
+              width: 75px;
+              height: 95px;
+              padding: 5px 5px 17px;
+              object-fit: cover;
+              background: white;
+              border: 1px solid #eadfd6;
+              box-shadow: 0 5px 12px rgba(80,55,40,.18);
+              top: calc(20px + (var(--photo-index) * 145px));
+              right: 0;
+              transform: rotate(6deg);
+              pointer-events: none;
+            }
+
+            .floating-photo:nth-of-type(even) {
+              right: auto;
+              left: 0;
+              transform: rotate(-7deg);
+            }
+
+            .socials {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin-top: 15px;
+            }
+
+            .social-pill {
+              padding: 7px 12px;
+              border-radius: 25px;
+              background: #f5dce2;
+              font-size: 11px;
+            }
+
+            .gallery-title {
+              text-align: center;
+              margin: 45px 0 20px;
+              font-family: Georgia, serif;
+              font-size: 25px;
+            }
+
+            .gallery {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 12px;
+            }
+
+            .gallery-photo {
+              padding: 7px 7px 16px;
+              background: white;
+              box-shadow: 0 4px 12px rgba(80,55,40,.12);
+              transform: rotate(-2deg);
+            }
+
+            .gallery-photo:nth-child(even) {
+              transform: rotate(2deg);
+            }
+
+            .gallery-photo img {
+              display: block;
+              width: 100%;
+              aspect-ratio: 1;
+              object-fit: cover;
+            }
+
+            .empty-gallery {
+              grid-column: 1 / -1;
+              text-align: center;
+              padding: 25px;
+              border: 1px dashed #d8c5b8;
+              border-radius: 10px;
+              font-size: 12px;
+            }
+
+            @media (max-width: 520px) {
+              body {
+                padding: 10px;
+              }
+
+              .story-card {
+                padding: 18px;
+              }
+
+              .floating-photo {
+                display: none;
+              }
+
+              .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+              }
+            }
+          </style>
+        </head>
+
+        <body>
+          <div class="preview-page">
+            <header class="hero">
+              <span class="hero-label">${escapeHTML(eyebrow)}</span>
+              <h1>${escapeHTML(title)}</h1>
+              <p>${escapeHTML(subtitle)}</p>
+              <div class="hero-heart">${escapeHTML(decoration)}</div>
+            </header>
+
+            <main class="content">
+              ${sectionHTML}
+              ${floatingPhotos}
+            </main>
+
+            <section>
+              <div class="story-card">
+                <h2>Stay Connected With Us! 💗</h2>
+                <div class="socials">${socialHTML}</div>
+              </div>
+            </section>
+
+            <h2 class="gallery-title">Our Little Cat Gallery 🐱</h2>
+
+            <div class="gallery">
+              ${galleryHTML || '<div class="empty-gallery">Your cat pictures will appear here 🐾</div>'}
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      el('aboutUsLivePreview').srcdoc = previewHTML;
+    }
+
+    function renderGalleryPreview() {
+      const preview = el('galleryPreview');
+      preview.innerHTML = '';
+
+      if (currentContent.gallery.length === 0) {
+        preview.textContent = 'No cat pictures added yet.';
+        renderLivePreview();
+        return;
+      }
+
+      currentContent.gallery.forEach((image, index) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-preview-item';
+
+        const img = document.createElement('img');
+        img.src = image;
+        img.alt = 'Cat gallery picture ' + (index + 1);
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.textContent = 'Remove';
+
+        removeButton.addEventListener('click', () => {
+          currentContent.gallery.splice(index, 1);
+          renderGalleryPreview();
+        });
+
+        item.appendChild(img);
+        item.appendChild(removeButton);
+        preview.appendChild(item);
+      });
+
+      renderLivePreview();
+    }
+
+    function createField(labelText, value) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'editor-field';
+
+      const label = document.createElement('label');
+      label.textContent = labelText;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = value || '';
+
+      label.appendChild(textarea);
+      wrapper.appendChild(label);
+
+      return { wrapper, input: textarea };
+    }
+
+    function renderSections() {
+      const container = el('sectionsContainer');
+      container.innerHTML = '';
+
+      currentContent.sections.forEach((section, index) => {
+        const card = document.createElement('div');
+        card.className = 'editor-section';
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Section ' + (index + 1);
+        card.appendChild(heading);
+
+        const headingField = createField(
+          'Section Heading',
+          section.heading
+        );
+        card.appendChild(headingField.wrapper);
+
+        const paragraphFields = [];
+
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          const field = createField(
+            'Paragraph ' + (paragraphIndex + 1),
+            paragraph
+          );
+
+          card.appendChild(field.wrapper);
+          paragraphFields.push(field.input);
+        });
+
+        const imageWrapper = document.createElement('div');
+        imageWrapper.className = 'editor-field';
+
+        const imageLabel = document.createElement('label');
+        imageLabel.textContent = 'Section Image URL (optional)';
+
+        const imageInput = document.createElement('input');
+        imageInput.type = 'text';
+        imageInput.placeholder = 'Paste an HTTPS image URL here';
+        imageInput.value = section.image || '';
+
+        imageLabel.appendChild(imageInput);
+        imageWrapper.appendChild(imageLabel);
+
+        const hint = document.createElement('p');
+        hint.className = 'editor-hint';
+        hint.textContent = 'Leave blank if this section does not need an image.';
+
+        imageWrapper.appendChild(hint);
+        card.appendChild(imageWrapper);
+
+        section.headingInput = headingField.input;
+        section.paragraphInputs = paragraphFields;
+        section.imageInput = imageInput;
+
+        container.appendChild(card);
+      });
+
+      renderLivePreview();
+    }
+
+    function collectSections() {
+      return currentContent.sections.map(section => ({
+        id: section.id,
+        heading: section.headingInput.value.trim(),
+        paragraphs: section.paragraphInputs.map(input => input.value.trim()),
+        image: section.imageInput.value.trim()
+      }));
+    }
+
+        // Refresh the preview whenever the admin types something.
+    [
+      'heroEyebrow',
+      'pageTitle',
+      'heroSubtitle',
+      'heroDecoration',
+      'instagramLink',
+      'xLink',
+      'youtubeLink'
+    ].forEach(id => {
+      el(id).addEventListener('input', renderLivePreview);
+    });
+
+    el('sectionsContainer').addEventListener('input', renderLivePreview);
+
+    // Upload cat gallery pictures.
+    el('galleryUpload').addEventListener('change', async function () {
+      const files = Array.from(this.files);
+      const message = el('editorMessage');
+
+      message.textContent = '';
+      message.className = 'editor-message';
+
+      for (const file of files) {
+        if (currentContent.gallery.length >= 12) {
+          message.textContent = 'You can only upload up to 12 pictures.';
+          message.className = 'editor-message error';
+          break;
+        }
+
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+          message.textContent = 'Please select PNG, JPG or WEBP pictures only.';
+          message.className = 'editor-message error';
+          continue;
+        }
+
+        const reader = new FileReader();
+
+        const imageData = await new Promise((resolve, reject) => {
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Could not read image.'));
+          reader.readAsDataURL(file);
+        }).catch(error => {
+          message.textContent = error.message;
+          message.className = 'editor-message error';
+          return null;
+        });
+
+        if (!imageData) continue;
+
+        if (imageData.length > 300000) {
+          message.textContent =
+            file.name + ' is too large. Please choose a smaller picture.';
+          message.className = 'editor-message error';
+          continue;
+        }
+
+        currentContent.gallery.push(imageData);
+        renderGalleryPreview();
+      }
+
+      this.value = '';
+    });
+
+    // Load saved About Us content.
+    async function loadContent() {
+      const saved = await api.get('/about-us');
+
+      const defaultGallery = [
+        '/images/cat1.jpeg',
+        '/images/cat2.jpeg',
+        '/images/cat4.jpeg',
+        '/images/cat9.jpeg',
+        '/images/cat7.jpeg',
+        '/images/cat8.jpeg'
+      ];
+
+      currentContent = saved || JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+
+      // Only add the original pictures when no saved gallery exists.
+      // This prevents the original pictures from being duplicated.
+      if (!saved) {
+        currentContent.gallery = [...defaultGallery];
+      }
+
+      currentContent.gallery = currentContent.gallery || [];
+
+      currentContent.sections = currentContent.sections || [];
+      currentContent.socialLinks = currentContent.socialLinks || {};
+
+      // Restore saved hero settings, or use defaults for older content.
+      currentContent.hero = {
+        eyebrow: 'A LITTLE PLACE FULL OF LOVE',
+        subtitle: 'Sipping Happiness, Purrfectly Brewed.',
+        decoration: '♡ 🐾 ♡',
+        ...(currentContent.hero || {})
+      };
+
+      // Fill in the hero editor fields.
+      el('heroEyebrow').value = currentContent.hero.eyebrow;
+      el('pageTitle').value = currentContent.pageTitle || 'About Us';
+      el('heroSubtitle').value = currentContent.hero.subtitle;
+      el('heroDecoration').value = currentContent.hero.decoration;
+
+      el('instagramLink').value =
+        currentContent.socialLinks.instagram || '';
+
+      el('xLink').value =
+        currentContent.socialLinks.x || '';
+
+      el('youtubeLink').value =
+        currentContent.socialLinks.youtube || '';
+
+      renderSections();
+      renderGalleryPreview();
+    }
+
+    // Save the edited content.
+    el('saveAboutUs').addEventListener('click', async () => {
+      const button = el('saveAboutUs');
+      const message = el('editorMessage');
+
+      const payload = {
+      pageTitle: el('pageTitle').value.trim(),
+
+      hero: {
+        eyebrow: el('heroEyebrow').value.trim(),
+        subtitle: el('heroSubtitle').value.trim(),
+        decoration: el('heroDecoration').value.trim()
+      },
+
+      sections: collectSections(),
+
+        socialLinks: {
+          instagram: el('instagramLink').value.trim(),
+          x: el('xLink').value.trim(),
+          youtube: el('youtubeLink').value.trim()
+        },
+
+        gallery: currentContent.gallery
+      };
+
+      button.disabled = true;
+      button.textContent = 'Saving...';
+
+      message.textContent = '';
+      message.className = 'editor-message';
+
+      try {
+        await api.put('/admin/about-us', payload);
+
+        currentContent.pageTitle = payload.pageTitle;
+        currentContent.hero = payload.hero;
+        currentContent.sections = payload.sections;
+        currentContent.socialLinks = payload.socialLinks;
+        currentContent.gallery = payload.gallery;
+
+        message.textContent = 'About Us content saved successfully!';
+        message.className = 'editor-message success';
+
+        // Rebuild the section inputs so the live preview can read them again.
+        renderSections();
+        renderGalleryPreview();
+
+      } catch (error) {
+        message.textContent = errorText(error);
+        message.className = 'editor-message error';
+
+        console.error('About Us saving error:', error);
+
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Save Changes';
+      }
+    });
+
+    // Load the existing content when the page opens.
+    try {
+      await loadContent();
+
+    } catch (error) {
+      el('sectionsContainer').textContent =
+        'Could not load About Us content: ' + errorText(error);
+
+      console.error('About Us loading error:', error);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -38,7 +38,8 @@ const PAGES = [
   ['admin-users.html', 'Manage Users', 'users accounts customers handlers admins search', ['admin']],
   ['admin-reviews.html', 'Reviews', 'ratings reviews stars cats staff', ['admin']],
   ['admin-faq.html', 'FAQ and feedback', 'faq feedback questions supporters subscribers', ['admin']],
-  ['admin-events.html', 'Manage Events', 'events offers', ['admin']]
+  ['admin-events.html', 'Manage Events', 'events offers', ['admin']],
+  ['admin-aboutus.html', 'Edit About Us', 'about us story mission paragraphs images gallery social media', ['admin']]
 ];
 
 function roleOf(user) { return user ? user.role : 'visitor'; }
@@ -91,7 +92,7 @@ function menuGroups(user) {
   }
   return [
     { label: 'Overview', items: pick(['dashboard.html', 'admin.html', 'admin-orders.html', 'cat-schedule.html']) },
-    { label: 'Cafe setup', items: pick(['admin-menu.html', 'admin-rooms.html', 'admin-sessions.html', 'admin-rates.html', 'admin-hours.html', 'admin-cats.html', 'admin-events.html']) },
+    { label: 'Cafe setup', items: pick(['admin-menu.html', 'admin-rooms.html', 'admin-sessions.html', 'admin-rates.html', 'admin-hours.html', 'admin-cats.html', 'admin-events.html', 'admin-aboutus.html']) },
     { label: 'People', items: pick(['staff-status.html', 'admin-staff.html', 'admin-users.html', 'admin-reviews.html', 'admin-faq.html']) }
   ];
 }
