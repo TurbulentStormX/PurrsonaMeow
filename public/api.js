@@ -9,7 +9,12 @@ function getAuth() {
   try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { return null; }
 }
 function saveAuth(data) { localStorage.setItem(AUTH_KEY, JSON.stringify(data)); }      // data = { token, user }
-function clearAuth() { localStorage.removeItem(AUTH_KEY); }
+function clearAuth() {
+  localStorage.removeItem(AUTH_KEY);
+
+  // Return to light mode when authentication is cleared.
+  document.documentElement.dataset.theme = 'light';
+}
 
 // When the server says no, the page gets one of these. e.messages is a list of messages to show.
 class ApiError extends Error {

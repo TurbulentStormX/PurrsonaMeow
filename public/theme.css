@@ -1,0 +1,4432 @@
+/* ========================================
+   PURRSONA MEOW - DARK MODE
+======================================== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --dark-bg: #211b17;
+    --dark-card: #302722;
+    --dark-surface: #3d3028;
+    --dark-text: #f4e7dc;
+    --dark-heading: #e2b69e;
+    --dark-muted: #c5afa0;
+    --dark-border: #604b3d;
+    --dark-accent: #c98672;
+
+    --header-bg: #302722;
+    --header-text: #f4e7dc;
+    --button-hover: #604b3d;
+}
+
+/* ========================================
+   GENERAL LAYOUT
+======================================== */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .layout,
+html[data-theme="dark"] main {
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .hint {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+html[data-theme="dark"] body .site-header {
+    background: var(--dark-card) !important;
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] body .site-header .brand a {
+    color: var(--dark-heading) !important;
+}
+
+html[data-theme="dark"] body .site-header .menu-toggle span {
+    background: var(--dark-text) !important;
+}
+
+html[data-theme="dark"] .site-header .header-right .btn {
+    background: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+html[data-theme="dark"] .site-header .header-right .btn:hover {
+    background: var(--dark-border) !important;
+}
+
+html[data-theme="dark"] body.nav-side .site-header .brand {
+    background: var(--dark-card);
+}
+
+html[data-theme="dark"] body.nav-side .site-header .header-search-toggle {
+    color: var(--dark-text);
+}
+
+/* ========================================
+   NAVIGATION AND SIDEBAR
+======================================== */
+
+html[data-theme="dark"] body.nav-top .side-nav,
+html[data-theme="dark"] body.nav-side .side-nav {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] body .side-nav a {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] body.nav-top .side-nav a:hover,
+html[data-theme="dark"] body.nav-side .side-nav a:hover {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] body.nav-top .side-nav a.active,
+html[data-theme="dark"] body.nav-side .side-nav a.active {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] body.nav-side .nav-label,
+html[data-theme="dark"] body.nav-side .side-profile small {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] body.nav-side .side-profile {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] body.nav-side .side-profile strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] body.nav-side .nav-foot {
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+html[data-theme="dark"] #site-footer.site-footer {
+    background: var(--dark-card);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #site-footer.site-footer p,
+html[data-theme="dark"] #site-footer.site-footer span,
+html[data-theme="dark"] #site-footer.site-footer small,
+html[data-theme="dark"] #site-footer.site-footer a {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] #site-footer.site-footer a:hover {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   AVATAR MENU AND SEARCH
+======================================== */
+
+html[data-theme="dark"] .avatar-menu,
+html[data-theme="dark"] .header-results {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .avatar-head {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .avatar-head small {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .site-header .avatar-menu a,
+html[data-theme="dark"] .site-header .header-results a {
+    color: var(--dark-text) !important;
+}
+
+html[data-theme="dark"] .site-header .avatar-menu a:hover,
+html[data-theme="dark"] .site-header .header-results a:hover,
+html[data-theme="dark"] .site-header .header-results a:focus {
+    background: var(--dark-surface) !important;
+}
+
+html[data-theme="dark"] .header-results .none {
+    color: var(--dark-muted) !important;
+}
+
+/* ========================================
+   FORMS AND TABLES
+======================================== */
+
+html[data-theme="dark"] input:not(:where([type="radio"], [type="checkbox"], [type="range"], [type="color"])),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] body.nav-side .header-search input,
+html[data-theme="dark"] body.nav-side .header-search input:focus {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .pw-wrap .pw-toggle {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .pw-wrap .pw-toggle:hover {
+    background: var(--dark-border);
+}
+
+/* ========================================
+   SETTINGS PAGE
+======================================== */
+
+html[data-theme="dark"] .settings-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .settings-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 6px 18px #00000026;
+}
+
+html[data-theme="dark"] .settings-heading h1,
+html[data-theme="dark"] .settings-card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .settings-heading p,
+html[data-theme="dark"] .settings-card .hint {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .settings-tabs button {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-tabs button.active {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .settings-card input[type="text"],
+html[data-theme="dark"] .settings-card input[type="tel"],
+html[data-theme="dark"] .settings-card input[type="password"],
+html[data-theme="dark"] .settings-card input[type="email"] {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-card input[readonly] {
+    background: var(--dark-bg);
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .settings-card button.link,
+html[data-theme="dark"] .icon-grid button {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .icon-grid button.chosen {
+    background: #604b3d;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .color-grid button {
+    border-color: var(--dark-card);
+}
+
+html[data-theme="dark"] .color-grid button.chosen {
+    box-shadow: 0 0 0 3px var(--dark-accent);
+}
+
+html[data-theme="dark"] .settings-card th,
+html[data-theme="dark"] .settings-card td {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-card th,
+html[data-theme="dark"] .pw-rules {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .fee-due {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-card td.plus,
+html[data-theme="dark"] .pw-rules li.met,
+html[data-theme="dark"] .ok {
+    color: #9bd3a5;
+}
+
+html[data-theme="dark"] .settings-card td.minus,
+html[data-theme="dark"] .full {
+    color: #f2a39b;
+}
+
+/* ========================================
+   APPEARANCE BUTTONS
+======================================== */
+
+html[data-theme="dark"] .settings-card .theme-option {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-card .theme-option:hover {
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .settings-card .theme-option.chosen {
+    background: #4d382e;
+    border-color: var(--dark-accent);
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   POP-UP MESSAGES
+======================================== */
+
+html[data-theme="dark"] .ui-dialog {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    border-top-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .ui-dialog.danger {
+    border-top-color: #b8483f;
+}
+
+html[data-theme="dark"] .ui-dialog h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .ui-dialog .ui-cancel {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .ui-dialog .ui-cancel:hover {
+    background: var(--dark-border);
+}
+
+/* ========================================
+   HOME PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] body:has(.home-page),
+html[data-theme="dark"] .home-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Hero section */
+
+html[data-theme="dark"] .home-hero {
+    background: #70483d;
+}
+
+html[data-theme="dark"] .hero-copy h1 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .hero-copy p {
+    color: var(--dark-text);
+}
+
+/* Hero search bar */
+
+html[data-theme="dark"] .hero-search {
+    background: var(--dark-card);
+    box-shadow: 0 6px 18px #00000040;
+}
+
+html[data-theme="dark"] .hero-search input {
+    background: transparent;
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .hero-search button {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .hero-search:focus-within {
+    box-shadow: 0 0 0 3px var(--dark-accent);
+}
+
+html[data-theme="dark"] .hero-search:focus-within button {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .hero-results {
+    background: var(--dark-card);
+    box-shadow: 0 10px 28px #00000040;
+}
+
+html[data-theme="dark"] .hero-results a {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .hero-results .none {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .hero-results a:hover,
+html[data-theme="dark"] .hero-results a:focus {
+    background: var(--dark-surface);
+}
+
+/* Main paper background */
+
+html[data-theme="dark"] .home-paper {
+    background-color: var(--dark-bg);
+    background-image:
+        radial-gradient(#b18f7c20 .8px, transparent .8px);
+}
+
+/* Welcome and introduction */
+
+html[data-theme="dark"] .home-page .section-eyebrow {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .home-intro h2,
+html[data-theme="dark"] .home-page .handwritten-title {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .home-intro > p {
+    color: var(--dark-text);
+}
+
+/* Opening status */
+
+html[data-theme="dark"] .home-page .status-banner {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+html[data-theme="dark"] .home-page .status-banner.closed {
+    background: #593030;
+    color: #ffc1b9;
+    border-color: #c76c62;
+}
+
+/* Session cards */
+
+html[data-theme="dark"] .home-page .cards .card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 5px 15px #00000026;
+}
+
+html[data-theme="dark"] .home-page .cards .card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .home-page .cards .card p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .home-page .cta,
+html[data-theme="dark"] .hero-book {
+    background: #79523f;
+    color: #ffffff;
+}
+
+/* Today's active cats and handlers */
+
+html[data-theme="dark"] .today-heading {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .today-heading h2 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .home-availability {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .availability-group h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .home-page .who-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .home-page .who-card .noimg {
+    background: #604b3d;
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .home-page .hint,
+html[data-theme="dark"] .home-flourish {
+    color: var(--dark-muted);
+}
+
+/* Staff departments */
+
+html[data-theme="dark"] .home-departments {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .home-departments h2,
+html[data-theme="dark"] .department-card h3,
+html[data-theme="dark"] .department-icon {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .home-departments .departments-intro,
+html[data-theme="dark"] .home-departments .section-eyebrow {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .department-card {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .department-card p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .department-card:hover {
+    box-shadow: 0 6px 16px #00000040;
+}
+
+/* ========================================
+   MEET OUR CATS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] body:has(.cats-page),
+html[data-theme="dark"] .cats-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Hero section */
+
+html[data-theme="dark"] .cats-hero {
+    background: #70483d;
+}
+
+html[data-theme="dark"] .cats-hero h1 {
+    color: #fff9f3;
+}
+
+html[data-theme="dark"] .cats-subtitle,
+html[data-theme="dark"] .cats-hero p {
+    color: var(--dark-text);
+}
+
+/* Introduction */
+
+html[data-theme="dark"] .cats-paper {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .cats-intro h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .cats-intro p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .cats-page .cats-section {
+    background: transparent;
+}
+
+/* Corkboard */
+
+html[data-theme="dark"] .cats-board {
+    background-color: #654a35;
+    border-color: #463024;
+    box-shadow:
+        inset 0 0 20px #00000040,
+        0 10px 25px #00000033;
+}
+
+/* Cat photograph cards */
+
+html[data-theme="dark"] .cats-page .cat-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    box-shadow: 2px 5px 12px #00000040;
+}
+
+html[data-theme="dark"] .cats-page .cat-card:hover {
+    box-shadow: 3px 10px 18px #00000055;
+}
+
+html[data-theme="dark"] .cats-page .cat-photo {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .cats-page .cat-photo.placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .cats-page .cat-card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .cats-page .cat-card p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .cats-page .cat-card .stars {
+    color: #e8bd65;
+}
+
+html[data-theme="dark"] .cats-page .cat-card .resting {
+    background: #4b3823;
+    color: #f4d59b;
+}
+
+html[data-theme="dark"] .cats-page .cat-card .cat-profile-hint {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   EXPANDED CAT PROFILE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .cat-profile-modal {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    box-shadow: 0 20px 60px #00000066;
+}
+
+html[data-theme="dark"] .cat-profile-modal::backdrop {
+    background: rgba(15, 12, 10, 0.75);
+}
+
+/* Close button */
+
+html[data-theme="dark"] .cat-profile-close {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .cat-profile-close:hover {
+    background: #79523f;
+    color: #ffffff;
+}
+
+/* Enlarged photograph frame */
+
+html[data-theme="dark"] .cat-profile-image {
+    background: var(--dark-surface);
+    box-shadow: 0 4px 12px #00000033;
+}
+
+html[data-theme="dark"] .cat-profile-image img {
+    background: var(--dark-bg);
+}
+
+/* Cat name and description */
+
+html[data-theme="dark"] .profile-subtitle {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .cat-profile-heading h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .cat-profile-heading p {
+    color: var(--dark-muted);
+}
+
+/* Profile information boxes */
+
+html[data-theme="dark"] .profile-box {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .profile-box h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .profile-box p {
+    color: var(--dark-text);
+}
+
+/* Likes - muted green */
+
+html[data-theme="dark"] .profile-likes {
+    background: #294536;
+    border-color: #496b50;
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .profile-likes h3 {
+    color: #b8e5c4;
+}
+
+/* Dislikes - muted terracotta */
+
+html[data-theme="dark"] .profile-dislikes {
+    background: #4d302b;
+    border-color: #795044;
+    color: #f2b6a5;
+}
+
+html[data-theme="dark"] .profile-dislikes h3 {
+    color: #f2b6a5;
+}
+
+/* Interaction tips */
+
+html[data-theme="dark"] .profile-tips {
+    background: #4b3823;
+    border-color: #b88b49;
+    border-left-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .profile-tips h3 {
+    color: #f4d59b;
+}
+
+/* Back to pinboard button */
+
+html[data-theme="dark"] .profile-back-button {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .profile-back-button:hover {
+    background: #93634c;
+}
+
+/* ========================================
+   ABOUT US - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .about-page {
+    --scrap-cream: #211b17;
+    --scrap-paper: #302722;
+    --scrap-pink: #513641;
+    --scrap-pink-dark: #dda7b8;
+    --scrap-brown: #e2b69e;
+    --scrap-soft-brown: #c5afa0;
+    --scrap-green: #30483b;
+    --scrap-border: #604b3d;
+    --scrap-shadow: 0 10px 28px #00000033;
+
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(130, 75, 95, 0.15),
+            transparent 23%
+        ),
+        radial-gradient(
+            circle at 92% 35%,
+            rgba(75, 115, 90, 0.15),
+            transparent 25%
+        ),
+        var(--scrap-cream);
+
+    color: var(--dark-text);
+}
+
+/* Main scrapbook container */
+
+html[data-theme="dark"] .about-page .cats-section {
+    background: transparent;
+    color: var(--dark-text);
+}
+
+/* Hero section */
+
+html[data-theme="dark"] .about-page .about-hero {
+    background: var(--scrap-paper);
+    border-color: #79515d;
+    box-shadow: var(--scrap-shadow);
+}
+
+html[data-theme="dark"] .about-page .about-hero h1 {
+    color: var(--scrap-brown);
+}
+
+html[data-theme="dark"] .about-page .hero-label,
+html[data-theme="dark"] .about-page .hero-heart {
+    color: var(--scrap-pink-dark);
+}
+
+html[data-theme="dark"] .about-page .hero-subtitle {
+    color: var(--scrap-soft-brown);
+}
+
+/* Story cards */
+
+html[data-theme="dark"] .about-page .about-content .card {
+    background: var(--scrap-paper);
+    color: var(--dark-text);
+    border-color: var(--scrap-border);
+    box-shadow: var(--scrap-shadow);
+}
+
+html[data-theme="dark"] .about-page .about-content .card:nth-child(odd) {
+    border-top-color: #a87588;
+}
+
+html[data-theme="dark"] .about-page .about-content .card:nth-child(even) {
+    border-top-color: #73937e;
+}
+
+html[data-theme="dark"] .about-page .about-content .card:hover {
+    box-shadow: 0 15px 35px #00000040;
+}
+
+html[data-theme="dark"] .about-page .card-label {
+    background: var(--scrap-pink);
+    color: #efbdcc;
+}
+
+html[data-theme="dark"] .about-page .about-content .card:nth-child(even) .card-label {
+    background: var(--scrap-green);
+    color: #b8d9c2;
+}
+
+html[data-theme="dark"] .about-page .about-content .card h2 {
+    color: var(--scrap-brown);
+}
+
+html[data-theme="dark"] .about-page .about-content .card > p {
+    color: var(--dark-text);
+}
+
+/* Social media cards */
+
+html[data-theme="dark"] .about-page .social-item {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--scrap-border);
+}
+
+html[data-theme="dark"] .about-page .social-item:hover {
+    box-shadow: var(--scrap-shadow);
+}
+
+html[data-theme="dark"] .about-page .social-icon {
+    background: var(--scrap-pink);
+    color: #efbdcc;
+}
+
+html[data-theme="dark"] .about-page .twitter .social-icon {
+    background: #45403c;
+    color: #f4e7dc;
+}
+
+html[data-theme="dark"] .about-page .youtube .social-icon {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] .about-page .social-item h3 {
+    color: var(--scrap-brown);
+}
+
+html[data-theme="dark"] .about-page .social-item p {
+    color: var(--scrap-pink-dark);
+}
+
+html[data-theme="dark"] .about-page .social-item small {
+    color: var(--dark-muted);
+}
+
+/* Gallery heading */
+
+html[data-theme="dark"] .about-page .gallery-heading > span {
+    color: var(--scrap-pink-dark);
+}
+
+html[data-theme="dark"] .about-page .gallery-heading h2 {
+    color: var(--scrap-brown);
+}
+
+html[data-theme="dark"] .about-page .gallery-heading p {
+    color: var(--scrap-soft-brown);
+}
+
+/* Polaroid photograph frames */
+
+html[data-theme="dark"] .about-page .about-section-image,
+html[data-theme="dark"] .about-page .cat-grid img,
+html[data-theme="dark"] .about-page .floating-cat-photo {
+    background: #e5d6c8;
+    border-color: #b9a18e;
+    box-shadow: 0 8px 20px #00000040;
+}
+
+html[data-theme="dark"] .about-page .cat-grid img:hover {
+    box-shadow: 0 15px 30px #00000055;
+}
+
+/* ========================================
+   MENU PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] body:has(.menu-page),
+html[data-theme="dark"] .menu-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Menu hero section */
+
+html[data-theme="dark"] .menu-page > h1,
+html[data-theme="dark"] .menu-page > .hint {
+    background: #70483d;
+    color: #fff9f3;
+}
+
+/* Information banner */
+
+html[data-theme="dark"] .menu-page > #banner.banner {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+    border-left-color: #d9b478;
+}
+
+/* Allergen filter */
+
+html[data-theme="dark"] .menu-page #allergyBox {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 15px #00000026;
+}
+
+html[data-theme="dark"] .menu-page #allergyBox h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .menu-page #allergyBox .hint {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .menu-page .checks label {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .menu-page .checks input {
+    accent-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .menu-page .checks label:has(input:checked) {
+    background: #4d382e;
+    border-color: var(--dark-accent);
+}
+
+/* Menu category headings */
+
+html[data-theme="dark"] .menu-page .menu-list > h2 {
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Menu item cards */
+
+html[data-theme="dark"] .menu-page .menu-item {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 12px #00000026;
+}
+
+html[data-theme="dark"] .menu-page .menu-item:hover {
+    box-shadow: 0 7px 17px #00000040;
+}
+
+/* Food and beverage photographs */
+
+html[data-theme="dark"] .menu-page .menu-photo {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .menu-page .menu-photo.empty {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* Item names and descriptions */
+
+html[data-theme="dark"] .menu-page .item-info strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .menu-page .item-info small {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .menu-page .menu-item > span:last-child {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .menu-page .price {
+    color: var(--dark-heading);
+}
+
+/* Menu and cart buttons */
+
+html[data-theme="dark"] .menu-page .menu-item button,
+html[data-theme="dark"] .menu-page .cart button,
+html[data-theme="dark"] .menu-page #banner .cta {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .menu-page .menu-item button:not(:disabled):hover,
+html[data-theme="dark"] .menu-page .cart button:not(:disabled):hover,
+html[data-theme="dark"] .menu-page #banner .cta:hover {
+    background: #93634c;
+}
+
+/* Sold-out items */
+
+html[data-theme="dark"] .menu-page .menu-item.soldout {
+    background: #39332f;
+    opacity: 0.8;
+}
+
+/* Allergy warnings */
+
+html[data-theme="dark"] .menu-page .menu-item.allergy-warning {
+    background: #432b28;
+    border-color: #e28b80;
+    opacity: 1;
+}
+
+html[data-theme="dark"] .menu-page .allergen-tag {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .menu-page .allergen-tag.mine {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] .menu-page .flag {
+    color: #ffc1b9;
+}
+
+/* Shopping cart */
+
+html[data-theme="dark"] .menu-page .cart {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 5px 17px #00000033;
+}
+
+html[data-theme="dark"] .menu-page .cart h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .menu-page .cart-line {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .menu-page .cart .qty-btn {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-border);
+}
+
+html[data-theme="dark"] .menu-page .cart select {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .menu-page .cart button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Photograph disclaimer */
+
+html[data-theme="dark"] .menu-page .photo-disclaimer {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   EVENTS PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .events-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page headings */
+
+html[data-theme="dark"] .events-page > h1,
+html[data-theme="dark"] .events-page > h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .events-page > h1::after {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .events-page > h2 {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .events-page > h2::before {
+    color: var(--dark-accent);
+}
+
+/* Event containers and empty messages */
+
+html[data-theme="dark"] .events-page #ongoing,
+html[data-theme="dark"] .events-page #upcoming {
+    color: var(--dark-muted);
+}
+
+/* Event cards */
+
+html[data-theme="dark"] .events-page .event-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .events-page .event-card::before {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .events-page .event-card:hover {
+    box-shadow: 0 14px 32px #00000040;
+}
+
+html[data-theme="dark"] .events-page .event-card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .events-page .event-card p {
+    color: var(--dark-text);
+}
+
+/* Event dates */
+
+html[data-theme="dark"] .events-page .event-card h2 + p {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+/* Ongoing and upcoming badges */
+
+html[data-theme="dark"] .events-page .event-card .badge.ongoing {
+    background: #294536;
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .events-page .event-card .badge.upcoming {
+    background: #4d302b;
+    color: #f2b6a5;
+}
+
+/* Special offers */
+
+html[data-theme="dark"] .events-page .event-card .offer {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* Booking buttons */
+
+html[data-theme="dark"] .events-page .event-card .cta {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #79523f;
+}
+
+html[data-theme="dark"] .events-page .event-card .cta:hover {
+    background: #93634c;
+    border-color: #93634c;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .events-page .event-card .cta:focus-visible {
+    outline-color: var(--dark-accent);
+} 
+
+/* ========================================
+   FAQ AND FEEDBACK - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .faq-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page heading */
+
+html[data-theme="dark"] .faq-page > h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .faq-page > h1::after {
+    background: var(--dark-accent);
+}
+
+/* FAQ cards */
+
+html[data-theme="dark"] .faq-page .faq-item {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 5px 18px #00000026;
+}
+
+html[data-theme="dark"] .faq-page .faq-item:hover {
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .faq-page .faq-item[open] {
+    border-color: var(--dark-accent);
+    box-shadow: 0 8px 24px #00000033;
+}
+
+/* FAQ questions */
+
+html[data-theme="dark"] .faq-page .faq-item summary {
+    color: var(--dark-heading);
+}
+
+/* Expand and collapse buttons */
+
+html[data-theme="dark"] .faq-page .faq-item summary::after {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .faq-page .faq-item[open] summary::after {
+    background: #a96b57;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .faq-page .faq-item summary:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* FAQ answers */
+
+html[data-theme="dark"] .faq-page .faq-item p {
+    color: var(--dark-text);
+}
+
+/* ========================================
+   FEEDBACK FORM - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .faq-page #feedbackForm {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+/* Feedback headings and descriptions */
+
+html[data-theme="dark"] .faq-page #feedbackForm h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .faq-page #feedbackForm .hint {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .faq-page #feedbackForm label {
+    color: var(--dark-heading);
+}
+
+/* Feedback input fields */
+
+html[data-theme="dark"] .faq-page #feedbackForm input,
+html[data-theme="dark"] .faq-page #feedbackForm select,
+html[data-theme="dark"] .faq-page #feedbackForm textarea {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .faq-page #feedbackForm input::placeholder,
+html[data-theme="dark"] .faq-page #feedbackForm textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+/* Input focus */
+
+html[data-theme="dark"] .faq-page #feedbackForm input:focus,
+html[data-theme="dark"] .faq-page #feedbackForm select:focus,
+html[data-theme="dark"] .faq-page #feedbackForm textarea:focus {
+    outline-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+}
+
+/* Submit feedback button */
+
+html[data-theme="dark"] .faq-page #feedbackForm button[type="submit"] {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #79523f;
+}
+
+html[data-theme="dark"] .faq-page #feedbackForm button[type="submit"]:hover {
+    background: #93634c;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .faq-page #feedbackForm button[type="submit"]:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* Successful feedback submission */
+
+html[data-theme="dark"] .faq-page #fbResult .msg-ok {
+    background: #294536;
+    color: #b8e5c4;
+}
+
+/* Feedback submission errors */
+
+html[data-theme="dark"] .faq-page #fbResult .msg-error {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+/* ========================================
+   OPENING HOURS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .hours-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page heading */
+
+html[data-theme="dark"] .hours-page > h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .hours-page > h1::after {
+    background: var(--dark-accent);
+}
+
+/* Open status banner */
+
+html[data-theme="dark"] .hours-page .status-banner {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+    box-shadow: 0 5px 18px #00000026;
+}
+
+/* Closed status banner */
+
+html[data-theme="dark"] .hours-page .status-banner.closed {
+    background: #593030;
+    color: #ffc1b9;
+    border-color: #c76c62;
+}
+
+/* Opening hours and holiday cards */
+
+html[data-theme="dark"] .hours-page .card.wide-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .hours-page .card.wide-card:nth-of-type(3) {
+    background: #352b25;
+}
+
+/* Section headings */
+
+html[data-theme="dark"] .hours-page .card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .hours-page .card h2::before {
+    color: var(--dark-accent);
+}
+
+/* ========================================
+   OPENING HOURS TABLES
+======================================== */
+
+html[data-theme="dark"] .hours-page .card table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Table headings */
+
+html[data-theme="dark"] .hours-page .card table thead {
+    background: #4d382e;
+}
+
+html[data-theme="dark"] .hours-page .card table th {
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Table contents */
+
+html[data-theme="dark"] .hours-page .card table td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Alternating table rows */
+
+html[data-theme="dark"] .hours-page .card table tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+/* Table row hover */
+
+html[data-theme="dark"] .hours-page .card table tbody tr:hover {
+    background: #4d382e;
+}
+
+/* Days of the week */
+
+html[data-theme="dark"] .hours-page #weekRows td:first-child {
+    color: var(--dark-heading);
+}
+
+/* Holiday status */
+
+html[data-theme="dark"] .hours-page #holidayRows td:nth-child(3) {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   CLOSURE AND BREAK NOTICES
+======================================== */
+
+html[data-theme="dark"] .hours-page #closedNote p {
+    background: #4b3823;
+    color: #f4d59b;
+    border-left-color: var(--dark-accent);
+}
+
+/* Additional information */
+
+html[data-theme="dark"] .hours-page .hint {
+    color: var(--dark-muted);
+}
+
+/* Cat and handler break information */
+
+html[data-theme="dark"] .hours-page #breakNote {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* Links */
+
+html[data-theme="dark"] .hours-page .card a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .hours-page .card a:hover {
+    color: #f4e7dc;
+}
+
+html[data-theme="dark"] .hours-page .card a:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* ========================================
+   BOOKING PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .booking-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Reservation and schedule cards */
+
+html[data-theme="dark"] .booking-page .booking-wrap > .card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 28px #00000033;
+}
+
+/* Headings */
+
+html[data-theme="dark"] .booking-page #reserveForm h1,
+html[data-theme="dark"] .booking-page .schedule h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .booking-page #reserveForm h1::after {
+    background: var(--dark-accent);
+}
+
+/* Descriptions and labels */
+
+html[data-theme="dark"] .booking-page .hint,
+html[data-theme="dark"] .booking-page .hint-line {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .booking-page label {
+    color: var(--dark-heading);
+}
+
+/* Reservation input fields */
+
+html[data-theme="dark"] .booking-page input,
+html[data-theme="dark"] .booking-page select,
+html[data-theme="dark"] .booking-page textarea {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page input[readonly] {
+    background: var(--dark-bg);
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .booking-page input:focus,
+html[data-theme="dark"] .booking-page select:focus,
+html[data-theme="dark"] .booking-page textarea:focus {
+    outline-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+}
+
+/* ========================================
+   CAT SELECTION
+======================================== */
+
+html[data-theme="dark"] .booking-page #catSection {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page .cat-option {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page .cat-option small {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .booking-page .cat-option:hover:not(.unavailable) {
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .booking-page .cat-option.selected,
+html[data-theme="dark"] .booking-page .cat-option.chosen {
+    background: #4d382e;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .booking-page .cat-option.unavailable {
+    background: #39332f;
+}
+
+html[data-theme="dark"] .booking-page .cat-option .noimg {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   BOOKING NOTICES
+======================================== */
+
+html[data-theme="dark"] .booking-page .notice {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-left-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .booking-page .notice.good {
+    background: #294536;
+    color: #b8e5c4;
+    border-left-color: #619a73;
+}
+
+html[data-theme="dark"] .booking-page .notice.warn {
+    background: #4b3823;
+    color: #f4d59b;
+    border-left-color: #b88b49;
+}
+
+html[data-theme="dark"] .booking-page #availability {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page #handlerLine {
+    color: var(--dark-muted);
+}
+
+/* Terms and conditions */
+
+html[data-theme="dark"] .booking-page .inline-check {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page .inline-check input {
+    accent-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .booking-page a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .booking-page a:hover {
+    color: var(--dark-text);
+}
+
+/* Reservation button */
+
+html[data-theme="dark"] .booking-page #reserveForm > button[type="submit"] {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #79523f;
+}
+
+html[data-theme="dark"] .booking-page #reserveForm > button[type="submit"]:hover:not(:disabled) {
+    background: #93634c;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .booking-page #reserveForm > button[type="submit"]:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   SESSION SCHEDULE
+======================================== */
+
+html[data-theme="dark"] .booking-page .schedule {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page .table-scroll {
+    background: var(--dark-bg);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page .timeline {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page .timeline th {
+    background: #4d382e;
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .booking-page .timeline td {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Available sessions */
+
+html[data-theme="dark"] .booking-page .slot.ok {
+    background: #294b36;
+    color: #b8e5c4;
+}
+
+/* Limited availability */
+
+html[data-theme="dark"] .booking-page .slot.few {
+    background: #594323;
+    color: #f4d59b;
+}
+
+/* Fully booked */
+
+html[data-theme="dark"] .booking-page .slot.full {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+/* Rest breaks and unavailable periods */
+
+html[data-theme="dark"] .booking-page .slot.break,
+html[data-theme="dark"] .booking-page .slot.shut,
+html[data-theme="dark"] .booking-page .slot.resting,
+html[data-theme="dark"] .booking-page .slot.lunch {
+    background: #40344f;
+    color: #dac6f5;
+}
+
+/* Closed or inactive sessions */
+
+html[data-theme="dark"] .booking-page .slot.closed,
+html[data-theme="dark"] .booking-page .slot.off,
+html[data-theme="dark"] .booking-page .slot.out {
+    background: #39332f;
+    color: #c5afa0;
+}
+
+/* Booked sessions */
+
+html[data-theme="dark"] .booking-page .slot.booked {
+    background: #293d59;
+    color: #bfd6ff;
+}
+
+/* Customer's own booking */
+
+html[data-theme="dark"] .booking-page .slot.mine {
+    outline-color: var(--dark-accent);
+}
+
+/* Available session hover */
+
+html[data-theme="dark"] .booking-page .slot.ok:hover,
+html[data-theme="dark"] .booking-page .slot.few:hover {
+    filter: brightness(1.15);
+}
+
+html[data-theme="dark"] .booking-page .slot small {
+    color: inherit;
+}
+
+/* Schedule legend */
+
+html[data-theme="dark"] .booking-page .legend {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page #scheduleNote {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   ROOMS OVERVIEW
+======================================== */
+
+html[data-theme="dark"] .booking-page .rooms-overview {
+    border-top-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page #roomsTable {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .booking-page #roomsTable th,
+html[data-theme="dark"] .booking-page #roomsTable td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .booking-page #roomsTable th {
+    background: #4d382e;
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .booking-page #roomsTable tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+/* ========================================
+   PAYMENT PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .payment-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Payment page heading */
+
+html[data-theme="dark"] .payment-heading h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .payment-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .payment-heading h1::after {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .payment-heading p {
+    color: var(--dark-muted);
+}
+
+/* Payment card */
+
+html[data-theme="dark"] .payment-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 10px 30px #00000033;
+}
+
+html[data-theme="dark"] #payBox {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] #payBox h1 {
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Payment summary */
+
+html[data-theme="dark"] #payBox > p {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #payBox > p strong {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   PAYMENT NOTICES
+======================================== */
+
+html[data-theme="dark"] #payBox .notice {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #payBox .notice.warn {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+html[data-theme="dark"] #payBox .notice.good {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+/* ========================================
+   PAYMENT METHOD SELECTION
+======================================== */
+
+html[data-theme="dark"] #payBox .pay-methods label {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #payBox .pay-methods label:hover {
+    background: #4d382e;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] #payBox .pay-methods label:has(input:checked) {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] #payBox .pay-methods input[type="radio"] {
+    accent-color: var(--dark-accent);
+}
+
+/* ========================================
+   PAYMENT BUTTON
+======================================== */
+
+html[data-theme="dark"] #payBtn {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] #payBtn:hover:not(:disabled) {
+    background: #93634c;
+}
+
+html[data-theme="dark"] #payBtn:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] #payBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Secondary navigation button */
+
+html[data-theme="dark"] #payBox > .cta {
+    background: transparent;
+    color: var(--dark-heading);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] #payBox > .cta:hover {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   PAYMENT RECEIPT
+======================================== */
+
+html[data-theme="dark"] #payBox .receipt {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+html[data-theme="dark"] #payBox .receipt strong,
+html[data-theme="dark"] #payBox .receipt p {
+    color: #b8e5c4;
+}
+
+/* Payment footer information */
+
+html[data-theme="dark"] .payment-footer-note {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   SUPPORT US - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .support-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page heading */
+
+html[data-theme="dark"] .support-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .support-heading h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .support-heading h1::after {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .support-heading p {
+    color: var(--dark-muted);
+}
+
+/* Subscription information notice */
+
+html[data-theme="dark"] .support-page .support-notice {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   CURRENT SUBSCRIPTION
+======================================== */
+
+html[data-theme="dark"] .support-current .notice {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .support-current .notice.good {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+/* Current subscription action */
+
+html[data-theme="dark"] .support-current .cta {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .support-current .cta:hover {
+    background: #93634c;
+}
+
+/* Manage or cancel subscription button */
+
+html[data-theme="dark"] .support-current button {
+    background: transparent;
+    color: var(--dark-heading);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .support-current button:hover {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .support-current button:focus-visible,
+html[data-theme="dark"] .support-current .cta:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   SUBSCRIPTION PLANS
+======================================== */
+
+html[data-theme="dark"] .support-section-heading h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .support-section-heading p {
+    color: var(--dark-muted);
+}
+
+/* Subscription tier cards */
+
+html[data-theme="dark"] .support-page .support-tiers .tier {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    border-top-color: var(--dark-accent);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .support-page .support-tiers .tier:hover {
+    box-shadow: 0 14px 32px #00000040;
+}
+
+/* Current membership tier */
+
+html[data-theme="dark"] .support-page .support-tiers .tier.current {
+    background: var(--dark-surface);
+    border-color: var(--dark-accent);
+}
+
+/* Subscription names */
+
+html[data-theme="dark"] .support-page .support-tiers .tier h2 {
+    color: var(--dark-heading);
+}
+
+/* Monthly prices */
+
+html[data-theme="dark"] .support-page .support-tiers .big-price {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .support-page .support-tiers .big-price small {
+    color: var(--dark-muted);
+}
+
+/* Subscription descriptions */
+
+html[data-theme="dark"] .support-page .support-tiers .tier p {
+    color: var(--dark-text);
+}
+
+/* Subscribe buttons */
+
+html[data-theme="dark"] .support-page .support-tiers .tier button {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .support-page .support-tiers .tier button:hover:not(:disabled) {
+    background: #93634c;
+}
+
+/* Disabled and current plan buttons */
+
+html[data-theme="dark"] .support-page .support-tiers .tier button:disabled {
+    background: #604b3d;
+    color: var(--dark-muted);
+    cursor: not-allowed;
+}
+
+html[data-theme="dark"] .support-page .support-tiers .tier button:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   SUPPORT PAGE BOTTOM SECTION
+======================================== */
+
+html[data-theme="dark"] .support-bottom {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .support-bottom h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .support-bottom > p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .support-bottom .support-terms {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .support-bottom a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .support-bottom a:hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .support-bottom a:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MY SESSIONS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .sessions-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page heading */
+
+html[data-theme="dark"] .sessions-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .sessions-heading h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .sessions-heading h1::after {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .sessions-heading p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   SESSION CARDS
+======================================== */
+
+html[data-theme="dark"] .sessions-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .sessions-card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .sessions-card p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .sessions-card a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .sessions-card a:hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .sessions-section-heading p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   BOOKING LOOKUP
+======================================== */
+
+html[data-theme="dark"] .lookup-form label {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] #lookupCode {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #lookupCode::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] #lookupCode:focus {
+    border-color: var(--dark-accent);
+    box-shadow: 0 0 0 3px rgba(201, 134, 114, 0.16);
+}
+
+html[data-theme="dark"] #lookupBtn {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] #lookupBtn:hover {
+    background: #93634c;
+}
+
+/* ========================================
+   BOOKING LOOKUP RESULTS
+======================================== */
+
+html[data-theme="dark"] #lookupResult .result-box {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #lookupResult .result-box p {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] #lookupResult .result-box strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] #lookupResult .msg-error {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   BOOKINGS AND ORDERS TABLES
+======================================== */
+
+html[data-theme="dark"] .sessions-card .table-scroll {
+    background: var(--dark-card);
+}
+
+html[data-theme="dark"] .sessions-card table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .sessions-card th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .sessions-card td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .sessions-card tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .sessions-card tbody tr:hover {
+    background: #4d382e;
+}
+
+/* Booking and order warnings */
+
+html[data-theme="dark"] .sessions-card .flag {
+    background: #4b3823;
+    color: #f4d59b;
+}
+
+/* ========================================
+   SESSION ACTION BUTTONS
+======================================== */
+
+html[data-theme="dark"] .sessions-card .cta,
+html[data-theme="dark"] .sessions-card button {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .sessions-card .cta:hover,
+html[data-theme="dark"] .sessions-card button:hover {
+    background: #93634c;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .sessions-card button:disabled,
+html[data-theme="dark"] #lookupBtn:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    cursor: not-allowed;
+}
+
+html[data-theme="dark"] .sessions-card td a:not(.cta) {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .sessions-card td a:not(.cta):hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .sessions-card button:focus-visible,
+html[data-theme="dark"] .sessions-card a:focus-visible,
+html[data-theme="dark"] #lookupBtn:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   REVIEWS PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .review-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page introduction */
+
+html[data-theme="dark"] .review-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .review-heading h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .review-heading p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   MAIN REVIEW CARD
+======================================== */
+
+html[data-theme="dark"] .review-page .review-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 10px 30px #00000026;
+}
+
+/* Dynamic review title */
+
+html[data-theme="dark"] .review-page #reviewBox > h1 {
+    color: var(--dark-heading);
+}
+
+/* Session details */
+
+html[data-theme="dark"] .review-page #reviewBox > p {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Cat and handler section headings */
+
+html[data-theme="dark"] .review-page #reviewBox > h2 {
+    color: var(--dark-heading);
+    border-top-color: var(--dark-border);
+}
+
+/* ========================================
+   STAR RATINGS
+======================================== */
+
+/* Unselected stars */
+
+html[data-theme="dark"] .review-page .stars-input button {
+    background: var(--dark-surface);
+    color: #8c7a6f;
+    border-color: var(--dark-border);
+}
+
+/* Hovered stars */
+
+html[data-theme="dark"] .review-page .stars-input button:hover {
+    background: #4b3823;
+    color: #e8bd65;
+    border-color: #b88b49;
+}
+
+/* Selected stars */
+
+html[data-theme="dark"] .review-page .stars-input button.on {
+    background: #4b3823;
+    color: #e8bd65;
+    border-color: #b88b49;
+}
+
+html[data-theme="dark"] .review-page .stars-input button:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* ========================================
+   REVIEW COMMENTS
+======================================== */
+
+html[data-theme="dark"] .review-page #reviewBox textarea {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .review-page #reviewBox textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .review-page #reviewBox textarea:focus {
+    border-color: var(--dark-accent);
+    box-shadow: 0 0 0 3px rgba(201, 134, 114, 0.14);
+}
+
+/* ========================================
+   SUBMIT REVIEW BUTTON
+======================================== */
+
+html[data-theme="dark"] .review-page #sendReview {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .review-page #sendReview:hover:not(:disabled) {
+    background: #93634c;
+}
+
+html[data-theme="dark"] .review-page #sendReview:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .review-page #sendReview:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   VALIDATION ERRORS
+======================================== */
+
+html[data-theme="dark"] .review-page #reviewError {
+    color: #ffc1b9;
+}
+
+/* ========================================
+   SUCCESS AND WARNING NOTICES
+======================================== */
+
+html[data-theme="dark"] .review-page .notice {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .review-page .notice.good {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+html[data-theme="dark"] .review-page .notice.warn {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   BACK TO MY SESSIONS
+======================================== */
+
+html[data-theme="dark"] .review-page #reviewBox > a.cta {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .review-page #reviewBox > a.cta:hover {
+    background: #93634c;
+}
+
+html[data-theme="dark"] .review-page #reviewBox > a.cta:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   CAT HANDLER DASHBOARD - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .handler-page {
+    --pm-brown: var(--dark-heading);
+    --pm-peach: var(--dark-accent);
+    --pm-cream: var(--dark-card);
+    --pm-border: var(--dark-border);
+
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   1. DASHBOARD HEADER
+======================================== */
+
+html[data-theme="dark"] .handler-page .handler-hero {
+    background: linear-gradient(
+        120deg,
+        #4d382e,
+        var(--dark-card)
+    );
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page .handler-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .handler-page .handler-hero h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .handler-page .handler-hero p:last-child {
+    color: var(--dark-text);
+}
+
+/* ========================================
+   2. DASHBOARD PANELS
+======================================== */
+
+html[data-theme="dark"] .handler-page .handler-panel {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .handler-page .handler-panel h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .handler-page .handler-panel .hint {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .handler-page a {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   3. SESSION AND ORDER TABLES
+======================================== */
+
+html[data-theme="dark"] .handler-page .table-scroll {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .handler-page th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .handler-page tbody tr:hover {
+    background: #4d382e;
+}
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+html[data-theme="dark"] .handler-page button {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .handler-page button:hover:not(:disabled) {
+    background: #93634c;
+    border-color: var(--dark-accent);
+    box-shadow: 0 4px 12px #00000033;
+}
+
+html[data-theme="dark"] .handler-page button:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .handler-page button:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+    cursor: not-allowed;
+}
+
+/* ========================================
+   5. INPUTS AND FORMS
+======================================== */
+
+html[data-theme="dark"] .handler-page input,
+html[data-theme="dark"] .handler-page select,
+html[data-theme="dark"] .handler-page textarea {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page input::placeholder,
+html[data-theme="dark"] .handler-page textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .handler-page input:focus,
+html[data-theme="dark"] .handler-page select:focus,
+html[data-theme="dark"] .handler-page textarea:focus {
+    outline-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .handler-page input[type="checkbox"],
+html[data-theme="dark"] .handler-page input[type="radio"] {
+    accent-color: var(--dark-accent);
+}
+
+/* ========================================
+   6. ASSIGNED CAT CARDS
+======================================== */
+
+html[data-theme="dark"] .handler-page #myCats .who-card {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page #myCats .who-card:hover {
+    box-shadow: 0 8px 20px #00000040;
+}
+
+html[data-theme="dark"] .handler-page #myCats .who-card strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .handler-page #myCats .noimg {
+    background: var(--dark-border);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .handler-page #myCats .hint {
+    color: var(--dark-muted);
+}
+
+/* Cat status controls */
+
+html[data-theme="dark"] .handler-page .cat-status-edit input {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   7. CUSTOMER REVIEWS
+======================================== */
+
+html[data-theme="dark"] .handler-page #myRating .review-card {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-left-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .handler-page #myRating .stars {
+    color: #e8bd65;
+}
+
+html[data-theme="dark"] .handler-page #myRating .hint {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   8. LEAVE REPORTING
+======================================== */
+
+html[data-theme="dark"] .handler-page #leaveForm label {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .handler-page #leaveForm label input,
+html[data-theme="dark"] .handler-page #leaveForm label select {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   9. ALERTS AND NOTICES
+======================================== */
+
+html[data-theme="dark"] .handler-page .notice {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .handler-page .notice.warn {
+    background: #593030;
+    color: #ffc1b9;
+    border-color: #c76c62;
+}
+
+html[data-theme="dark"] .handler-page .notice.good {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+html[data-theme="dark"] .handler-page .msg-ok,
+html[data-theme="dark"] .handler-page .ok {
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .handler-page .msg-error,
+html[data-theme="dark"] .handler-page .full {
+    color: #ffc1b9;
+}
+
+/* ========================================
+   SHARED PAGE COMPONENTS - DARK MODE
+======================================== */
+
+/* Shared cards */
+
+html[data-theme="dark"] :where(
+    .cat-card,
+    .event-card,
+    .menu-item,
+    .who-card,
+    .review-card,
+    .faq-item,
+    .cat-option,
+    .rate-card,
+    .tier,
+    .result-box
+) {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Shared descriptions */
+
+html[data-theme="dark"] :where(
+    .note,
+    .copy,
+    .hint-line,
+    .item-info small,
+    .cat-option small,
+    .pw-rules
+) {
+    color: var(--dark-muted);
+}
+
+/* Prices */
+
+html[data-theme="dark"] :where(
+    .rate-card .big-price,
+    .tier .big-price,
+    .price
+) {
+    color: var(--dark-heading);
+}
+
+/* Read-only inputs */
+
+html[data-theme="dark"] input[readonly] {
+    background: var(--dark-bg);
+    color: var(--dark-muted);
+}
+
+/* Selected cats */
+
+html[data-theme="dark"] :where(.cat-option.chosen) {
+    background: #4d382e;
+    border-color: var(--dark-accent);
+}
+
+/* Empty photograph placeholders */
+
+html[data-theme="dark"] :where(
+    .cat-photo.placeholder,
+    .cat-option .noimg,
+    .who-card .noimg,
+    .thumb.empty,
+    .menu-photo.empty
+) {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   SHARED NOTICES AND BANNERS
+======================================== */
+
+html[data-theme="dark"] :where(.banner, .notice) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :where(
+    .practice-box,
+    .notice.warn,
+    .offer
+) {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+html[data-theme="dark"] :where(
+    .notice.good,
+    .receipt,
+    .status-banner
+) {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+html[data-theme="dark"] :where(.status-banner.closed) {
+    background: #593030;
+    color: #ffc1b9;
+    border-color: #c76c62;
+}
+
+/* Success and error messages */
+
+html[data-theme="dark"] :where(
+    .msg-ok,
+    .pw-rules li.met
+) {
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] :where(.msg-error, .flag) {
+    color: #ffc1b9;
+}
+
+/* ========================================
+   SHARED SESSION STATUS COLOURS
+======================================== */
+
+html[data-theme="dark"] :where(.slot.ok) {
+    background: #294b36;
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] :where(.slot.few) {
+    background: #594323;
+    color: #f4d59b;
+}
+
+html[data-theme="dark"] :where(.slot.full) {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] :where(
+    .slot.closed,
+    .slot.out,
+    .slot.off
+) {
+    background: #39332f;
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] :where(
+    .slot.resting,
+    .slot.lunch,
+    .slot.break,
+    .slot.shut
+) {
+    background: #40344f;
+    color: #dac6f5;
+}
+
+html[data-theme="dark"] :where(.slot.booked) {
+    background: #293d59;
+    color: #bfd6ff;
+}
+
+html[data-theme="dark"] :where(.slot.mine) {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] :where(.slot small) {
+    color: inherit;
+}
+
+/* ========================================
+   ALLERGENS AND CAT STATUS
+======================================== */
+
+html[data-theme="dark"] :where(.allergen-tag) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] :where(.allergen-tag.mine) {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] :where(.resting:not(.slot)) {
+    background: #4b3823;
+    color: #f4d59b;
+}
+
+/* ========================================
+   SHARED ACTION BUTTONS
+======================================== */
+
+html[data-theme="dark"] :where(
+    .qty-btn,
+    .row-actions button
+) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :where(
+    .qty-btn:hover,
+    .row-actions button:hover
+) {
+    background: var(--dark-border);
+}
+
+/* ========================================
+   SHARED RATINGS
+======================================== */
+
+html[data-theme="dark"] :where(.stars) {
+    color: #e8bd65;
+}
+
+html[data-theme="dark"] :where(.stars-input button) {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :where(.stars-input button.on) {
+    background: #4b3823;
+    color: #e8bd65;
+    border-color: #b88b49;
+}
+
+/* Shared editable table rows */
+
+html[data-theme="dark"] :where(.edit-row td) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   ADMIN FOOD & DRINK ORDERS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page {
+    --orders-brown: var(--dark-heading);
+    --orders-peach: var(--dark-accent);
+    --orders-border: var(--dark-border);
+    --orders-cream: var(--dark-card);
+
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   MAIN CARD
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page .orders-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 10px 30px #00000026;
+}
+
+/* ========================================
+   PAGE HEADINGS
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page .orders-heading {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-heading h1,
+html[data-theme="dark"] .admin-orders-page h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-description,
+html[data-theme="dark"] .admin-orders-page .orders-section-heading p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   ORDER OVERVIEW
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page .orders-summary {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   ORDER TABLE
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page .orders-table-scroll {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+/* Table headings */
+
+html[data-theme="dark"] .admin-orders-page .orders-table thead th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Table cells */
+
+html[data-theme="dark"] .admin-orders-page .orders-table tbody td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Alternating table rows */
+
+html[data-theme="dark"] .admin-orders-page .orders-table tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+/* Hover effect */
+
+html[data-theme="dark"] .admin-orders-page .orders-table tbody tr:hover {
+    background: #4d382e;
+}
+
+/* Total column */
+
+html[data-theme="dark"] .admin-orders-page .orders-table td:nth-child(7) {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   ORDER STATUS BADGES
+======================================== */
+
+/* Ordered */
+
+html[data-theme="dark"] .admin-orders-page .status-Ordered {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* Served */
+
+html[data-theme="dark"] .admin-orders-page .status-Served {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+html[data-theme="dark"] .admin-orders-page .orders-table button {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-table button:hover:not(:disabled) {
+    background: #93634c;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-table button:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .admin-orders-page .orders-table button:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   AUTHENTICATION PAGES - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .auth-page {
+    --auth-brown: var(--dark-heading);
+    --auth-peach: var(--dark-accent);
+    --auth-border: var(--dark-border);
+    --auth-cream: var(--dark-surface);
+
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   1. WELCOME HEADER
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-intro {
+    background: linear-gradient(
+        135deg,
+        #4d382e,
+        var(--dark-card)
+    );
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .auth-page .auth-kicker {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .auth-page .auth-intro h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page .auth-intro p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   2. FORM CARD
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 14px 34px #00000033;
+}
+
+html[data-theme="dark"] .auth-page .auth-card h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page .auth-description {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   3. FORM LABELS AND INPUTS
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card
+label:not(.inline-check) {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page .auth-card
+label:not(.inline-check) input {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .auth-page .auth-card
+input::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .auth-page .auth-card
+input:not([type="checkbox"]):focus {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-accent);
+}
+
+/* Browser autofill */
+
+html[data-theme="dark"] .auth-page input:-webkit-autofill {
+    -webkit-text-fill-color: var(--dark-text);
+    box-shadow: 0 0 0 1000px var(--dark-surface) inset;
+}
+
+/* Accessibility */
+
+html[data-theme="dark"] .auth-page .auth-card input:focus-visible,
+html[data-theme="dark"] .auth-page .auth-card button:focus-visible,
+html[data-theme="dark"] .auth-page .auth-card a:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* Password visibility button */
+
+html[data-theme="dark"] .auth-page .pw-toggle {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page .pw-toggle:hover {
+    background: var(--dark-border);
+}
+
+/* ========================================
+   4. SUBMIT BUTTON
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card
+button[type="submit"] {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .auth-page .auth-card
+button[type="submit"]:hover:not(:disabled) {
+    background: #93634c;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .auth-page .auth-card
+button[type="submit"]:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+    cursor: not-allowed;
+}
+
+/* ========================================
+   5. LINKS
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page .auth-card a:hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .auth-page .auth-card .link-row {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   6. PASSWORD REQUIREMENTS
+======================================== */
+
+html[data-theme="dark"] .auth-page #signupForm .pw-rules,
+html[data-theme="dark"] .auth-page #resetForm .pw-rules {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .auth-page .pw-rules li.met {
+    color: #b8e5c4;
+}
+
+/* ========================================
+   7. TERMS AGREEMENT
+======================================== */
+
+html[data-theme="dark"] .auth-page #signupForm .inline-check {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .auth-page #signupForm
+.inline-check input[type="checkbox"] {
+    accent-color: var(--dark-accent);
+}
+
+/* ========================================
+   8. ERROR AND SUCCESS MESSAGES
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card .msg-error {
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] .auth-page #result .msg-ok {
+    background: #294536;
+    color: #b8e5c4;
+    border-color: #619a73;
+}
+
+/* ========================================
+   9. PRACTICE ACCOUNTS
+======================================== */
+
+html[data-theme="dark"] .auth-page .auth-card .auth-practice {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   10. FORGOT AND RESET PASSWORD
+======================================== */
+
+html[data-theme="dark"] .auth-page #result .practice-box {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .auth-page #result .code {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+}
+
+/* Action links */
+
+html[data-theme="dark"] .auth-page .auth-card a.cta,
+html[data-theme="dark"] .auth-page #result a.cta {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .auth-page .auth-card a.cta:hover,
+html[data-theme="dark"] .auth-page #result a.cta:hover {
+    background: #93634c;
+    color: #ffffff;
+    border-color: var(--dark-accent);
+}
+
+/* Success confirmation */
+
+html[data-theme="dark"] .auth-page.auth-reset #done h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .auth-page.auth-reset #done p {
+    color: var(--dark-text);
+}
+
+/* ========================================
+   11. ADMIN AND HANDLER LOGIN PROMPTS
+======================================== */
+
+html[data-theme="dark"] .auth-page.auth-access {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   TERMS & CAFE RULES - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .info-page {
+    --info-brown: var(--dark-heading);
+    --info-peach: var(--dark-accent);
+    --info-border: var(--dark-border);
+    --info-cream: var(--dark-card);
+
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   PAGE TITLE AND INTRODUCTION
+======================================== */
+
+html[data-theme="dark"] .info-page > h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .info-page > p {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   TERMS DISCLAIMER
+======================================== */
+
+html[data-theme="dark"] .info-page > p.hint {
+    background: #4b3823;
+    color: #f4d59b;
+    border-color: #b88b49;
+}
+
+/* ========================================
+   MAIN CONTENT CARD
+======================================== */
+
+html[data-theme="dark"] .info-page .card.wide-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 12px 30px #00000026;
+}
+
+/* ========================================
+   TERMS SECTION HEADINGS
+======================================== */
+
+html[data-theme="dark"] .info-page #terms h2 {
+    color: var(--dark-heading);
+    border-bottom-color: var(--dark-border);
+}
+
+/* Terms paragraphs */
+
+html[data-theme="dark"] .info-page #terms p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .info-page #terms strong {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   CAFE RULES LIST
+======================================== */
+
+html[data-theme="dark"] .info-page #ruleList li {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .info-page #ruleList li::marker {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .info-page #ruleList strong {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+html[data-theme="dark"] .info-page a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .info-page a:hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .info-page a:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+
+/* ========================================
+   SESSION RATES PAGE - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .rate-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   PAGE TITLE AND INTRODUCTION
+======================================== */
+
+html[data-theme="dark"] .rate-page > h1 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .rate-page > h1::after {
+    background: var(--dark-accent);
+}
+
+html[data-theme="dark"] .rate-page > .hint {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .rate-page > .hint strong {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   RATE CARDS AND CONTENT CARDS
+======================================== */
+
+html[data-theme="dark"] .rate-page .card.wide-card,
+html[data-theme="dark"] .rate-page .card:not(.rate-card) {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 8px 25px #00000026;
+}
+
+html[data-theme="dark"] .rate-page #rateCards .rate-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    border-top-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .rate-page #rateCards .rate-card:hover {
+    box-shadow: 0 14px 32px #00000040;
+}
+
+html[data-theme="dark"] .rate-page .card h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .rate-page #rateCards .rate-card > p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .rate-page #rateCards .rate-card > p.hint {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   RATE AND REFUND TABLES
+======================================== */
+
+html[data-theme="dark"] .rate-page .card table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .rate-page .card table th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .rate-page .card table td {
+    color: var(--dark-text);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .rate-page .card table tr:nth-child(even) td {
+    background: var(--dark-surface);
+}
+
+/* Highlight session prices */
+
+html[data-theme="dark"] .rate-page .rate-card table td:last-child {
+    color: var(--dark-heading);
+}
+
+/* Highlight refund percentages */
+
+html[data-theme="dark"] .rate-page #refundTable td:last-child {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   ADDITIONAL INFORMATION
+======================================== */
+
+html[data-theme="dark"] .rate-page .card:not(.rate-card) h2::before {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .rate-page .card:not(.rate-card) p {
+    color: var(--dark-text);
+}
+
+/* Opening hours information */
+
+html[data-theme="dark"] .rate-page #hoursText {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+/* Lunch break notice */
+
+html[data-theme="dark"] .rate-page #lunchNote {
+    background: #4b3823;
+    color: #f4d59b;
+    border-left-color: #b88b49;
+}
+
+/* Rest break information */
+
+html[data-theme="dark"] .rate-page #breakNote {
+    color: var(--dark-muted);
+}
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
+
+html[data-theme="dark"] .rate-page .card a {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .rate-page .card a:hover {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .rate-page .card a:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   PAYMENT METHOD LABELS
+======================================== */
+
+html[data-theme="dark"] .rate-page #payList li {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+/* ========================================
+   BOOKING BUTTON
+======================================== */
+
+html[data-theme="dark"] .rate-page > .cta {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .rate-page > .cta:hover {
+    background: #93634c;
+    border-color: var(--dark-accent);
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .rate-page > .cta:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+/* ========================================
+   SESSION ORDERS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .so-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   SESSION NAVIGATION TABS
+======================================== */
+
+html[data-theme="dark"] .so-tabs button {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .so-tabs button:hover {
+    background: var(--dark-surface);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .so-tabs button.active {
+    background: #79523f;
+    border-color: var(--dark-accent);
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .so-tabs button:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   SESSION CARDS
+======================================== */
+
+html[data-theme="dark"] .so-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 14px #00000026;
+}
+
+html[data-theme="dark"] .so-head h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .so-meta,
+html[data-theme="dark"] .so-cats,
+html[data-theme="dark"] .so-none {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .so-card a {
+    color: var(--dark-heading);
+}
+
+/* ========================================
+   SESSION ORDER TABLES
+======================================== */
+
+html[data-theme="dark"] .so-card table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .so-card th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .so-card td {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .so-card tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .so-card tbody tr:hover {
+    background: #4d382e;
+}
+
+/* ========================================
+   ORDER ACTION BUTTONS
+======================================== */
+
+html[data-theme="dark"] .so-card td button {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] .so-card td button:hover:not(:disabled) {
+    background: #93634c;
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .so-card td button:focus-visible {
+    outline: 3px solid var(--dark-accent);
+    outline-offset: 3px;
+}
+
+html[data-theme="dark"] .so-card td button:disabled {
+    background: var(--dark-border);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+    cursor: not-allowed;
+}
+
+/* ========================================
+   STAFF STATUS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .ss-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* ========================================
+   STAFF SUMMARY CHIPS
+======================================== */
+
+html[data-theme="dark"] .ss-chip {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+/* In session - Blue */
+
+html[data-theme="dark"] .ss-chip.s-session {
+    background: #293d59;
+    color: #bfd6ff;
+}
+
+/* Available - Green */
+
+html[data-theme="dark"] .ss-chip.s-free {
+    background: #294536;
+    color: #b8e5c4;
+}
+
+/* Break and lunch - Amber */
+
+html[data-theme="dark"] .ss-chip.s-break,
+html[data-theme="dark"] .ss-chip.s-lunch {
+    background: #4b3823;
+    color: #f4d59b;
+}
+
+/* On leave - Red */
+
+html[data-theme="dark"] .ss-chip.s-leave {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+/* Off duty - Grey */
+
+html[data-theme="dark"] .ss-chip.s-off {
+    background: #39332f;
+    color: #c5afa0;
+}
+
+/* ========================================
+   STAFF CARDS
+======================================== */
+
+html[data-theme="dark"] .ss-card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+
+    border-top-color: var(--dark-border);
+    border-right-color: var(--dark-border);
+    border-bottom-color: var(--dark-border);
+
+    box-shadow: 0 4px 14px #00000026;
+}
+
+/* Highlight currently logged-in staff */
+
+html[data-theme="dark"] .ss-card.me {
+    box-shadow:
+        0 0 0 2px #c9867266,
+        0 4px 14px #00000026;
+}
+
+/* ========================================
+   COLOURED STAFF CARD BORDERS
+======================================== */
+
+html[data-theme="dark"] .ss-card.s-session {
+    border-left-color: #3b82f6;
+}
+
+html[data-theme="dark"] .ss-card.s-free {
+    border-left-color: #3ea565;
+}
+
+html[data-theme="dark"] .ss-card.s-break,
+html[data-theme="dark"] .ss-card.s-lunch {
+    border-left-color: #e0a526;
+}
+
+html[data-theme="dark"] .ss-card.s-leave {
+    border-left-color: #d9564a;
+}
+
+html[data-theme="dark"] .ss-card.s-off {
+    border-left-color: #a39990;
+}
+
+/* ========================================
+   STAFF DETAILS
+======================================== */
+
+html[data-theme="dark"] .ss-body strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .ss-state {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .ss-body small {
+    color: var(--dark-muted);
+}
+
+/* Colour-coded status text */
+
+html[data-theme="dark"] .ss-card.s-session .ss-state {
+    color: #bfd6ff;
+}
+
+html[data-theme="dark"] .ss-card.s-free .ss-state {
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .ss-card.s-break .ss-state,
+html[data-theme="dark"] .ss-card.s-lunch .ss-state {
+    color: #f4d59b;
+}
+
+html[data-theme="dark"] .ss-card.s-leave .ss-state {
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] .ss-card.s-off .ss-state {
+    color: #c5afa0;
+}
+
+/* ========================================
+   ADDITIONAL STAFF INFORMATION CARDS
+======================================== */
+
+html[data-theme="dark"] .ss-two .card {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .ss-two .card h2,
+html[data-theme="dark"] .ss-two .card h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .ss-two table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .ss-two table th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .ss-two table td {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .ss-two table tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .ss-two table tbody tr:hover {
+    background: #4d382e;
+}
+
+/* ========================================
+   GENERAL STYLESHEET - DARK MODE
+======================================== */
+
+/* Error messages */
+
+html[data-theme="dark"] :where(.error) {
+    color: #ffc1b9;
+}
+
+/* General summary text */
+
+html[data-theme="dark"] :where(.summary) {
+    color: var(--dark-heading);
+}
+
+/* General top bar */
+
+html[data-theme="dark"] :where(.topbar) {
+    color: var(--dark-text);
+}
+
+/* ========================================
+   DASHBOARD CONTAINER - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .dashboard-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .dashboard-frame {
+    background: var(--dark-bg);
+    color-scheme: dark;
+}
+
+
+/* ========================================
+   ADMIN PAGES - DARK MODE
+======================================== */
+
+/* General admin page appearance */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    .admin-menu-page,
+    .admin-rooms-page,
+    .admin-sessions-page,
+    .admin-rates-page,
+    .admin-hours-page,
+    .admin-cats-page,
+    .admin-staff-page,
+    .admin-schedule-page,
+    .admin-reviews-page,
+    .admin-faq-page,
+    .admin-events-page,
+    .admin-users-page,
+    .admin-aboutus-page
+) {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Admin headings */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(h1, h2, h3, h4) {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .admin-page .admin-eyebrow {
+    color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .admin-page .admin-hero p {
+    color: var(--dark-muted);
+}
+
+/* Cards and panels */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(.card, .admin-panel) {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Descriptions */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(.hint, .note, .copy) {
+    color: var(--dark-muted);
+}
+
+/* Summary and legend boxes */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(.summary, .legend) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Admin tables */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) .table-scroll {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) td {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) tbody tr:hover {
+    background: #4d382e;
+}
+
+/* Form inputs */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(select, textarea) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(input, textarea)::placeholder {
+    color: var(--dark-muted);
+    opacity: 1;
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) label {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(input, select, textarea):focus {
+    border-color: var(--dark-accent);
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) input:is([type="checkbox"], [type="radio"]) {
+    accent-color: var(--dark-accent);
+}
+
+/* Buttons */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) button {
+    background: #79523f;
+    color: #ffffff;
+    border-color: #79523f;
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) button:hover:not(:disabled) {
+    background: #93634c;
+    border-color: #93634c;
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) button:disabled {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) button:focus-visible {
+    outline: 2px solid var(--dark-accent);
+    outline-offset: 2px;
+}
+
+/* Admin links */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) a:not(.btn):not(.cta) {
+    color: var(--dark-heading);
+}
+
+/* Success and error messages */
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) .msg-ok {
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] :is(
+    .admin-page,
+    [class*="admin-"][class$="-page"]
+) :is(.msg-error, .error) {
+    color: #ffc1b9;
+}
+
+/* Reservation editing */
+
+html[data-theme="dark"] .admin-page .edit-row td {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-page .edit-row select {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+/* Expanded cat profile form */
+
+html[data-theme="dark"] .admin-cats-page #catForm label {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .admin-cats-page :is(
+    #catAbout,
+    #catPersonality,
+    #catLikes,
+    #catDislikes,
+    #catInteractionTips
+) {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-cats-page #catForm :is(
+    input,
+    textarea
+):focus {
+    border-color: var(--dark-accent);
+    box-shadow: 0 0 0 3px rgba(201, 134, 114, 0.15);
+}
+
+/* Cat schedule */
+
+html[data-theme="dark"] .admin-schedule-page .timeline th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-schedule-page .timeline td {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.ok {
+    background: #294b36;
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.few,
+html[data-theme="dark"] .admin-schedule-page .slot.break,
+html[data-theme="dark"] .admin-schedule-page .slot.lunch {
+    background: #594323;
+    color: #f4d59b;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.full,
+html[data-theme="dark"] .admin-schedule-page .slot.out {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.resting {
+    background: #40344f;
+    color: #dac6f5;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.closed,
+html[data-theme="dark"] .admin-schedule-page .slot.shut {
+    background: #39332f;
+    color: #c5afa0;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot.booked {
+    background: #293d59;
+    color: #bfd6ff;
+}
+
+html[data-theme="dark"] .admin-schedule-page .slot small {
+    color: inherit;
+}
+
+/* Reviews */
+
+html[data-theme="dark"] .admin-reviews-page .review-card {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .admin-reviews-page .review-card strong {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .admin-reviews-page .stars {
+    color: #e8bd65;
+}
+
+/* Manage Users */
+
+html[data-theme="dark"] .user-stat {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .user-stat h2 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .user-stat p {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .user-controls input,
+html[data-theme="dark"] .user-controls select {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .user-controls input::placeholder {
+    color: var(--dark-muted);
+    opacity: 1;
+}
+
+html[data-theme="dark"] .user-table-wrapper table {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .user-table-wrapper th {
+    background: #4d382e;
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .user-table-wrapper td {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .user-table-wrapper tbody tr:nth-child(even) {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .user-table-wrapper tbody tr:hover {
+    background: #4d382e;
+}

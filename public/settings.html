@@ -108,6 +108,52 @@
           pic.append(save, picMsg);
           drawPicks(); drawPreview();
           frag.appendChild(pic);
+          
+          // ---------- Appearance settings ----------
+          const appearance = card(
+            'Appearance',
+            'Choose how Purrsona Meow looks on your device.'
+          );
+
+          const themeChoices = el('div', 'theme-choices');
+
+          const lightBtn = el('button', 'theme-option', '☀ Light mode');
+          const darkBtn = el('button', 'theme-option', '☾ Dark mode');
+
+          lightBtn.type = 'button';
+          darkBtn.type = 'button';
+
+          function updateThemeChoices() {
+            const selected = document.documentElement.dataset.theme || 'light';
+
+            lightBtn.classList.toggle('chosen', selected === 'light');
+            darkBtn.classList.toggle('chosen', selected === 'dark');
+
+            lightBtn.setAttribute('aria-pressed', selected === 'light');
+            darkBtn.setAttribute('aria-pressed', selected === 'dark');
+          }
+
+        function selectTheme(theme) {
+          if (!saveUserTheme(theme)) {
+            uiAlert('Unable to save your appearance preference.');
+            return;
+          }
+
+          document.documentElement.dataset.theme = theme;
+          updateThemeChoices();
+        }
+
+          lightBtn.addEventListener('click', () => selectTheme('light'));
+          darkBtn.addEventListener('click', () => selectTheme('dark'));
+
+          themeChoices.append(lightBtn, darkBtn);
+
+          appearance.append(
+            themeChoices,
+           el('p', 'hint', 'Your appearance preference is automatically saved for your account on this browser.'),
+
+          updateThemeChoices(),
+          frag.appendChild(appearance)); 
 
           const prof = card('Your details', isGuest ? 'You can log in with your email or your username. Your email cannot be changed here.' : 'Your username is your login, so it cannot be changed here.');
           const name = input('text', user.name, { maxLength: 80, id: 'setName' });

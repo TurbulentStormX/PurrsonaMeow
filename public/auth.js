@@ -6,8 +6,62 @@ function currentUser() {
   const auth = getAuth();
   return auth ? auth.user : null;
 }
+
+// ----- Account-based appearance preference -----
+
+function getThemeStorageKey() {
+  const user = currentUser();
+
+  if (!user) return null;
+
+  const accountId = user.role === 'guest'
+    ? user.email
+    : user.username;
+
+  if (!accountId) return null;
+
+  return 'purrsona-theme-' + user.role + '-' +
+    String(accountId).trim().toLowerCase();
+}
+
+function getSavedTheme() {
+  const key = getThemeStorageKey();
+
+  if (!key) return 'light';
+
+  try {
+    return localStorage.getItem(key) === 'dark'
+      ? 'dark'
+      : 'light';
+  } catch (e) {
+    return 'light';
+  }
+}
+
+function saveUserTheme(theme) {
+  const key = getThemeStorageKey();
+
+  if (!key) return false;
+
+  if (theme !== 'light' && theme !== 'dark') {
+    return false;
+  }
+
+  try {
+    localStorage.setItem(key, theme);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function logout() {
   clearAuth();
+
+  // Return to light mode without deleting the
+  // account's saved appearance preference.
+  document.documentElement.dataset.theme = 'light';
+
   window.location.href = 'login.html';
 }
 
@@ -20,8 +74,30 @@ function homePageFor(role) {
 }
 
 // The round avatar's icons (the server accepts only these names) and colours
-const AVATAR_ICONS = { cat: '\u{1F431}', paw: '\u{1F43E}', smile: '\u{1F63A}', 'heart-eyes': '\u{1F63B}', sleepy: '\u{1F63D}', lion: '\u{1F981}', tiger: '\u{1F42F}', fish: '\u{1F41F}', coffee: '\u2615', yarn: '\u{1F9F6}' };
-const AVATAR_COLORS = ['#c98672', '#79523f', '#d9a441', '#6b9080', '#5b7db1', '#8e6bb0', '#c0587a', '#4a4a4a'];
+const AVATAR_ICONS = {
+  cat: '\u{1F431}',
+  paw: '\u{1F43E}',
+  smile: '\u{1F63A}',
+  'heart-eyes': '\u{1F63B}',
+  sleepy: '\u{1F63D}',
+  lion: '\u{1F981}',
+  tiger: '\u{1F42F}',
+  fish: '\u{1F41F}',
+  coffee: '\u2615',
+  yarn: '\u{1F9F6}'
+};
+
+const AVATAR_COLORS = [
+  '#c98672',
+  '#79523f',
+  '#d9a441',
+  '#6b9080',
+  '#5b7db1',
+  '#8e6bb0',
+  '#c0587a',
+  '#4a4a4a'
+];
+
 // After Settings changes the user, keep the new details in this browser too
 function updateStoredUser(user) {
   const auth = getAuth();
@@ -32,53 +108,112 @@ function updateStoredUser(user) {
 function addPasswordToggles() {
   document.querySelectorAll('input[type=password]').forEach(function (input) {
     if (input.dataset.hasToggle) return;
+
     input.dataset.hasToggle = '1';
+
     const wrap = document.createElement('span');
     wrap.className = 'pw-wrap';
+
     input.parentNode.insertBefore(wrap, input);
     wrap.appendChild(input);
+
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'pw-toggle';
     button.textContent = 'Show';
+
     button.setAttribute('aria-label', 'Show password');
     button.setAttribute('aria-pressed', 'false');
+
     button.addEventListener('click', function () {
       const show = input.type === 'password';
+
       input.type = show ? 'text' : 'password';
       button.textContent = show ? 'Hide' : 'Show';
-      button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+
+      button.setAttribute(
+        'aria-label',
+        show ? 'Hide password' : 'Show password'
+      );
+
+      button.setAttribute(
+        'aria-pressed',
+        show ? 'true' : 'false'
+      );
     });
+
     wrap.appendChild(button);
   });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addPasswordToggles);
-else addPasswordToggles();
+
+if (document.readyState === 'loading') {
+  document.addEventListener(
+    'DOMContentLoaded',
+    addPasswordToggles
+  );
+} else {
+  addPasswordToggles();
+}
 
 // ----- Password rules (the server checks them too) -----
+
 const PASSWORD_RULES = [
-  { text: '8 to 12 characters',                         test: p => p.length >= 8 && p.length <= 12 },
-  { text: 'An uppercase letter (A-Z)',                  test: p => /[A-Z]/.test(p) },
-  { text: 'A lowercase letter (a-z)',                   test: p => /[a-z]/.test(p) },
-  { text: 'A number (0-9)',                             test: p => /[0-9]/.test(p) },
-  { text: 'A special character, for example ! @ # $ %', test: p => /[^A-Za-z0-9\s]/.test(p) },
-  { text: 'No spaces',                                  test: p => !/\s/.test(p) }
+  {
+    text: '8 to 12 characters',
+    test: p => p.length >= 8 && p.length <= 12
+  },
+  {
+    text: 'An uppercase letter (A-Z)',
+    test: p => /[A-Z]/.test(p)
+  },
+  {
+    text: 'A lowercase letter (a-z)',
+    test: p => /[a-z]/.test(p)
+  },
+  {
+    text: 'A number (0-9)',
+    test: p => /[0-9]/.test(p)
+  },
+  {
+    text: 'A special character, for example ! @ # $ %',
+    test: p => /[^A-Za-z0-9\s]/.test(p)
+  },
+  {
+    text: 'No spaces',
+    test: p => !/\s/.test(p)
+  }
 ];
+
 function passwordProblem(password) {
-  const missing = PASSWORD_RULES.filter(r => !r.test(password)).map(r => r.text);
-  return missing.length === 0 ? '' : 'Your password needs: ' + missing.join('; ') + '.';
+  const missing = PASSWORD_RULES
+    .filter(r => !r.test(password))
+    .map(r => r.text);
+
+  return missing.length === 0
+    ? ''
+    : 'Your password needs: ' + missing.join('; ') + '.';
 }
+
 // A live checklist under a password box. Each rule turns green when it is met.
 function showPasswordChecklist(input, list) {
   list.innerHTML = '';
+
   const items = PASSWORD_RULES.map(function (rule) {
     const li = document.createElement('li');
     li.textContent = rule.text;
     list.appendChild(li);
     return li;
   });
-  function update() { PASSWORD_RULES.forEach((rule, i) => items[i].classList.toggle('met', rule.test(input.value))); }
+
+  function update() {
+    PASSWORD_RULES.forEach((rule, i) =>
+      items[i].classList.toggle(
+        'met',
+        rule.test(input.value)
+      )
+    );
+  }
+
   input.addEventListener('input', update);
   update();
 }
@@ -100,8 +235,10 @@ function guardPage(allowedRoles, wantsTo) {
   // Load the existing login design stylesheet
   if (!document.querySelector('link[href="auth-design.css"]')) {
     const stylesheet = document.createElement('link');
+
     stylesheet.rel = 'stylesheet';
     stylesheet.href = 'auth-design.css';
+
     document.head.appendChild(stylesheet);
   }
 
@@ -130,6 +267,7 @@ function guardPage(allowedRoles, wantsTo) {
   box.className = 'card auth-card';
 
   const title = document.createElement('h1');
+
   const description = document.createElement('p');
   description.className = 'auth-description';
 
@@ -140,12 +278,14 @@ function guardPage(allowedRoles, wantsTo) {
 
   function button(label, href, secondary = false) {
     const a = document.createElement('a');
+
     a.className = secondary
       ? 'cta auth-access-secondary'
       : 'cta';
 
     a.href = href;
     a.textContent = label;
+
     actions.appendChild(a);
   }
 

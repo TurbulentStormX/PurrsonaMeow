@@ -1,6 +1,29 @@
 // Needs auth.js loaded first (for currentUser and logout).
 // Draws the header, the fixed side menu (with a search box for screens), and the footer on every page.
 
+// ================================ Website appearance ================================
+
+function applySavedTheme() {
+    const theme = typeof getSavedTheme === 'function'
+        ? getSavedTheme()
+        : 'light';
+
+    document.documentElement.dataset.theme = theme;
+}
+
+applySavedTheme();
+
+// Load the shared theme stylesheet.
+if (!document.getElementById('purrsona-theme-css')) {
+    const themeStylesheet = document.createElement('link');
+
+    themeStylesheet.id = 'purrsona-theme-css';
+    themeStylesheet.rel = 'stylesheet';
+    themeStylesheet.href = 'theme.css';
+
+    document.head.appendChild(themeStylesheet);
+}
+
 // Every screen, for the menu and for the search box: [file, title, words people might type, who can see it]
 // who: 'all', or a list of 'visitor' (not logged in), 'guest', 'handler', 'admin'
 const PAGES = [
@@ -317,6 +340,8 @@ function setupHeaderSearch(user) {
 }
 
 function renderLayout(activePage) {
+  applySavedTheme();
+
   const user = currentUser();
   const staffUser = !!user && (user.role === 'handler' || user.role === 'admin');
   const searchBox = true
