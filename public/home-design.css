@@ -76,7 +76,7 @@ body:has(.home-page) .site-footer a {
 /* The cat and the search bar share one box, so the bar always sits across the cat's forehead */
 .hero-stage {
     position: relative;
-    width: min(820px, 94vw);
+    width: min(820px, 100%);
     margin: 10px auto 0;
     aspect-ratio: 731 / 440;
 }
@@ -85,6 +85,7 @@ body:has(.home-page) .site-footer a {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
     pointer-events: none;
     user-select: none;
 }
@@ -431,4 +432,112 @@ body:has(.home-page) .site-footer a {
     .home-page a {
         transition: none;
     }
+}
+
+/* =========================================
+   HOME — STAFF DEPARTMENTS
+========================================= */
+
+.home-departments {
+  padding: 40px 24px;
+  text-align: center;
+  background: #e5d6c8;
+  border-radius: 18px;
+  margin-top: 24px;
+}
+
+.home-departments .section-eyebrow {
+  color: #79523f;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.home-departments h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  color: #45332e;
+  margin: 0 0 12px;
+}
+
+.home-departments .departments-intro {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #79523f;
+  margin: 0 auto 28px;
+}
+
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.department-card {
+  box-sizing: border-box;
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 16px;
+  padding: 24px 18px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.department-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(69, 51, 46, 0.12);
+}
+
+.department-icon {
+  display: block;
+  font-size: 32px;
+  color: #79523f;
+  margin-bottom: 14px;
+}
+
+.department-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.4;
+  color: #79523f;
+  margin: 0 0 12px;
+}
+
+.department-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #45332e;
+  margin: 0;
+}
+
+/* Tablet view */
+
+@media (max-width: 1000px) {
+  .departments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile view */
+
+@media (max-width: 550px) {
+  .home-departments {
+    padding: 28px 16px;
+  }
+
+  .departments-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .department-card {
+    padding: 20px 16px;
+  }
+
+  .department-card h3 {
+    font-size: 18px;
+  }
 }
