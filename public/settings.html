@@ -148,12 +148,13 @@
 
           themeChoices.append(lightBtn, darkBtn);
 
-          appearance.append(
-            themeChoices,
-           el('p', 'hint', 'Your appearance preference is automatically saved for your account on this browser.'),
+         appearance.append(
+          themeChoices,
+          el('p', 'hint', 'Your appearance preference is automatically saved for your account on this browser.')
+        );
 
-          updateThemeChoices(),
-          frag.appendChild(appearance)); 
+        updateThemeChoices();
+        frag.appendChild(appearance);
 
           const prof = card('Your details', isGuest ? 'You can log in with your email or your username. Your email cannot be changed here.' : 'Your username is your login, so it cannot be changed here.');
           const name = input('text', user.name, { maxLength: 80, id: 'setName' });
