@@ -248,7 +248,9 @@
           [o.code, o.zone, orderItemsText(o), money(o.total)].forEach(v => { tr.insertCell().textContent = v; });
           tr.insertCell().appendChild(statusPill(o.status));
           const action = tr.insertCell();
-          if (o.status === 'Ordered') {
+          if (o.status === 'Ordered' && !o.paid) {
+            action.textContent = 'Waiting for payment';
+          } else if (o.status === 'Ordered') {
             action.appendChild(button('Mark served', async function () {
               const done = await markOrderServed(o.code);
               if (!done.ok) await uiAlert(done.error);

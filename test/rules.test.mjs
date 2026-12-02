@@ -542,6 +542,8 @@ test('orders: a handler serves only the orders for their own rooms; the admin ca
   const o = s.call('placeOrder', CAT, b.code, [{ id: 'd1', qty: 1 }]).order;
   assert.match(s.call('markOrderServed', o.code, { role: 'handler', name: 'Ben' }).error, /not for one of your rooms/);
   assert.match(s.call('markOrderServed', 'OR-9999', { role: 'admin', name: 'Admin' }).error, /not found/);
+  assert.match(s.call('markOrderServed', o.code, { role: 'handler', name: 'Aisha' }).error, /not been paid/);
+  assert.equal(s.call('payOrder', o.code, 'PayNow', CAT.email).order.paid, true);
   assert.equal(s.call('markOrderServed', o.code, { role: 'handler', name: 'Aisha' }).order.status, 'Served');
   assert.match(s.call('markOrderServed', o.code, { role: 'admin', name: 'Admin' }).error, /already served/);
 });

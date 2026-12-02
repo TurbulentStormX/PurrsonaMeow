@@ -88,7 +88,9 @@
             tr.insertCell().textContent = money(o.total);
             tr.insertCell().appendChild(statusPill(o.status));
             const action = tr.insertCell();
-            if (o.status === 'Ordered') {
+            if (o.status === 'Ordered' && !o.paid) {
+              action.textContent = 'Waiting for payment';
+            } else if (o.status === 'Ordered') {
               const b = el('button', '', 'Mark served');
               b.addEventListener('click', async function () {
                 const done = await markOrderServed(o.code);

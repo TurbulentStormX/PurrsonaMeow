@@ -350,6 +350,9 @@ test('handler page: sessions arrive through the cats, the handler finishes them,
   const o = (await e.act('placeOrder', { reservationCode: a.code, lines: [{ id: 'd1', qty: 1 }] }, e.tokens.cat)).data.order;
   const h = await as(e, 'aisha');
   let w = await h.open('handler.html');
+  assert.match(text(w, '#orderRows'), /Waiting for payment/);
+  await e.act('payOrder', { code: o.code, method: 'PayNow' }, e.tokens.cat);
+  w = await h.open('handler.html');
   assert.ok(text(w, '#rows').includes(a.code) && !text(w, '#rows').includes(b.code) && !text(w, 'main').includes('Take this session'));
   assert.deepEqual($$(w, '#myCats .who-card strong').map(x => x.textContent), ['Fluffy', 'Moody', 'Madinah']);
   const clockBefore2 = e.clock.now;
@@ -506,11 +509,13 @@ test('orders: the guest orders from the Menu (the server sets the prices); the a
   await click(buttonByText(row(w, '.menu-item', 'Latte'), 'Add'));
   await click(buttonByText(row(w, '.menu-item', 'Iced Lemon Tea'), 'Add'));
   assert.ok(w.document.getElementById('orderReservation').textContent.includes(booked.code));
+  w.__confirmAnswer = false;                                                              // "Pay later"
   await click([...w.document.querySelectorAll('#cartBox button')].find(x => /place/i.test(x.textContent)));
   const order = (await store(e)).orders[0];
   assert.deepEqual([order.total, order.handler, order.items.map(i => [i.name, i.qty, i.price])], [15.5, 'Aisha', [['Latte', 2, 5.5], ['Iced Lemon Tea', 1, 4.5]]]);
-  assert.ok(w.__alerts.some(m => m.includes('Order placed!') && m.includes('P1 - Private Room 1')));
+  assert.ok(w.__confirms.some(m => m.includes('Order placed!') && m.includes('P1 - Private Room 1')));
   const a = await as(e, 'admin');
+  await e.act('payOrder', { code: order.code, method: 'PayNow' }, e.tokens.cat);
   w = await a.open('admin-orders.html');
   await click(buttonByText($(w, '#rows tr'), 'Mark served'));
   assert.equal((await store(e)).orders[0].status, 'Served');
@@ -751,7 +756,10 @@ test('staff: session orders page groups orders under each session and room; cat 
   const cards = $$(w, '.so-card');
   assert.equal(cards.length, 1, 'only my own sessions (Ben has the other one)');
   assert.ok(cards[0].textContent.includes(a.code) && cards[0].textContent.includes('P1 - Private Room 1') && cards[0].textContent.includes(o.code));
-  await click(buttonByText(cards[0], 'Mark served'));
+  assert.match(cards[0].textContent, /Waiting for payment/);
+  await e.act('payOrder', { code: o.code, method: 'Card' }, e.tokens.cat);
+  w = await h.open('session-orders.html');
+  await click(buttonByText($$(w, '.so-card')[0], 'Mark served'));
   assert.equal((await store(e)).orders[0].status, 'Served');
   const ben = await as(e, 'ben');
   w = await ben.open('session-orders.html');
@@ -798,5 +806,34 @@ test('pay page with real PayNow on: no practice card, and coming back from HitPa
   w = await g.open('pay.html?code=' + b.code + '&back=1');
   await until(() => /Paid\. Thank you!/.test(text(w, '#payBox')), 'the payment to be confirmed', 8000);
   assert.ok(text(w, '#payBox').includes('HP-ZZ11YY22 | PayNow | S$30.00'));
+  noErrors(g);
+});
+
+test('reschedule page: the guest picks a new day and time, sessions shows the button, and the order list has pay links', async () => {
+  const e = await world();
+  const b = (await e.book(e.tokens.cat, { cats: ['c1'], time: '14:00' })).data.reservation;
+  const g = await as(e, 'cat');
+  let w = await g.open('sessions.html');
+  assert.ok(linkByText($(w, '#myReservations'), "Can't make it? Change time"), 'the change-time link is shown');
+  w = await g.open('reschedule.html?code=' + b.code);
+  assert.match(text(w, '#reBox'), /Move your booking|Change your booking time/);
+  const dateEl = $(w, '#newDate');
+  dateEl.value = TOMORROW; dateEl.dispatchEvent(new w.Event('change'));
+  const buttons = $$(w, '#newTimes button');
+  assert.ok(buttons.length >= 5 && buttons.some(x => !x.disabled));
+  await click(buttons.find(x => x.textContent.includes('4:00 PM')));
+  await until(() => w.__confirms.length > 0);
+  assert.ok(w.__confirms[0].includes('4:00 PM'));
+  await until(async () => (await store(e)).reservations.find(r => r.code === b.code).time === '16:00');
+  assert.ok(w.__alerts.some(m => m.includes('Done!')));
+  // an order shows a Pay link on the sessions page, and the pay page shows the order
+  const o = (await e.act('placeOrder', { reservationCode: b.code, lines: [{ id: 'd1', qty: 1 }] }, e.tokens.cat)).data.order;
+  w = await g.open('sessions.html');
+  assert.ok([...$(w, '#myOrders').querySelectorAll('a')].find(a => a.textContent.startsWith('Pay S$')));
+  w = await g.open('pay.html?order=' + o.code);
+  assert.ok(text(w, '#payBox').includes(o.code) && text(w, '#payBox').includes('Pay for your order'));
+  await click($(w, '#payBtn'));
+  await until(async () => (await store(e)).orders[0].paid === true);
+  assert.match(text(w, '#payBox'), /Paid\. Thank you/);
   noErrors(g);
 });

@@ -288,9 +288,10 @@
       if (lines.length === 0) { await uiAlert('Your order is empty.'); return; }
       const done = await placeOrder(user, code, lines);
       if (!done.ok) { await uiAlert(done.error); return; }
-      await uiAlert('Order placed! Your order code is ' + done.order.code + '. It will be brought to ' + done.order.zone + '.', { title: 'Order placed', okText: 'Great!' });
       cart = {};
       renderCart();
+      const payNow = await uiConfirm('Order placed! Your order code is ' + done.order.code + '. It will be brought to ' + done.order.zone + ' once you have paid (' + money(done.order.total) + '). Pay now? An unpaid order is cancelled after 30 minutes.', { title: 'Order placed', okText: 'Pay now', cancelText: 'Pay later' });
+      if (payNow) window.location.href = 'pay.html?order=' + encodeURIComponent(done.order.code);
     }
 
     renderBanner();

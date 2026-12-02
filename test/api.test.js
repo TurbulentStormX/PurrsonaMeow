@@ -294,6 +294,8 @@ test('actions: the whole booking life - book, pay, cancel with a refund, finish,
   assert.equal((await e.act('payReservation', { code: a.code, method: 'Card' }, cat)).data.reservation.payment.amount, 60);
   const o = (await e.act('placeOrder', { reservationCode: a.code, lines: [{ id: 'd1', qty: 2 }, { id: 's1', qty: 1 }] }, cat)).data.order;
   assert.deepEqual([o.total, o.handler], [17.5, 'Aisha']);
+  assert.match((await e.act('markOrderServed', { code: o.code }, aisha)).data.error, /not been paid/);
+  assert.equal((await e.act('payOrder', { code: o.code, method: 'PayNow' }, cat)).data.order.paid, true);
   assert.match((await e.act('markOrderServed', { code: o.code }, e.tokens.ben)).data.error, /not for one of your rooms/);
   assert.equal((await e.act('markOrderServed', { code: o.code }, aisha)).data.order.status, 'Served');
   const clockBefore = e.clock.now; e.clock.now = new Date(TOMORROW + 'T23:00:00').getTime();   // the session is over

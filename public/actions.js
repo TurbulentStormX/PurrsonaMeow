@@ -19,6 +19,9 @@ async function serverAction(name, args) {
 async function createReservation(user, f) { return serverAction('createReservation', { f }); }
 async function cancelReservation(code) { return serverAction('cancelReservation', { code }); }
 async function payReservation(code, method) { return serverAction('payReservation', { code, method }); }
+async function rescheduleReservation(code, date, time) { return serverAction('rescheduleReservation', { code, date, time }); }
+async function payOrder(code, method) { return serverAction('payOrder', { code, method }); }
+async function cancelOrder(code) { return serverAction('cancelOrder', { code }); }
 async function payCancellationFee(code, method) { return serverAction('payCancellationFee', { code, method }); }
 async function setCatStatus(catId, active, note) { return serverAction('setCatStatus', { catId, active, note }); }
 async function editReservation(code, changes) { return serverAction('editReservation', { code, changes }); }

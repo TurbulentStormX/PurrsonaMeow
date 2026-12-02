@@ -5,6 +5,7 @@ import express from 'express';
 export default function payRoutes(app, ctx) {
   const { store, engine, mutex, optionalAuth } = ctx;
   const refOf = (code, kind) => code + ':' + kind;
+  const kindOf = k => (k === 'fee' || k === 'order') ? k : 'booking';
   const baseUrl = req => (process.env.PUBLIC_URL || (req.protocol + '://' + req.get('host'))).replace(/\/+$/, '');
 
   // Mark the booking paid (one change at a time, like every rule), then send the receipt email.
@@ -33,14 +34,14 @@ export default function payRoutes(app, ctx) {
     const user = req.user;
     if (!user || user.role !== 'guest') return res.status(401).json({ ok: false, error: 'Please log in.' });
     const code = String((req.body || {}).code || '');
-    const kind = (req.body || {}).kind === 'fee' ? 'fee' : 'booking';
+    const kind = kindOf((req.body || {}).kind);
     try {
       const check = await mutex.run(async () => engine.call(await store.loadAll(), [], 'beginOnlinePayment', [code, kind, user.email]).result);
       if (!check.ok) return res.status(400).json({ ok: false, error: check.error });
       const pay = await ctx.hitpay.createPayment({
         amount: check.amount, reference: refOf(code, kind), name: user.name, email: user.email,
-        purpose: (kind === 'fee' ? 'Cancellation fee ' : 'Booking ') + code,
-        redirectUrl: baseUrl(req) + '/pay.html?code=' + encodeURIComponent(code) + '&back=1',
+        purpose: (kind === 'fee' ? 'Cancellation fee ' : kind === 'order' ? 'Food order ' : 'Booking ') + code,
+        redirectUrl: baseUrl(req) + '/pay.html?' + (kind === 'order' ? 'order=' : 'code=') + encodeURIComponent(code) + '&back=1',
         webhookUrl: baseUrl(req) + '/api/pay/webhook'
       });
       await mutex.run(async () => {
@@ -66,7 +67,7 @@ export default function payRoutes(app, ctx) {
       if (body.status === 'completed') {
         const ref = String(body.reference_number || '');
         const cut = ref.lastIndexOf(':');
-        if (cut > 0) await settle(ref.slice(0, cut), ref.slice(cut + 1) === 'fee' ? 'fee' : 'booking', body.payment_id || body.payment_request_id, Number(body.amount));
+        if (cut > 0) await settle(ref.slice(0, cut), kindOf(ref.slice(cut + 1)), body.payment_id || body.payment_request_id, Number(body.amount));
       }
       res.json({ ok: true });
     } catch (err) {
@@ -81,11 +82,15 @@ export default function payRoutes(app, ctx) {
     const user = req.user;
     if (!user || user.role !== 'guest') return res.status(401).json({ ok: false, error: 'Please log in.' });
     const code = String(req.query.code || '');
-    const kind = req.query.kind === 'fee' ? 'fee' : 'booking';
-    const find = async () => (await store.loadAll()).reservations.find(r => r.code === code && (r.email || '').toLowerCase() === String(user.email).toLowerCase());
+    const kind = kindOf(req.query.kind);
+    const mine = x => x && (x.email || '').toLowerCase() === String(user.email).toLowerCase();
+    const find = async () => {
+      const snap = await store.loadAll();
+      return (kind === 'order' ? snap.orders : snap.reservations).find(r => r.code === code && mine(r));
+    };
     try {
       let r = await find();
-      if (!r) return res.status(404).json({ ok: false, error: 'Booking not found.' });
+      if (!r) return res.status(404).json({ ok: false, error: kind === 'order' ? 'Order not found.' : 'Booking not found.' });
       const isPaid = x => kind === 'fee' ? !!x.feePaid : !!x.paid;
       if (!isPaid(r) && ctx.hitpay && ctx.hitpay.enabled && r.payRequest && r.payRequest.kind === kind) {
         const state = await ctx.hitpay.getPayment(r.payRequest.id);

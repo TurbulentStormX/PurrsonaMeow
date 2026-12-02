@@ -244,6 +244,13 @@
               payFee.textContent = 'Pay fee';
               action.appendChild(payFee);
             }
+            if (r.status === 'Assigned' && !whyCannotReschedule(r)) {
+              const move = document.createElement('a');
+              move.href = 'reschedule.html?code=' + encodeURIComponent(r.code);
+              move.textContent = "Can't make it? Change time";
+              move.style.marginRight = '6px';
+              action.appendChild(move);
+            }
             if (r.status === 'Requested' || r.status === 'Assigned') {
               const btn = document.createElement('button');
               btn.textContent = 'Cancel';
@@ -274,11 +281,23 @@
           ordersBox.appendChild(none);
         } else {
           const table = document.createElement('table');
-          table.innerHTML = '<tr><th>Order</th><th>Booking</th><th>Room</th><th>Items</th><th>Total</th><th>Status</th></tr>';
+          table.innerHTML = '<tr><th>Order</th><th>Booking</th><th>Room</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th></tr>';
           orders.forEach(function (o) {
             const row = table.insertRow();
             [o.code, o.reservation, o.zone, orderItemsText(o), money(o.total)].forEach(v => { row.insertCell().textContent = v; });
             row.insertCell().appendChild(statusPill(o.status));
+            const payCell = row.insertCell();
+            if (o.status === 'Cancelled') {
+              payCell.textContent = o.paid ? 'Refund ' + money(o.total) + ' (by the cafe)' : 'Not charged';
+            } else if (o.paid) {
+              payCell.textContent = 'Paid';
+            } else {
+              const pay = document.createElement('a');
+              pay.className = 'cta';
+              pay.href = 'pay.html?order=' + encodeURIComponent(o.code);
+              pay.textContent = 'Pay ' + money(o.total);
+              payCell.appendChild(pay);
+            }
           });
           ordersBox.appendChild(table);
         }

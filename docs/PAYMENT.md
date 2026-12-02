@@ -30,3 +30,18 @@ Use the sandbox dashboard (`dashboard.sandbox.hit-pay.com`). On HitPay's sandbox
 - **Refunds are manual.** The site works out the refund amount; send the money back from the HitPay dashboard (Transactions).
 - A payment that arrives for a booking that was already cancelled or the wrong amount is not accepted. The server log says `needs a manual refund`.
 - Going live needs a verified HitPay business account and the live keys.
+
+## Food, drink and cat-treat orders (v17)
+
+- An order is created **unpaid**. The cat handler can only press "Mark served" once it is paid; until then the staff pages say "Waiting for payment".
+- After "Place order" the guest is offered **Pay now** (or **Pay later** from My orders on the Sessions page). The pay page is `pay.html?order=OR-1001`.
+- With HitPay on, it uses the same flow as a booking with reference `OR-1001:order`. With HitPay off, the practice Card/PayNow buttons work.
+- An order that is still unpaid after **30 minutes** is cancelled by itself (`ORDER_PAY_MINUTES` in `public/bookings.js`). Cancelling a booking cancels its open orders too.
+- A **paid** order that gets cancelled is marked `refund` = its total. Refunds are still done by hand in the HitPay dashboard.
+
+## Rescheduling (v17)
+
+- A guest can move a confirmed booking from Sessions -> "Can't make it? Change time" (`reschedule.html?code=...`).
+- Rules (top of the rescheduling section in `public/bookings.js`): at least **24 hours** before it starts (`RESCHEDULE_HOURS`), at most **2** times (`RESCHEDULE_MAX`), same session, hours, guests and cats, same price. A day with a higher hourly rate is refused.
+- If the old room is not free, another room of the same session is tried. The handler is kept if free, otherwise a new one is chosen. The pay-by deadline is recalculated.
+- A booking that is already paid stays paid. The old time is kept in `rescheduledFrom`, and the guest gets an email.

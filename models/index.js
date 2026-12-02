@@ -161,6 +161,7 @@ export function buildModels(strict = true, instance = mongoose) {
       feePayment: sub({ method: { type: String, enum: ['PayNow', 'Card'] }, ref: String, amount: Number, paidAt: String }),
       payRequest: sub({ id: String, kind: String, amount: Number, createdAt: String }),     // the HitPay payment started for this booking
       payBy: str(40), autoConcluded: Boolean,
+      rescheduleCount: Number, rescheduledFrom: [sub({ date: String, time: String, roomName: String, at: String })],
       noShow: Boolean, endedEarly: Boolean, endedAtMin: Number, concludedAt: str(40), concludedBy: { type: String, enum: ['staff', 'auto'] },                           // pay-before time, and set when the cafe concluded it by itself
       pricePerGuest: Number, assignedBy: str(20), reopenedReason: str(200)      // only on bookings made by older versions
     }, 'code'),
@@ -183,7 +184,11 @@ export function buildModels(strict = true, instance = mongoose) {
       zone: str(100), handler: str(80), email: str(200),
       items: [sub({ name: String, qty: Number, price: Number })],     // copied from the menu when ordered
       total: Number,
-      status: { type: String, enum: ['Ordered', 'Served'], default: 'Ordered' },
+      status: { type: String, enum: ['Ordered', 'Served', 'Cancelled'], default: 'Ordered' },
+      paid: { type: Boolean, default: false },
+      payment: sub({ method: String, ref: String, amount: Number, paidAt: String }),
+      payRequest: sub({ id: String, kind: String, amount: Number, createdAt: String }),
+      cancelReason: str(100), cancelledAt: str(40), refund: Number,
       placed: str(40)
     }, 'code')
   };

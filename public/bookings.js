@@ -403,6 +403,12 @@ function cancelReservation(code, by, userEmail, now) {
   r.cancelledBy = by;
   r.cancelledAt = now.toISOString();
   saveReservations(list);
+  const orders = loadOrders();
+  let touched = false;
+  orders.forEach(function (o) {
+    if (o.reservation === r.code && o.status === 'Ordered') { cancelOrderRecord(o, 'The booking was cancelled', now); touched = true; }
+  });
+  if (touched) saveOrders(orders);
   return { ok: true, reservation: r, refund: r.refund, percent: r.refundPercent, fee: fee, feeDue: r.paid ? 0 : fee };
 }
 
@@ -420,11 +426,93 @@ function payCancellationFee(code, method, userEmail) {
   return { ok: true, reservation: r };
 }
 
+// ---------- rescheduling (a guest who cannot make it moves the booking to another day or time) ----------
+// Free until RESCHEDULE_HOURS before the start, up to RESCHEDULE_MAX times. The session, the hours, the guests and the cats stay
+// the same. The guest keeps the price they booked at, and cannot move to a day that costs more per hour.
+const RESCHEDULE_HOURS = 24;
+const RESCHEDULE_MAX = 2;
+function whyCannotReschedule(r, now) {
+  now = now || new Date();
+  if (r.status !== 'Assigned') return 'Only a confirmed booking can be moved.';
+  if (hoursUntil(r.date, r.time, now) < RESCHEDULE_HOURS) return 'A booking can be moved up to ' + RESCHEDULE_HOURS + ' hours before it starts. You can still cancel it (cancellation fees apply).';
+  if ((r.rescheduleCount || 0) >= RESCHEDULE_MAX) return 'This booking has already been moved ' + RESCHEDULE_MAX + ' times. You can still cancel it.';
+  return '';
+}
+// Would the booking fit on this date and time? Looks at the same room first, then the other rooms of the session.
+function checkReschedule(r, date, time, now) {
+  now = now || new Date();
+  const fail = error => ({ ok: false, error: error });
+  const why = whyCannotReschedule(r, now);
+  if (why) return fail(why);
+  const session = sessionById(r.sessionId);
+  if (!session || !session.active) return fail('This session is not available any more. Please contact us.');
+  if (!date || !time) return fail('Please choose a date and a start time.');
+  if (date === r.date && time === r.time) return fail('That is the time you already have.');
+  if (slotStartDate(date, time) <= now) return fail('That time has already passed. Please choose a later time or date.');
+  if (hoursUntil(date, time, now) < RESCHEDULE_HOURS) return fail('Please choose a time at least ' + RESCHEDULE_HOURS + ' hours from now.');
+  const hours = bookingHours(r);
+  let roomId = null, closedReason = '';
+  const tryRooms = [r.roomId].concat((session.rooms || []).filter(id => id !== r.roomId));
+  for (const id of tryRooms) {
+    const room = loadRooms().find(x => x.id === id);
+    if (!room || !room.active) continue;
+    const check = roomCheck(id, r.sessionId, date, time, hours, r.code);
+    if (check.state === 'closed') { closedReason = check.reason; continue; }
+    if (check.left >= r.guests) { roomId = id; break; }
+  }
+  if (!roomId) return fail(closedReason || 'Sorry, no room is free then for ' + r.guests + ' guest(s). Please choose another time.');
+  const catProblem = whyCatsNotOk(session, r.cats || [], date, time, hours, r.code);
+  if (catProblem) return fail(catProblem);
+  const rate = rateFor(session.id, date);
+  if (!rate) return fail('No rate has been set for that day, so it cannot be booked yet. Please contact us.');
+  if (rate.pricePerHour > r.pricePerHour) return fail('That day costs ' + money(rate.pricePerHour) + ' per hour, and your booking is ' + money(r.pricePerHour) + ' per hour. Please choose a day with the same or a lower rate, or cancel and book again.');
+  let handler = null;
+  const sameHandler = handlerUsernameOf(r);
+  if (sameHandler && whyHandlerCannot(sameHandler, roomId, date, time, hours, r.code) === '') handler = { username: sameHandler, by: r.handlerBy || 'auto' };
+  else handler = chooseHandler(roomId, date, time, hours, r.cats || [], r.code, '');
+  if (!handler) return fail('Sorry, none of our cat handlers is free then. Please choose another time.');
+  return { ok: true, roomId: roomId, handler: handler, rate: rate, hours: hours };
+}
+// The start times (every whole hour the cafe is open) that work for this booking on a date, for the page to list
+function rescheduleTimes(code, date, now) {
+  const r = loadReservations().find(x => x.code === code);
+  if (!r || !date) return [];
+  const info = dayInfo(date);
+  if (!info.open) return [];
+  const out = [];
+  for (let m = Math.ceil(toMin(info.from) / 60) * 60; m < toMin(info.to); m += 60) {
+    const t = fromMin(m);
+    const check = checkReschedule(r, date, t, now);
+    out.push({ time: t, ok: check.ok, error: check.ok ? '' : check.error });
+  }
+  return out;
+}
+function rescheduleReservation(code, userEmail, date, time, now) {
+  now = now || new Date();
+  const list = loadReservations();
+  const r = list.find(x => x.code === code);
+  if (!r || (r.email || '').toLowerCase() !== (userEmail || '').toLowerCase()) return { ok: false, error: 'That booking is not yours.' };
+  const check = checkReschedule(r, date, time, now);
+  if (!check.ok) return check;
+  const room = loadRooms().find(x => x.id === check.roomId);
+  const before = { date: r.date, time: r.time, roomName: r.roomName, at: now.toISOString() };
+  r.rescheduledFrom = (r.rescheduledFrom || []).concat([before]);
+  r.rescheduleCount = (r.rescheduleCount || 0) + 1;
+  r.date = date; r.time = time; r.endTime = fromMin(toMin(time) + check.hours * 60);
+  r.roomId = room.id; r.roomCode = room.code; r.roomName = room.name; r.zone = roomLabel(room);
+  r.handler = handlerName(check.handler.username); r.handlerUsername = check.handler.username; r.handlerBy = check.handler.by;
+  r.payBy = payDeadline(date, time, now).toISOString();
+  r.needsAttention = ''; r.needsHandler = false;
+  saveReservations(list);
+  return { ok: true, reservation: r, before: before };
+}
+
 // ---------- real online payment (HitPay PayNow) ----------
 // The server starts a HitPay payment, and only HitPay's own message (the webhook) can mark a booking as paid.
 // kind is 'booking' (the session price) or 'fee' (a late-cancellation fee that is still owed).
 // Step 1: is this guest allowed to pay this now, and how much?
 function beginOnlinePayment(code, kind, userEmail) {
+  if (kind === 'order') return beginOrderPayment(code, userEmail);
   const r = loadReservations().find(x => x.code === code);
   if (!r) return { ok: false, error: 'Booking not found.' };
   if ((r.email || '').toLowerCase() !== (userEmail || '').toLowerCase()) return { ok: false, error: 'That booking is not yours.' };
@@ -438,6 +526,7 @@ function beginOnlinePayment(code, kind, userEmail) {
 }
 // Step 2: remember which HitPay payment request belongs to the booking (so "check my payment" can ask HitPay)
 function attachPayRequest(code, kind, requestId, amount) {
+  if (kind === 'order') return attachOrderPayRequest(code, requestId, amount);
   const list = loadReservations();
   const r = list.find(x => x.code === code);
   if (!r) return { ok: false, error: 'Booking not found.' };
@@ -447,6 +536,7 @@ function attachPayRequest(code, kind, requestId, amount) {
 }
 // Step 3: HitPay says it was paid. The amount must match what we asked for. A payment that arrives twice is ignored.
 function completeOnlinePayment(code, kind, paymentId, amountPaid) {
+  if (kind === 'order') return completeOrderPayment(code, paymentId, amountPaid);
   const list = loadReservations();
   const r = list.find(x => x.code === code);
   if (!r) return { ok: false, error: 'Booking not found.' };
@@ -502,7 +592,22 @@ function sweepBookings(now) {
     }
   });
   if (cancelled.length || concluded.length) saveReservations(list);
-  return { ok: true, cancelled: cancelled, concluded: concluded };
+
+  // unpaid orders are cancelled after ORDER_PAY_MINUTES, and so is any open order whose booking is over or cancelled
+  const orders = loadOrders();
+  const cancelledOrders = [];
+  orders.forEach(function (o) {
+    if (o.status !== 'Ordered') return;
+    const r = list.find(x => x.code === o.reservation);
+    const over = !r || r.status === 'Cancelled' || r.status === 'Concluded';
+    const stale = !o.paid && o.placed && (new Date(o.placed).getTime() + ORDER_PAY_MINUTES * 60000) <= now.getTime();
+    if ((over && !o.paid) || (stale)) {
+      cancelOrderRecord(o, over ? 'The booking is over' : 'Not paid in time', now);
+      cancelledOrders.push(o.code);
+    }
+  });
+  if (cancelledOrders.length) saveOrders(orders);
+  return { ok: true, cancelled: cancelled, concluded: concluded, cancelledOrders: cancelledOrders };
 }
 
 // ---------- a handler changes the status of one of their cats ----------
@@ -804,7 +909,7 @@ function placeOrder(user, reservationCode, lines) {
   let n = 1001 + orders.length;
   while (orders.some(o => o.code === 'OR-' + n)) n++;
   const order = { code: 'OR-' + n, reservation: r.code, zone: r.zone, handler: r.handler, email: r.email, items: items,
-                  total: round2(total), status: 'Ordered', placed: new Date().toISOString() };
+                  total: round2(total), status: 'Ordered', paid: false, payment: null, placed: new Date().toISOString() };
   orders.push(order);
   saveOrders(orders);
   return { ok: true, order: order };
@@ -815,8 +920,73 @@ function markOrderServed(orderCode, by) {
   const o = orders.find(x => x.code === orderCode);
   if (!o) return { ok: false, error: 'Order not found.' };
   if (by.role === 'handler' && o.handler !== by.name) return { ok: false, error: 'That order is not for one of your rooms.' };
+  if (o.status === 'Cancelled') return { ok: false, error: 'This order was cancelled.' };
   if (o.status !== 'Ordered') return { ok: false, error: 'This order is already served.' };
+  if (!o.paid) return { ok: false, error: 'This order has not been paid yet. Please wait until the guest has paid.' };
   o.status = 'Served';
+  saveOrders(orders);
+  return { ok: true, order: o };
+}
+
+// ---------- paying for a food, drink or cat-treat order ----------
+// An order is only for the handler to bring once it is paid. An order that stays unpaid is cancelled after this many minutes.
+const ORDER_PAY_MINUTES = 30;
+function orderOf(code) { return loadOrders().find(x => x.code === code); }
+function cancelOrderRecord(o, reason, now) {
+  o.status = 'Cancelled';
+  o.cancelReason = reason;
+  o.cancelledAt = (now || new Date()).toISOString();
+  if (o.paid) o.refund = o.total;                                    // paid but never served: the cafe sends the money back
+}
+// practice payment (used only while real PayNow is switched off)
+function payOrder(code, method, userEmail) {
+  const orders = loadOrders();
+  const o = orders.find(x => x.code === code);
+  if (!o || (o.email || '').toLowerCase() !== (userEmail || '').toLowerCase()) return { ok: false, error: 'That order is not yours.' };
+  if (o.status !== 'Ordered') return { ok: false, error: 'This order cannot be paid now.' };
+  if (o.paid) return { ok: false, error: 'This order is already paid.' };
+  if (!PAY_METHODS.includes(method)) return { ok: false, error: 'Please choose a payment method.' };
+  o.paid = true;
+  o.payment = { method: method, ref: 'PAY-' + newReservationCode([]).slice(3), amount: o.total, paidAt: new Date().toISOString() };
+  saveOrders(orders);
+  return { ok: true, order: o };
+}
+// a guest takes back an order that is not paid yet
+function cancelOrder(code, userEmail, now) {
+  const orders = loadOrders();
+  const o = orders.find(x => x.code === code);
+  if (!o || (o.email || '').toLowerCase() !== (userEmail || '').toLowerCase()) return { ok: false, error: 'That order is not yours.' };
+  if (o.status !== 'Ordered') return { ok: false, error: 'This order cannot be cancelled now.' };
+  if (o.paid) return { ok: false, error: 'This order is already paid. Please ask your cat handler.' };
+  cancelOrderRecord(o, 'Cancelled by customer', now);
+  saveOrders(orders);
+  return { ok: true, order: o };
+}
+// the HitPay version, in three steps like the booking payment above
+function beginOrderPayment(code, userEmail) {
+  const o = orderOf(code);
+  if (!o || (o.email || '').toLowerCase() !== (userEmail || '').toLowerCase()) return { ok: false, error: 'That order is not yours.' };
+  if (o.status !== 'Ordered') return { ok: false, error: 'This order cannot be paid now.' };
+  if (o.paid) return { ok: false, error: 'This order is already paid.' };
+  return { ok: true, amount: o.total, order: o };
+}
+function attachOrderPayRequest(code, requestId, amount) {
+  const orders = loadOrders();
+  const o = orders.find(x => x.code === code);
+  if (!o) return { ok: false, error: 'Order not found.' };
+  o.payRequest = { id: String(requestId), kind: 'order', amount: amount, createdAt: new Date().toISOString() };
+  saveOrders(orders);
+  return { ok: true };
+}
+function completeOrderPayment(code, paymentId, amountPaid) {
+  const orders = loadOrders();
+  const o = orders.find(x => x.code === code);
+  if (!o) return { ok: false, error: 'Order not found.' };
+  if (o.paid) return { ok: true, already: true, order: o };
+  if (o.status !== 'Ordered') return { ok: false, error: 'The order was no longer open when the payment arrived.', needsRefund: true };
+  if (Math.abs(Number(amountPaid) - o.total) > 0.005) return { ok: false, error: 'The amount paid does not match the order.', needsRefund: true };
+  o.paid = true;
+  o.payment = { method: 'PayNow', ref: 'HP-' + String(paymentId || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase(), amount: o.total, paidAt: new Date().toISOString() };
   saveOrders(orders);
   return { ok: true, order: o };
 }

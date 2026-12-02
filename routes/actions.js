@@ -19,6 +19,9 @@ const ACTIONS = {
   concludeReservation:           { roles: ['handler'],          args: (u, a) => [a.code, u.username, a.checkedIn] },
   placeOrder:                   { roles: ['guest'],            args: (u, a) => [guestInfo(u), a.reservationCode, a.lines] },
   markOrderServed:              { roles: ['handler', 'admin'], args: (u, a) => [a.code, { role: u.role, name: u.name }] },
+  rescheduleReservation:        { roles: ['guest'],            args: (u, a) => [a.code, u.email, a.date, a.time] },
+  payOrder:                     { roles: ['guest'],            args: (u, a) => [a.code, a.method, u.email] },
+  cancelOrder:                  { roles: ['guest'],            args: (u, a) => [a.code, u.email] },
   subscribe:                    { roles: ['guest'],            args: (u, a) => [guestInfo(u), a.tierId] },
   cancelSubscription:           { roles: ['guest'],            args: u => [u.email] },
   submitFeedback:               { roles: null,                 args: (u, a) => [a.f] },
@@ -50,7 +53,7 @@ export default function actionRoutes(app, ctx) {
     }
 
     // With real payment switched on, the practice "pay" buttons must not mark a booking as paid for free
-    if (ctx.hitpay && ctx.hitpay.enabled && (req.params.name === 'payReservation' || req.params.name === 'payCancellationFee')) {
+    if (ctx.hitpay && ctx.hitpay.enabled && (req.params.name === 'payReservation' || req.params.name === 'payCancellationFee' || req.params.name === 'payOrder')) {
       return res.status(400).json({ ok: false, error: 'Please pay online with PayNow.' });
     }
 
@@ -110,6 +113,11 @@ export default function actionRoutes(app, ctx) {
             result.reservation,
             relatedOrders
           );
+        }
+
+        // Reschedule email
+        if (req.params.name === 'rescheduleReservation') {
+          await ctx.mailer.bookingRescheduled(result.reservation, result.before);
         }
 
         // Booking cancellation email

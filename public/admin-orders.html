@@ -182,7 +182,11 @@
           // ORDER ACTION
           const action = tr.insertCell();
 
-          if (o.status === 'Ordered') {
+          if (o.status === 'Ordered' && !o.paid) {
+
+            action.textContent = 'Waiting for payment';
+
+          } else if (o.status === 'Ordered') {
 
             const btn = document.createElement('button');
 

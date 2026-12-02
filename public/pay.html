@@ -56,7 +56,9 @@
 
     function initPay() {
       const user = currentUser();
-      const code = (new URLSearchParams(window.location.search).get('code') || '').toUpperCase();
+      const params = new URLSearchParams(window.location.search);
+      const orderCode = (params.get('order') || '').toUpperCase();              // paying for a food order instead of a booking
+      const code = orderCode || (params.get('code') || '').toUpperCase();
       const box = document.getElementById('payBox');
       const comingBack = new URLSearchParams(window.location.search).get('back') === '1';   // returning from the HitPay page
       let online = false;                                                                  // is real PayNow switched on at the server?
@@ -78,11 +80,12 @@
         box.innerHTML = '';
         const h = document.createElement('h1'); h.textContent = 'Payment';
         box.appendChild(h);
+        if (kind === 'order') { /* same wait as a booking */ }
         notice('Confirming your payment with PayNow... this can take a few seconds. Please keep this page open.', '');
         for (let i = 0; i < 14; i++) {
           try {
             const st = await api.get('/pay/status?code=' + encodeURIComponent(code) + '&kind=' + kind);
-            if (st.paid) { await refreshData(); history.replaceState(null, '', 'pay.html?code=' + encodeURIComponent(code)); render(); return; }
+            if (st.paid) { await refreshData(); history.replaceState(null, '', 'pay.html?' + (kind === 'order' ? 'order=' : 'code=') + encodeURIComponent(code)); render(); return; }
           } catch (e) { /* try again */ }
           await new Promise(function (ok) { setTimeout(ok, 3000); });
         }
@@ -136,7 +139,65 @@
         box.appendChild(methods);
       }
 
+      // Paying for a food, drink or cat-treat order
+      function renderOrder() {
+        box.innerHTML = '';
+        const title = document.createElement('h1');
+        title.textContent = 'Pay for your order';
+        const heading = document.querySelector('.payment-heading h1');
+        if (heading) heading.textContent = 'Pay for Your Order';
+        box.appendChild(title);
+        const o = loadOrders().find(x => x.code === code && (x.email || '').toLowerCase() === user.email);
+        if (!o) { notice('We could not find that order in your account.', 'warn'); backLink(); return; }
+        line('Order', o.code);
+        line('Booking', o.reservation);
+        line('Brought to', o.zone || '-');
+        line('Items', orderItemsText(o));
+        line('Total', money(o.total));
+        if (o.status === 'Cancelled') { notice('This order was cancelled' + (o.cancelReason ? ': ' + o.cancelReason : '') + '.' + (o.paid ? ' Your payment of ' + money(o.total) + ' will be refunded by the cafe.' : ' Nothing was charged.'), 'warn'); backLink(); return; }
+        if (o.paid) {
+          const rec = document.createElement('div');
+          rec.className = 'receipt';
+          rec.innerHTML = '<strong>Paid. Thank you!</strong>';
+          const info = document.createElement('p');
+          info.textContent = 'Receipt ' + o.payment.ref + ' | ' + (o.payment.method === 'Card' ? 'Card (practice)' : o.payment.method) + ' | ' + money(o.payment.amount) + (o.status === 'Served' ? ' | Served' : ' | Your cat handler will bring it soon.');
+          rec.appendChild(info);
+          box.appendChild(rec);
+          backLink();
+          return;
+        }
+        if (!online) notice('PRACTICE ONLY: no money is taken and no card details are asked for.', 'warn');
+        notice('Please pay within 30 minutes. Your cat handler brings the order once it is paid, and an unpaid order is cancelled automatically.', '');
+        methodChoice();
+        const pay = document.createElement('button');
+        pay.id = 'payBtn';
+        const label = 'Pay ' + money(o.total) + ' now';
+        pay.textContent = label;
+        pay.addEventListener('click', async function () {
+          if (online) { payOnline('order', pay, label); return; }
+          const method = box.querySelector('input[name=method]:checked').value;
+          pay.disabled = true; pay.textContent = 'Processing...';
+          const done = await payOrder(o.code, method);
+          if (!done.ok) { await uiAlert(done.error); pay.disabled = false; pay.textContent = label; return; }
+          render();
+        });
+        box.appendChild(pay);
+        box.appendChild(document.createTextNode(' '));
+        const cancel = document.createElement('button');
+        cancel.textContent = 'Cancel this order';
+        cancel.addEventListener('click', async function () {
+          if (!(await uiConfirm('Cancel this order?', { title: 'Cancel order', okText: 'Yes, cancel it' }))) return;
+          const done = await cancelOrder(o.code);
+          if (!done.ok) await uiAlert(done.error);
+          render();
+        });
+        box.appendChild(cancel);
+        box.appendChild(document.createTextNode(' '));
+        backLink();
+      }
+
       function render() {
+        if (orderCode) { renderOrder(); return; }
         box.innerHTML = '';
         const r = loadReservations().find(x => x.code === code && (x.email || '').toLowerCase() === user.email);
         const title = document.createElement('h1');
@@ -217,6 +278,11 @@
       }
       (async function start() {
         try { online = !!(await api.get('/pay/config')).online; } catch (e) { online = false; }
+        if (orderCode) {
+          const o = loadOrders().find(x => x.code === code && (x.email || '').toLowerCase() === user.email);
+          if (online && comingBack && o && o.status === 'Ordered' && !o.paid) confirmPayment('order'); else render();
+          return;
+        }
         const mine = loadReservations().find(x => x.code === code && (x.email || '').toLowerCase() === user.email);
         if (online && comingBack && mine && ((mine.status === 'Assigned' && !mine.paid) || (mine.status === 'Cancelled' && mine.cancelFee > 0 && !mine.feePaid))) {
           confirmPayment(mine.status === 'Cancelled' ? 'fee' : 'booking');
