@@ -21,174 +21,18 @@
       <section class="cats-section">
 
         <!-- Hero -->
-      <div class="about-hero">
-        <span class="hero-decoration">🐾</span>
-        <p class="hero-label">A LITTLE PLACE FULL OF LOVE</p>
-        <h1>About Us</h1>
-        <p class="hero-subtitle">
-          Sipping Happiness, Purrfectly Brewed.
-        </p>
-        <span class="hero-heart">♡ 🐾 ♡</span>
-      </div>
-
-        <!-- About Us Stories -->
-        <div class="about-content">
-
-          <div class="card">
-            <span class="card-label">01 · HELLO THERE!</span>
-            <h2>Welcome to Purrsona Meow! 🐾</h2>
-            <p>
-              Welcome to Purrsona Meow, a cosy little haven created
-              for cat lovers and their furry companions!
-
-              Whether you are looking to unwind, enjoy some quality
-              time with cats, or simply take a break from your busy
-              day, our café offers a warm and relaxing environment
-              where everyone can feel at home.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-label">02 · OUR BEGINNING</span>
-            <h2>Our Story 🐱</h2>
-            <p>
-              Purrsona Meow was created out of a genuine love for cats
-              and a desire to give them a happier, safer and more
-              comfortable environment.
-
-              We believe that every cat deserves love, care and a
-              place where they can feel safe. We also understand that
-              not everyone has the opportunity to keep a cat at home,
-              even if they love them.
-
-              That is why we wanted to create a space where people
-              can enjoy the company of cats, make memories and
-              experience the happiness that these little companions
-              bring.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-label">03 · WHAT WE BELIEVE</span>
-            <h2>Our Mission ❤️</h2>
-            <p>
-              Our mission goes beyond providing a place for people
-              to enjoy their time with cats.
-
-              We hope to contribute to the well-being of cats,
-              especially those that have been abandoned or are in
-              need of care.
-
-              We want to create awareness about responsible cat
-              ownership and encourage kindness towards animals.
-              Every cat deserves a chance to live a safe and happy life.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-label">04 · FOR CAT LOVERS</span>
-            <h2>A Place for Every Cat Lover 🐈</h2>
-            <p>
-              Whether you are a lifelong cat lover or simply looking
-              for a little furry companionship, Purrsona Meow welcomes you!
-
-              Spend time with our lovely resident cats, enjoy their playful
-              personalities and experience the happiness they bring.
-
-              Have a cat of your own? You are welcome to bring your furry
-              companion along too! Our café provides opportunities for
-              cats to socialise, play and make new friends in a supervised
-              environment.
-
-              We understand that not every cat feels comfortable around
-              unfamiliar cats. That is why we also offer private rooms
-              where owners and their cats can enjoy some quiet time
-              together in their own space.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-label">05 · A COMFY CORNER</span>
-            <h2>A Little Space of Their Own 🏡</h2>
-            <p>
-              Every cat has its own personality. Some love making new
-              friends, while others prefer a quieter environment.
-
-              Our private rooms provide a comfortable alternative for
-              cats that need their own space or are not ready to interact
-              with other cats.
-
-              We want every visitor, both human and feline, to feel
-              safe, relaxed and comfortable during their visit.
-            </p>
-          </div>
-
-          <div class="card">
-            <span class="card-label">06 · LEND A PAW</span>
-            <h2>Found a Cat in Need? 🐾</h2>
-            <p>
-              Sometimes, a little kindness can make a big difference.
-
-              If you come across an abandoned, stray or vulnerable
-              cat that needs help, please reach out to us.
-
-              We would love to hear from you and see how we can help
-              provide the care and support that the cat needs.
-
-              Together, we can make a difference, one little paw
-              at a time!
-            </p>
-          </div>
-
-          <!-- Social Media -->
-          <div class="card socials-card">
-            <span class="card-label">07 · STAY IN TOUCH</span>
-            <h2>Stay Connected With Us! 💗</h2>
-
-            <p>
-              Follow Purrsona Meow for cute cat moments, café updates,
-              upcoming events and special promotions!
-            </p>
-
-            <div class="social-links">
-
-              <a href="https://www.instagram.com/purrsonameows/"
-                 target="_blank" rel="noopener noreferrer"
-                 class="social-item instagram">
-                <span class="social-icon">📸</span>
-                <div>
-                  <h3>Instagram</h3>
-                  <p>@purrsonameow</p>
-                  <small>Daily cat moments & café updates</small>
-                </div>
-              </a>
-
-              <a href="https://x.com/purrsonameow"
-                 target="_blank" rel="noopener noreferrer"
-                 class="social-item twitter">
-                <span class="social-icon">𝕏</span>
-                <div>
-                  <h3>X (Twitter)</h3>
-                  <p>@purrsonameow</p>
-                  <small>News, announcements & little updates</small>
-                </div>
-              </a>
-
-              <a href="https://www.youtube.com/@purrsonameow"
-                 target="_blank" rel="noopener noreferrer"
-                 class="social-item youtube">
-                <span class="social-icon">▶</span>
-                <div>
-                  <h3>YouTube</h3>
-                  <p>@purrsonameow</p>
-                  <small>Cat videos & behind-the-scenes moments</small>
-                </div>
-              </a>
-
-            </div>
-          </div>
-
+        <div class="about-hero">
+          <span class="hero-decoration">🐾</span>
+          <p class="hero-label">A LITTLE PLACE FULL OF LOVE</p>
+          <h1>About Us</h1>
+          <p class="hero-subtitle">
+            Sipping Happiness, Purrfectly Brewed.
+          </p>
+          <span class="hero-heart">♡ 🐾 ♡</span>
         </div>
+
+        <!-- Dynamically Generated About Us Sections -->
+        <div class="about-content" id="aboutContent"></div>
 
         <!-- Cat Gallery -->
         <div class="gallery-heading">
@@ -224,7 +68,10 @@
 
         if (!content) return;
 
-        // Update the editable hero section
+        // =====================================
+        // HERO SECTION
+        // =====================================
+
         const hero = content.hero || {};
 
         document.querySelector('.about-hero .hero-label').textContent =
@@ -239,97 +86,206 @@
         document.querySelector('.about-hero .hero-heart').textContent =
           hero.decoration || '♡ 🐾 ♡';
 
-        // Update the seven content cards
-        const cards = document.querySelectorAll(
-          '.about-content > .card'
-        );
 
-        content.sections.forEach((section, index) => {
-          const card = cards[index];
-          if (!card) return;
+        // =====================================
+        // DYNAMIC ABOUT US SECTIONS
+        // =====================================
 
-          const heading = card.querySelector('h2');
+        const aboutContent = document.getElementById('aboutContent');
 
-          if (heading) {
-            heading.textContent = section.heading;
-          }
+        aboutContent.innerHTML = '';
 
-          card.querySelectorAll(':scope > p').forEach(p => p.remove());
+        (content.sections || []).forEach((section, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
 
-          card.querySelectorAll(':scope > .about-section-image')
-            .forEach(img => img.remove());
+          // Section number and label
+          const label = document.createElement('span');
+          label.className = 'card-label';
 
+          const number = String(index + 1).padStart(2, '0');
+
+          label.textContent = `${number} · ABOUT US`;
+
+          card.appendChild(label);
+
+          // Section heading
+          const heading = document.createElement('h2');
+          heading.textContent = section.heading || '';
+
+          card.appendChild(heading);
+
+          // Optional section image
           if (section.image) {
             const img = document.createElement('img');
-            img.src = section.image;
-            img.alt = section.heading;
-            img.className = 'about-section-image';
 
-            card.insertBefore(
-              img,
-              card.querySelector('.social-links')
-            );
+            img.src = section.image;
+            img.alt = section.heading || 'About Purrsona Meow';
+            img.className = 'about-section-image';
+            img.loading = 'lazy';
+
+            card.appendChild(img);
           }
 
-          const socialLinks = card.querySelector('.social-links');
-
-          section.paragraphs.forEach(paragraph => {
+          // Section paragraphs
+          (section.paragraphs || []).forEach(paragraph => {
             const p = document.createElement('p');
+
             p.textContent = paragraph;
 
-            if (socialLinks) {
-              card.insertBefore(p, socialLinks);
-            } else {
-              card.appendChild(p);
-            }
+            card.appendChild(p);
           });
+
+          aboutContent.appendChild(card);
         });
 
-        // Update social media links
-        document.querySelector('.social-item.instagram').href =
-          content.socialLinks.instagram;
 
-        document.querySelector('.social-item.twitter').href =
-          content.socialLinks.x;
+        // =====================================
+        // SOCIAL MEDIA SECTION
+        // =====================================
 
-        document.querySelector('.social-item.youtube').href =
-          content.socialLinks.youtube;
+        const socialsCard = document.createElement('div');
+        socialsCard.className = 'card socials-card';
 
-        
-    // Update cat gallery
-    const gallery = document.getElementById('catGrid');
-    gallery.innerHTML = '';
+        const socialLabel = document.createElement('span');
+        socialLabel.className = 'card-label';
+        socialLabel.textContent =
+          `${String((content.sections || []).length + 1).padStart(2, '0')} · STAY IN TOUCH`;
 
-    // Remove any previous floating photos
-    document.querySelector('.floating-cat-photos')?.remove();
+        socialsCard.appendChild(socialLabel);
 
-    // Create floating photo container
-    const floatingGallery = document.createElement('div');
-    floatingGallery.className = 'floating-cat-photos';
-    floatingGallery.setAttribute('aria-hidden', 'true');
+        const socialHeading = document.createElement('h2');
+        socialHeading.textContent = 'Stay Connected With Us! 💗';
 
-    const aboutContent = document.querySelector('.about-content');
-    aboutContent.appendChild(floatingGallery);
+        socialsCard.appendChild(socialHeading);
 
-    // Display the original gallery at the bottom
-    (content.gallery || []).forEach((image, index) => {
-      const img = document.createElement('img');
-      img.src = image;
-      img.alt = 'Purrsona Meow cat gallery';
-      img.loading = 'lazy';
-      gallery.appendChild(img);
+        const socialDescription = document.createElement('p');
+        socialDescription.textContent =
+          'Follow Purrsona Meow for cute cat moments, café updates, upcoming events and special promotions!';
 
-      // Create a decorative floating copy
-      const floatingImg = document.createElement('img');
-      floatingImg.src = image;
-      floatingImg.alt = '';
-      floatingImg.className = 'floating-cat-photo';
-      floatingImg.loading = 'lazy';
-      floatingImg.dataset.index = index;
+        socialsCard.appendChild(socialDescription);
 
-      floatingGallery.appendChild(floatingImg);
-    });
+        const socialLinksContainer = document.createElement('div');
+        socialLinksContainer.className = 'social-links';
 
+        const socialData = [
+          {
+            name: 'Instagram',
+            username: '@purrsonameow',
+            description: 'Daily cat moments & café updates',
+            icon: '📸',
+            className: 'instagram',
+            url: content.socialLinks?.instagram || 'https://www.instagram.com/purrsonameows/'
+          },
+          {
+            name: 'X (Twitter)',
+            username: '@purrsonameow',
+            description: 'News, announcements & little updates',
+            icon: '𝕏',
+            className: 'twitter',
+            url: content.socialLinks?.x || 'https://x.com/purrsonameow'
+          },
+          {
+            name: 'YouTube',
+            username: '@purrsonameow',
+            description: 'Cat videos & behind-the-scenes moments',
+            icon: '▶',
+            className: 'youtube',
+            url: content.socialLinks?.youtube || 'https://www.youtube.com/@purrsonameow'
+          }
+        ];
+
+        socialData.forEach(social => {
+          const link = document.createElement('a');
+
+          link.href = social.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = `social-item ${social.className}`;
+
+          const icon = document.createElement('span');
+          icon.className = 'social-icon';
+          icon.textContent = social.icon;
+
+          const details = document.createElement('div');
+
+          const name = document.createElement('h3');
+          name.textContent = social.name;
+
+          const username = document.createElement('p');
+          username.textContent = social.username;
+
+          const description = document.createElement('small');
+          description.textContent = social.description;
+
+          details.appendChild(name);
+          details.appendChild(username);
+          details.appendChild(description);
+
+          link.appendChild(icon);
+          link.appendChild(details);
+
+          socialLinksContainer.appendChild(link);
+        });
+
+        socialsCard.appendChild(socialLinksContainer);
+        aboutContent.appendChild(socialsCard);
+
+
+        // =====================================
+        // CAT GALLERY
+        // =====================================
+
+        const gallery = document.getElementById('catGrid');
+
+        gallery.innerHTML = '';
+
+        // Remove previous floating photos
+        document.querySelector('.floating-cat-photos')?.remove();
+
+        // Create floating photo container
+        const floatingGallery = document.createElement('div');
+
+        floatingGallery.className = 'floating-cat-photos';
+        floatingGallery.setAttribute('aria-hidden', 'true');
+
+        aboutContent.appendChild(floatingGallery);
+
+        // Display gallery images
+        (content.gallery || []).forEach((image, index) => {
+
+          // Main gallery image
+          const img = document.createElement('img');
+
+          img.src = image;
+          img.alt = 'Purrsona Meow cat gallery';
+          img.loading = 'lazy';
+
+          gallery.appendChild(img);
+
+
+          // Decorative floating copy
+          const floatingImg = document.createElement('img');
+
+          floatingImg.src = image;
+          floatingImg.alt = '';
+          floatingImg.className = 'floating-cat-photo';
+          floatingImg.loading = 'lazy';
+          floatingImg.dataset.index = index;
+
+          // Apply position saved by admin
+          const position = content.floatingPhotos?.[index];
+
+          if (position) {
+            floatingImg.style.top = `${position.top}%`;
+            floatingImg.style.left = `${position.left}%`;
+            floatingImg.style.right = 'auto';
+            floatingImg.style.transform =
+              `rotate(${position.rotation}deg)`;
+          }
+
+          floatingGallery.appendChild(floatingImg);
+        });
 
       } catch (error) {
         console.error('Could not load About Us content:', error);

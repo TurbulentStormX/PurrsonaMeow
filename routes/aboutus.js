@@ -1,14 +1,4 @@
 
-const SECTION_IDS = [
-  'welcome',
-  'story',
-  'mission',
-  'catLover',
-  'privateSpace',
-  'foundCat',
-  'stayConnected'
-];
-
 const MAX_IMAGE_SIZE = 300_000;
 const MAX_TOTAL_IMAGE_SIZE = 8_000_000;
 const MAX_GALLERY_IMAGES = 12;
@@ -18,6 +8,30 @@ const DEFAULT_HERO = {
   subtitle: 'Sipping Happiness, Purrfectly Brewed.',
   decoration: '♡ 🐾 ♡'
 };
+
+// Default positions for the 12 floating scrapbook photos.
+// Positions are percentages of the About Us content area.
+const DEFAULT_FLOATING_LAYOUT = [
+  { top: 2, left: 88, rotation: 8 },
+  { top: 10, left: 1, rotation: -9 },
+  { top: 22, left: 88, rotation: -7 },
+  { top: 22, left: 1, rotation: 8 },
+  { top: 38, left: 88, rotation: 9 },
+  { top: 47, left: 1, rotation: -8 },
+  { top: 54, left: 88, rotation: -6 },
+  { top: 68, left: 1, rotation: 7 },
+  { top: 69, left: 88, rotation: -9 },
+  { top: 83, left: 1, rotation: 6 },
+  { top: 91, left: 88, rotation: -7 },
+  { top: 97, left: 1, rotation: 9 }
+];
+
+function defaultFloatingPhotos(count) {
+  return Array.from(
+    { length: count },
+    (_, index) => ({ ...DEFAULT_FLOATING_LAYOUT[index] })
+  );
+}
 
 function validText(value, maxLength) {
   return typeof value === 'string' &&
@@ -86,32 +100,47 @@ function validateAboutUs(content) {
     return 'The decorative text is missing or too long.';
   }
 
-  if (!Array.isArray(content.sections) ||
-      content.sections.length !== SECTION_IDS.length) {
-    return 'All 7 About Us sections are required.';
+    // Allow the admin to manage between 1 and 30 About Us sections.
+  if (
+    !Array.isArray(content.sections) ||
+    content.sections.length < 1 ||
+    content.sections.length > 30
+  ) {
+    return 'About Us must contain between 1 and 30 sections.';
   }
 
   const cleanSections = [];
+  const usedSectionIds = new Set();
 
-  for (let i = 0; i < SECTION_IDS.length; i++) {
-    const section = content.sections[i];
-
-    if (!section || section.id !== SECTION_IDS[i]) {
-      return 'The About Us sections are not in the correct format.';
+  for (const section of content.sections) {
+    if (
+      !section ||
+      typeof section.id !== 'string' ||
+      !/^[a-zA-Z0-9_-]{1,50}$/.test(section.id) ||
+      usedSectionIds.has(section.id)
+    ) {
+      return 'Each section must have a unique, valid ID.';
     }
+
+    usedSectionIds.add(section.id);
 
     if (!validText(section.heading, 100)) {
       return 'Each section needs a heading of up to 100 characters.';
     }
 
-    if (!Array.isArray(section.paragraphs) ||
-        section.paragraphs.length < 1 ||
-        section.paragraphs.length > 5 ||
-        !section.paragraphs.every(p => validText(p, 1200))) {
+    if (
+      !Array.isArray(section.paragraphs) ||
+      section.paragraphs.length < 1 ||
+      section.paragraphs.length > 5 ||
+      !section.paragraphs.every(p => validText(p, 1200))
+    ) {
       return 'Each section needs 1 to 5 paragraphs, up to 1200 characters each.';
     }
 
-    if (section.image !== undefined && !validImage(section.image)) {
+    if (
+      section.image !== undefined &&
+      !validImage(section.image)
+    ) {
       return 'One of the section images is invalid or too large.';
     }
 
@@ -140,6 +169,30 @@ function validateAboutUs(content) {
       !content.gallery.every(validImage)) {
     return 'The gallery can contain up to 12 valid images.';
   }
+
+  // Support older saved content that does not have photo positions yet.
+const floatingPhotos = content.floatingPhotos === undefined
+  ? defaultFloatingPhotos(content.gallery.length)
+  : content.floatingPhotos;
+
+if (
+  !Array.isArray(floatingPhotos) ||
+  floatingPhotos.length !== content.gallery.length ||
+  !floatingPhotos.every(photo =>
+    photo &&
+    Number.isFinite(photo.top) &&
+    photo.top >= 0 &&
+    photo.top <= 100 &&
+    Number.isFinite(photo.left) &&
+    photo.left >= 0 &&
+    photo.left <= 100 &&
+    Number.isFinite(photo.rotation) &&
+    photo.rotation >= -15 &&
+    photo.rotation <= 15
+  )
+) {
+  return 'The floating photo positions are invalid.';
+}
 
   const images = [
     ...cleanSections.map(s => s.image),
@@ -170,6 +223,13 @@ function validateAboutUs(content) {
     },
 
     gallery: [...content.gallery],
+
+    floatingPhotos: floatingPhotos.map(photo => ({
+      top: photo.top,
+      left: photo.left,
+      rotation: photo.rotation
+    })),
+
     galleryInitialized: content.galleryInitialized === true
   };
 }
