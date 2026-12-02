@@ -81,8 +81,10 @@
           </p>
         </section>
 
+        
         <!-- Our Team and Departments -->
         <section class="home-departments" aria-labelledby="departments-title">
+
           <div class="section-eyebrow">
             ✦ &nbsp; THE PEOPLE BEHIND THE PAWS &nbsp; ✦
           </div>
@@ -95,44 +97,153 @@
 
           <div class="departments-grid">
 
-            <article class="department-card">
-              <span class="department-icon" aria-hidden="true">🐾</span>
-              <h3>Cat Care &amp; Welfare</h3>
-              <p>
-                Looking after our cats' health, comfort, daily care
-                and supervised interactions.
-              </p>
-            </article>
+            <!-- Cat Care and Welfare -->
+            <details class="department-card" name="team-department">
 
-            <article class="department-card">
-              <span class="department-icon" aria-hidden="true">☕</span>
-              <h3>Café Operations</h3>
-              <p>
-                Preparing food and beverages while maintaining
-                a clean and welcoming café environment.
-              </p>
-            </article>
+              <summary class="department-summary">
+                <span class="department-icon" aria-hidden="true">🐾</span>
+                <h3>Cat Care &amp; Welfare</h3>
+                <span class="department-toggle">View department</span>
+                <span class="department-arrow" aria-hidden="true">⌄</span>
+              </summary>
 
-            <article class="department-card">
-              <span class="department-icon" aria-hidden="true">♡</span>
-              <h3>Customer Service</h3>
-              <p>
-                Assisting guests with reservations, enquiries
-                and their café experience.
-              </p>
-            </article>
+              <div class="department-content">
+                <p>
+                  Looking after our cats' health, comfort, daily care
+                  and supervised interactions.
+                </p>
+              </div>
 
-            <article class="department-card">
-              <span class="department-icon" aria-hidden="true">✦</span>
-              <h3>Administration &amp; Management</h3>
-              <p>
-                Coordinating staff, schedules and the daily
-                management of Purrsona Meow.
-              </p>
-            </article>
+            </details>
+
+            <!-- Cafe Operations -->
+            <details class="department-card" name="team-department">
+
+              <summary class="department-summary">
+                <span class="department-icon" aria-hidden="true">☕</span>
+                <h3>Café Operations</h3>
+                <span class="department-toggle">View department</span>
+                <span class="department-arrow" aria-hidden="true">⌄</span>
+              </summary>
+
+              <div class="department-content">
+                <p>
+                  Preparing food and beverages while maintaining
+                  a clean and welcoming café environment.
+                </p>
+              </div>
+
+            </details>
+
+            <!-- Customer Service -->
+            <details class="department-card" name="team-department">
+
+              <summary class="department-summary">
+                <span class="department-icon" aria-hidden="true">♡</span>
+                <h3>Customer Service</h3>
+                <span class="department-toggle">View department</span>
+                <span class="department-arrow" aria-hidden="true">⌄</span>
+              </summary>
+
+              <div class="department-content">
+                <p>
+                  Assisting guests with reservations, enquiries
+                  and their café experience.
+                </p>
+              </div>
+
+            </details>
+
+            <!-- Administration and Management -->
+            <details class="department-card" name="team-department">
+
+              <summary class="department-summary">
+                <span class="department-icon" aria-hidden="true">✦</span>
+                <h3>Administration &amp; Management</h3>
+                <span class="department-toggle">View department</span>
+                <span class="department-arrow" aria-hidden="true">⌄</span>
+              </summary>
+
+              <div class="department-content">
+                <p>
+                  Coordinating staff, schedules and the daily
+                  management of Purrsona Meow.
+                </p>
+              </div>
+
+            </details>
 
           </div>
+
         </section>
+  
+
+        <!-- Join Our Team -->
+        <section class="home-recruitment" aria-labelledby="recruitment-title">
+
+          <div class="section-eyebrow">
+            ✦ &nbsp; GROW WITH US &nbsp; ✦
+          </div>
+
+          <h2 id="recruitment-title">Join Our Team</h2>
+
+          <p class="recruitment-intro">
+            Passionate about cats, coffee and creating memorable
+            experiences? We'd love to hear from you!
+          </p>
+
+          <div class="recruitment-card">
+
+            <span class="recruitment-icon" aria-hidden="true">♡</span>
+
+            <h3>Be Part of Our Purrfect Team</h3>
+
+            <p>
+              Join a caring and passionate team dedicated to
+              creating a welcoming environment for our guests
+              and feline friends.
+            </p>
+
+            <div class="recruitment-contact">
+
+              <span class="recruitment-label">
+                Recruitment Enquiries
+              </span>
+
+              <span id="recruitmentEmail" class="recruitment-email">
+                snowyextraacc@gmail.com
+              </span>
+
+              <div class="recruitment-actions">
+
+                <button type="button" id="copyRecruitmentEmail"
+                        class="recruitment-copy">
+                  Copy Email
+                </button>
+
+                <a class="recruitment-apply"
+                  href="mailto:snowyextraacc@gmail.com?subject=Job%20Application">
+                  Apply via Email ↗
+                </a>
+
+              </div>
+
+              <p id="recruitmentMessage"
+                class="recruitment-message"
+                role="status"></p>
+
+            </div>
+
+            <p class="recruitment-note">
+              Please include your preferred position, a short
+              introduction and your résumé when applying.
+            </p>
+
+  </div>
+
+</section>
+
+       
 
       </div>
     </main>
@@ -153,6 +264,44 @@
     const who = currentUser();
     if (who && (who.role === 'handler' || who.role === 'admin')) { window.location.replace(homePageFor(who.role)); return; }     // staff start on their own page, not the public home page
     renderLayout('index.html');
+
+    
+
+    // Recruitment - Copy Email
+    const copyEmailButton = document.getElementById('copyRecruitmentEmail');
+    const recruitmentEmail = document.getElementById('recruitmentEmail');
+    const recruitmentMessage = document.getElementById('recruitmentMessage');
+
+if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
+
+  copyEmailButton.addEventListener('click', async function () {
+
+    const email = recruitmentEmail.textContent.trim();
+
+    try {
+
+      await navigator.clipboard.writeText(email);
+
+      copyEmailButton.textContent = 'Copied!';
+      recruitmentMessage.textContent =
+        'Email address copied to clipboard.';
+
+      setTimeout(function () {
+        copyEmailButton.textContent = 'Copy Email';
+        recruitmentMessage.textContent = '';
+      }, 3000);
+
+    } catch (error) {
+
+      recruitmentMessage.textContent =
+        'Unable to copy automatically. Please copy the email address manually.';
+
+    }
+
+  });
+
+}
+
 
     function chip(status) {
       const span = document.createElement('span');

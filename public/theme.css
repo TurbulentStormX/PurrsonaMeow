@@ -4430,3 +4430,114 @@ html[data-theme="dark"] .user-table-wrapper tbody tr:nth-child(even) {
 html[data-theme="dark"] .user-table-wrapper tbody tr:hover {
     background: #4d382e;
 }
+
+
+/* ========================================
+   EXPANDABLE DEPARTMENTS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .department-toggle,
+html[data-theme="dark"] .department-arrow {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .department-content {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .department-card[open] {
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .department-summary:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+
+/* ========================================
+   JOIN OUR TEAM - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .home-recruitment {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .home-recruitment h2,
+html[data-theme="dark"] .recruitment-card h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .home-recruitment .section-eyebrow,
+html[data-theme="dark"] .recruitment-intro {
+    color: var(--dark-muted);
+}
+
+/* Recruitment card */
+
+html[data-theme="dark"] .recruitment-card {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: 0 5px 15px #00000030;
+}
+
+html[data-theme="dark"] .recruitment-icon {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .recruitment-card p {
+    color: var(--dark-text);
+}
+
+/* Recruitment contact */
+
+html[data-theme="dark"] .recruitment-contact {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .recruitment-label {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .recruitment-email {
+    color: var(--dark-text);
+}
+
+/* Recruitment buttons */
+
+html[data-theme="dark"] .recruitment-copy {
+    background: transparent;
+    color: var(--dark-heading);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .recruitment-copy:hover {
+    background: var(--dark-border);
+}
+
+html[data-theme="dark"] .recruitment-apply {
+    background: var(--dark-accent);
+    color: var(--dark-bg);
+    border-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .recruitment-apply:hover {
+    background: var(--dark-heading);
+    color: var(--dark-bg);
+}
+
+html[data-theme="dark"] .recruitment-copy:focus-visible,
+html[data-theme="dark"] .recruitment-apply:focus-visible {
+    outline-color: var(--dark-heading);
+}
+
+/* Feedback and application instructions */
+
+html[data-theme="dark"] .recruitment-card .recruitment-message {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .recruitment-card .recruitment-note {
+    color: var(--dark-muted);
+}
