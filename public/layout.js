@@ -85,6 +85,7 @@ const NAV_ICONS = {
   'admin-hours.html': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l-3 3"/><path d="M2 12h2M20 12h2"/>',
   'admin-cats.html': '<path d="M12 21c-4 0-7-2.5-7-6 0-2 1-3.5 2-4.5L5 5l4 2c1-.3 2-.5 3-.5s2 .2 3 .5l4-2-2 5.500c1 1 2 2.500 2 4.500 0 3.500-3 6-7 6z"/><path d="M9 13h.01M15 13h.01"/>',
   'admin-staff.html': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  'admin-aboutus.html': '<path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="10"/>',
   'admin-users.html': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'admin-reviews.html': '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.200 6.800L12 17.700 5.800 21l1.200-6.800-5-4.900 6.900-1z"/>',
   'admin-faq.html': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -343,6 +344,12 @@ function renderLayout(activePage) {
   applySavedTheme();
 
   const user = currentUser();
+  // The header and menu are drawn as soon as the page opens (see the end of this file). When the page calls this
+  // again once its data has arrived and nothing changed, there is nothing to redraw.
+  const key = JSON.stringify([activePage, user]);
+  const built = document.getElementById('site-header');
+  if (built && built.children.length && window.__layoutKey === key) return;
+  window.__layoutKey = key;
   const staffUser = !!user && (user.role === 'handler' || user.role === 'admin');
   const searchBox = true
     ? '<div class="header-search" id="headerSearch"><input type="search" id="headerSearchInput" placeholder="' + (staffUser ? 'Search screens...' : 'Search the website...') + '" aria-label="Search the website" autocomplete="off">' +
@@ -520,3 +527,26 @@ function uiDialog(kind, message, options) {
 function uiAlert(message, options) { return uiDialog('alert', message, options); }
 function uiConfirm(message, options) { return uiDialog('confirm', message, options); }
 function uiPrompt(message, options) { return uiDialog('prompt', message, options); }
+
+// ================================ draw the header and menu straight away ================================
+// Without this, changing screens showed an empty bar until the server answered (slow on the free Render plan).
+// The saved login is enough to draw the header, the sidebar and the footer; the page fills in its own content later.
+(function () {
+  function early() {
+    try {
+      if (!document.getElementById('site-header') || !document.getElementById('side-nav') || !document.getElementById('site-footer')) return;
+      if (typeof getAuth !== 'function' || !getAuth()) return;
+      const file = location.pathname.split('/').pop() || 'index.html';
+      const who = getAuth().user;
+      // staff who open a public page are sent to their own page, so nothing is drawn for them there
+      if (who && (who.role === 'handler' || who.role === 'admin') && !menuFor(who).some(function (p) { return p[0] === file; }) && file !== 'settings.html') return;
+      renderLayout(file);
+      if (typeof dataReady !== 'undefined' && document.body) {
+        document.body.classList.add('data-loading');                  // the page content is dimmed until its data is here
+        const done = function () { document.body.classList.remove('data-loading'); };
+        dataReady.then(done, done);
+      }
+    } catch (e) { /* the page's own renderLayout call will draw it */ }
+  }
+  early();
+})();

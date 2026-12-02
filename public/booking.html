@@ -17,6 +17,22 @@
     <main class="booking-page">
       <div class="booking-wrap">
 
+        <!-- shown after a booking is made, in place of the form -->
+        <section id="bookingDone" class="card booking-done" hidden aria-live="polite">
+          <div class="done-badge" aria-hidden="true">&#10003;</div>
+          <h1>Booking confirmed!</h1>
+          <p class="hint">Your room is reserved. Please keep your reservation code.</p>
+          <p class="done-code" id="doneCode"></p>
+          <dl class="done-list" id="doneList"></dl>
+          <p class="notice" id="donePay"></p>
+          <div class="done-actions">
+            <a class="btn done-primary" id="donePayBtn" href="#">Pay now</a>
+            <a class="btn done-secondary" id="doneTreatsBtn" href="menu.html">Order food, drinks &amp; cat treats</a>
+            <a class="btn done-secondary" href="sessions.html">My sessions</a>
+            <button type="button" class="done-secondary" id="doneAgainBtn">Book another session</button>
+          </div>
+        </section>
+
         <form id="reserveForm" class="card">
           <h1>Reserve a Cat Session</h1>
           <p class="hint">Your details come from your account. First come, first served: if the time is free, you are confirmed straight away.</p>
@@ -330,6 +346,40 @@
       scheduleDateEl.addEventListener('change', renderSchedule);
       guestsEl.addEventListener('input', () => {});
 
+      // The confirmation screen: what was booked, who the handler is, and the next steps (pay, order treats, view)
+      function showBookingDone(r) {
+        el('doneCode').textContent = r.code;
+        const list = el('doneList');
+        list.innerHTML = '';
+        [
+          ['Session', r.session],
+          ['Room', r.roomName],
+          ['Date', r.date],
+          ['Time', timeLabel(r.time) + ' to ' + timeLabel(r.endTime) + ' (' + hoursText(r.hours) + ')'],
+          ['Guests', String(r.guests)],
+          ['Cats', (r.catNames && r.catNames.length) ? r.catNames.join(', ') : 'Your handler will bring the cats'],
+          ['Cat handler', r.handler],
+          ['Total', money(r.amount)]
+        ].forEach(function (row) {
+          const dt = document.createElement('dt'); dt.textContent = row[0];
+          const dd = document.createElement('dd'); dd.textContent = row[1];
+          list.append(dt, dd);
+        });
+        const by = r.payBy ? new Date(r.payBy) : null;
+        el('donePay').textContent = 'Please pay by ' + (by ? by.toLocaleString('en-SG', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'the day before your session') +
+          ' (24 hours before it starts), or the booking is cancelled by itself.';
+        el('donePayBtn').setAttribute('href', 'pay.html?code=' + encodeURIComponent(r.code));
+        el('donePayBtn').textContent = 'Pay ' + money(r.amount) + ' now';
+        el('bookingDone').hidden = false;
+        form.hidden = true;
+        if (el('bookingDone').scrollIntoView) el('bookingDone').scrollIntoView({ block: 'start' });
+      }
+      el('doneAgainBtn').addEventListener('click', function () {
+        el('bookingDone').hidden = true;
+        form.hidden = false;
+        document.documentElement.scrollTop = 0;
+      });
+
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!el('agree').checked) { await uiAlert('Please tick the box to agree to the Terms and conditions and the Cafe rules.'); return; }
@@ -350,7 +400,7 @@
 
         const done = await createReservation(currentUser(), f);
         if (!done.ok) { await uiAlert(done.error); refresh(); return; }
-        await uiAlert('Your booking is confirmed! Your reservation code is ' + done.reservation.code + '. Your cat handler is ' + done.reservation.handler + '. You can pay on the Sessions page.', { title: 'Booking confirmed', okText: 'Great!' });
+        showBookingDone(done.reservation);
 
         // clear the form but keep the session, room and date so the schedule stays on screen
         const keepSession = sessionEl.value, keepRoom = roomEl.value, keepDate = dateEl.value;

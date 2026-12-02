@@ -507,3 +507,32 @@
     }
 }
 
+/* ---- the confirmation screen shown after a booking ---- */
+.booking-page .booking-done { text-align: center; }
+.booking-page .booking-done[hidden], .booking-page #reserveForm[hidden] { display: none; }
+.booking-page .done-badge {
+    width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #6f9a62; color: #fff; font-size: 34px; line-height: 1;
+}
+.booking-page .booking-done h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 3.2vw, 40px); margin: 0 0 6px; }
+.booking-page .done-code {
+    display: inline-block; margin: 10px 0 18px; padding: 8px 20px; border-radius: 12px;
+    background: #f4e6d8; color: #79523f; font-size: 26px; font-weight: 700; letter-spacing: .08em;
+}
+.booking-page .done-list {
+    display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; text-align: left;
+    margin: 0 auto 18px; max-width: 460px; padding: 16px 20px; border: 1px solid #eadbcf; border-radius: 14px; background: #fff;
+}
+.booking-page .done-list dt { color: #8c7a6f; }
+.booking-page .done-list dd { margin: 0; font-weight: 600; word-break: break-word; }
+.booking-page .done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.booking-page .done-actions .btn, .booking-page .done-actions button {
+    padding: 11px 20px; border-radius: 12px; border: 2px solid #79523f; background: #79523f; color: #fff;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.booking-page .done-actions .done-secondary { background: #fff; color: #79523f; }
+.booking-page .done-actions .btn:hover, .booking-page .done-actions button:hover { filter: brightness(1.08); }
+html[data-theme="dark"] .booking-page .done-list { background: #262120; border-color: #4a3f3a; }
+html[data-theme="dark"] .booking-page .done-code { background: #3a2f29; color: #f0d9c6; }
+html[data-theme="dark"] .booking-page .done-actions .done-secondary { background: transparent; color: #f0d9c6; border-color: #a98467; }

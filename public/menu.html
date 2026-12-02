@@ -111,10 +111,16 @@
       const list = document.getElementById('menuList');
       list.innerHTML = '';
       const menu = loadMenu();
-      ['Drinks', 'Snacks'].forEach(function (category) {
+      ['Drinks', 'Snacks', 'Cat treats'].forEach(function (category) {
         const heading = document.createElement('h2');
-        heading.textContent = category;
+        heading.textContent = category === 'Cat treats' ? 'Cat treats (for the cats!)' : category;
         list.appendChild(heading);
+        if (category === 'Cat treats') {
+          const note = document.createElement('p');
+          note.className = 'hint';
+          note.textContent = 'Buy a treat and our handler will bring it to your room and show you how to feed the cats safely. Please feed the cats only what the handler gives you.';
+          list.appendChild(note);
+        }
 
         menu.filter(i => i.category === category).forEach(function (item) {
           const row = document.createElement('div');
@@ -146,7 +152,9 @@
           }
           // allergens: tags, with the guest's own allergies in red. An item nobody has filled in says so.
           const allergenLine = document.createElement('small');
-          if (item.allergens === undefined) {
+          if (category === 'Cat treats') {
+            allergenLine.textContent = 'For the cats, not for people.';
+          } else if (item.allergens === undefined) {
             allergenLine.textContent = 'Allergen details not added yet. Please ask our staff.';
           } else if (item.allergens.length === 0) {
             allergenLine.textContent = 'No common allergens listed.';
@@ -160,7 +168,7 @@
             });
           }
           info.appendChild(allergenLine);
-          const matches = allergyMatches(item);
+          const matches = category === 'Cat treats' ? [] : allergyMatches(item);
           if (matches.length) {
             row.classList.add('allergy-warning');
             const warn = document.createElement('small');
@@ -183,7 +191,7 @@
             const add = document.createElement('button');
             add.textContent = 'Add';
             add.addEventListener('click', async function () {
-              const matches = allergyMatches(item);
+              const matches = category === 'Cat treats' ? [] : allergyMatches(item);
               if (matches.length && !await uiConfirm(item.name + ' contains ' + matches.join(', ') + ', which you said you are allergic to. Add it anyway?')) return;
               cart[item.id] = (cart[item.id] || 0) + 1;
               renderCart();

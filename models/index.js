@@ -98,7 +98,7 @@ export function buildModels(strict = true, instance = mongoose) {
     // ---- the food and drink menu -------------------------------------------------------
     menuItems: make('MenuItem', {
       id: req(str(30)), name: req(str(120)),
-      category: { type: String, enum: ['Drinks', 'Snacks'], required: true },
+      category: { type: String, enum: ['Drinks', 'Snacks', 'Cat treats'], required: true },
       price: { type: Number, required: true, min: 0.01, max: 10000 },
       available: { type: Boolean, default: true },
       photo: { type: String, default: '', maxlength: 300000 },

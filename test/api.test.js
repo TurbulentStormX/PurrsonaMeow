@@ -16,11 +16,11 @@ after(() => envs.forEach(e => e.close()));
 test('seed: every list gets its starting data, staff accounts are made, and running it again changes nothing', async () => {
   const e = await world();
   const s = await e.store.loadAll();
-  assert.deepEqual([s.rooms.length, s.sessions.length, s.rates.length, s.cats.length, s.menuItems.length, s.faq.length, s.holidays.length, s.events.length], [4, 2, 6, 6, 8, 8, 12, 3]);
+  assert.deepEqual([s.rooms.length, s.sessions.length, s.rates.length, s.cats.length, s.menuItems.length, s.faq.length, s.holidays.length, s.events.length], [4, 2, 6, 6, 11, 8, 12, 3]);
   assert.equal(s.openHours.weekly.length, 7);
   assert.deepEqual(s.settings, { breakMinutes: 60 });
   assert.deepEqual(['reservations', 'orders', 'reviews', 'feedbackMessages', 'subscriptions', 'handlerLeaves'].map(k => s[k].length), [0, 0, 0, 0, 0, 0]);
-  assert.deepEqual(s.meta, { seeded: true });
+  assert.deepEqual(s.meta, { seeded: true, catTreatsAdded: true });
   assert.deepEqual(e.User.rows.filter(u => u.username && ['admin', 'aisha', 'ben'].includes(u.username)).map(u => [u.username, u.role]), [['admin', 'admin'], ['aisha', 'handler'], ['ben', 'handler']]);
   const again = await ensureSeeded({ store: e.store, engine: createEngine({ publicDir: PUBLIC }), User: e.User, env: {}, log: () => {} });
   assert.deepEqual([again.seededKeys, again.createdStaff], [[], []]);
@@ -645,4 +645,32 @@ test('admin can save a cat\'s notes and the full profile, and guests see it', as
     assert.deepEqual([back.about, back.personality, back.likes, back.dislikes, back.interactionTips],
       ['Hello, I am Fluffy.', 'Affectionate', ['Food', 'Petting'], ['Loud noises'], 'Be gentle.']);
   }
+});
+
+// ======================================================= cat treats on the menu
+test('cat treats: on the menu, orderable for a booking, and added once to an older database', async () => {
+  const e = await world();
+  const { cat, admin, aisha } = e.tokens;
+  const menu = (await e.call('GET', '/api/data', undefined, cat)).data.data.menuItems;
+  const treats = menu.filter(i => i.category === 'Cat treats');
+  assert.deepEqual(treats.map(t => t.id), ['t1', 't2', 't3']);
+  const b = (await e.book(cat)).data.reservation;
+  const order = await e.act('placeOrder', { reservationCode: b.code, lines: [{ id: 't1', qty: 2 }, { id: 'd1', qty: 1 }] }, cat);
+  assert.equal(order.data.ok, true, JSON.stringify(order.data));
+  assert.equal(order.data.order.total, 11.5);
+  // an admin can add and remove treats like any menu item
+  const list = (await e.call('GET', '/api/data', undefined, admin)).data.data.menuItems;
+  list.push({ id: 'tx', name: 'Salmon Treats', category: 'Cat treats', price: 3.5, available: true, photo: '', description: '', allergens: [] });
+  assert.equal((await e.call('PUT', '/api/collection/menuItems', { value: list }, admin)).status, 200);
+  // an older database (no treats yet, never migrated) gets them exactly once
+  const { ensureSeeded } = await import('../lib/seed.js');
+  const snap = await e.store.loadAll();
+  await e.store.apply({ menuItems: { upserts: [], deletes: ['t1', 't2', 't3', 'tx'] }, meta: { value: { seeded: true } } });
+  const deps = { store: e.store, engine: { seed: () => ({ changes: {} }) }, User: e.User, env: {}, log: () => {} };
+  await ensureSeeded(deps);
+  assert.deepEqual((await e.store.loadAll()).menuItems.filter(i => i.category === 'Cat treats').map(t => t.id).sort(), ['t1', 't2', 't3']);
+  await e.store.apply({ menuItems: { upserts: [], deletes: ['t2'] } });
+  await ensureSeeded(deps);
+  assert.equal((await e.store.loadAll()).menuItems.some(i => i.id === 't2'), false, 'an admin who deletes a treat does not get it back');
+  assert.ok(snap);
 });

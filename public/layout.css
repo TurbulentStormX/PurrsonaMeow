@@ -788,3 +788,7 @@ body.nav-side main.dashboard-page { padding: 0; }
     display: block; width: 100%; border: 0; background: #fff7ee;
     height: calc(100vh - var(--header-h));
 }
+
+/* page content waits (dimmed) while its data loads, the header and menu are already there */
+body.data-loading main { opacity: .45; transition: opacity .2s ease; pointer-events: none; }
+body.data-loading main.dashboard-page { opacity: 1; pointer-events: auto; }

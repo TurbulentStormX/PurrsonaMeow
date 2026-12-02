@@ -137,7 +137,8 @@ test('public pages show the server\'s data, and an admin\'s change is seen by ev
   const e = await world();
   const visitor = device(e), admin = await as(e, 'admin');
   let w = await visitor.open('menu.html');
-  assert.equal($$(w, '.menu-item').length, 8);
+  assert.equal($$(w, '.menu-item').length, 11);
+  assert.ok(text(w, '#menuList').includes('Cat treats (for the cats!)') && row(w, '.menu-item', 'Chicken Cat Treats').textContent.includes('For the cats, not for people.'));
   assert.ok(row(w, '.menu-item', 'Latte').textContent.includes('Contains: Dairy'));
   assert.equal($$(await visitor.open('cats.html'), '.cat-card').length, 6);
   assert.ok(text(await visitor.open('hours.html'), '#holidayRows').includes('No public holidays are listed right now'));
@@ -185,7 +186,16 @@ test('booking page: flexible hours, per-hour price, cats, handler preview, terms
   assert.ok(w.__confirms[0].includes('Total: S$60.00 (S$30.00 per hour)') && w.__confirms[0].includes('Cats: Fluffy, Madinah'));
   const r = (await store(e)).reservations[0];
   assert.deepEqual([r.status, r.time, r.endTime, r.amount, r.handlerUsername, r.zone, r.email, r.requests, r.guests], ['Assigned', '14:00', '16:00', 60, 'aisha', 'P1 - Private Room 1', 'cat@gmail.com', 'birthday', 4]);
-  assert.ok(w.__alerts.some(m => m.includes('Your booking is confirmed!') && m.includes('Your cat handler is Aisha') && m.includes(r.code)));
+  // the confirmation screen replaces the form, with the details and the next steps
+  assert.equal($(w, '#bookingDone').hidden, false);
+  assert.equal($(w, '#reserveForm').hidden, true);
+  assert.equal(text(w, '#doneCode'), r.code);
+  assert.ok(text(w, '#doneList').includes('Aisha') && text(w, '#doneList').includes('Fluffy, Madinah') && text(w, '#doneList').includes('S$60.00') && text(w, '#doneList').includes('2:00 PM to 4:00 PM'));
+  assert.equal($(w, '#donePayBtn').getAttribute('href'), 'pay.html?code=' + r.code);
+  assert.equal($(w, '#doneTreatsBtn').getAttribute('href'), 'menu.html');
+  assert.ok(text(w, '#donePay').includes('24 hours'));
+  await click($(w, '#doneAgainBtn'));
+  assert.equal($(w, '#reserveForm').hidden, false);
   const p1 = row(w, '#scheduleTable tr', 'Private Room 1');
   assert.deepEqual([...p1.cells].slice(1).map(c => c.textContent), ['Available', 'Available', 'Lunch', 'Available', 'Booked', 'Booked', 'Available', 'Available', 'Available', 'Available'], 'the schedule already shows the new booking');
   noErrors(g);
@@ -227,7 +237,7 @@ test('two guests press Book at the same moment on the same slot: one is confirme
   await Promise.all([send(wa, 'reserveForm'), send(wb, 'reserveForm')]);
   const all = (await store(e)).reservations;
   assert.equal(all.length, 1);
-  const loser = wa.__alerts.some(m => m.includes('Your booking is confirmed')) ? wb : wa;
+  const loser = !$(wa, '#bookingDone').hidden ? wb : wa;
   assert.ok(loser.__alerts.some(m => /already booked/.test(m)));
   noErrors(a, b);
 });

@@ -40,7 +40,7 @@
         <h2 id="formTitle">Add an item</h2>
         <label>Name <input type="text" id="itemName" required></label>
         <label>Category
-          <select id="itemCategory"><option>Drinks</option><option>Snacks</option></select>
+          <select id="itemCategory"><option>Drinks</option><option>Snacks</option><option>Cat treats</option></select>
         </label>
         <label>Price (S$) <input type="number" id="itemPrice" min="0.5" step="0.1" required></label>
         <label>Description (shown to guests) <input type="text" id="itemDescription" maxlength="120" placeholder="e.g. Espresso with steamed milk."></label>
@@ -201,7 +201,7 @@
         if (!(price > 0)) { error.textContent = 'Please enter a price above 0.'; return; }
 
         const allergens = allergenBoxes().filter(b => b.checked).map(b => b.value);
-        if (allergens.length === 0 && !await uiConfirm('No allergens are ticked. Guests will see "No common allergens listed" for this item. Is that right?')) return;
+        if (allergens.length === 0 && el('itemCategory').value !== 'Cat treats' && !await uiConfirm('No allergens are ticked. Guests will see "No common allergens listed" for this item. Is that right?')) return;
         const data = { name: name, category: el('itemCategory').value, price: price, description: el('itemDescription').value.trim(),
                        allergens: allergens, available: el('itemAvailable').checked, photo: photoData };
         const list = loadMenu();

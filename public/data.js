@@ -321,7 +321,10 @@ function loadMenu() {
     { id: 's1', name: 'Cheese Fries',          category: 'Snacks', price: 6.50, available: true,  photo: '', description: 'Crispy fries with melted cheese sauce.',     allergens: ['Dairy', 'Gluten'] },
     { id: 's2', name: 'Butter Cookies',        category: 'Snacks', price: 4.00, available: true,  photo: '', description: 'Buttery cookies baked in-house.',            allergens: ['Gluten', 'Dairy', 'Eggs'] },
     { id: 's3', name: 'Waffle with Ice Cream', category: 'Snacks', price: 7.50, available: true,  photo: '', description: 'Warm waffle with vanilla ice cream.',        allergens: ['Gluten', 'Dairy', 'Eggs'] },
-    { id: 's4', name: 'Chicken Sandwich',      category: 'Snacks', price: 6.00, available: false, photo: '', description: 'Grilled chicken in a toasted bun.',          allergens: ['Gluten', 'Eggs'] }
+    { id: 's4', name: 'Chicken Sandwich',      category: 'Snacks', price: 6.00, available: false, photo: '', description: 'Grilled chicken in a toasted bun.',          allergens: ['Gluten', 'Eggs'] },
+    { id: 't1', name: 'Chicken Cat Treats',   category: 'Cat treats', price: 3.00, available: true,  photo: '', description: 'A small pack of soft chicken bites to feed the cats.',          allergens: [] },
+    { id: 't2', name: 'Tuna Cat Treats',      category: 'Cat treats', price: 3.00, available: true,  photo: '', description: 'A small pack of tuna bites to feed the cats.',                   allergens: [] },
+    { id: 't3', name: 'Lickable Cat Treat',   category: 'Cat treats', price: 2.50, available: true,  photo: '', description: 'A creamy lickable treat. The cats love it.',                     allergens: [] }
   ]);
 }
 function saveMenu(list) { saveList('menuItems', list); }
