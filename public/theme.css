@@ -4541,3 +4541,164 @@ html[data-theme="dark"] .recruitment-card .recruitment-message {
 html[data-theme="dark"] .recruitment-card .recruitment-note {
     color: var(--dark-muted);
 }
+
+
+
+/* ========================================
+   DEPARTMENT STAFF PROFILES - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .department-members {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .department-members h4 {
+    color: var(--dark-heading);
+}
+
+/* Staff profile cards */
+
+html[data-theme="dark"] .staff-profile-card {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .staff-profile-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Profile pictures */
+
+html[data-theme="dark"] .staff-profile-photo,
+html[data-theme="dark"] .staff-profile-placeholder {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .staff-profile-placeholder {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+}
+
+/* Staff information */
+
+html[data-theme="dark"] .staff-profile-info h5 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .staff-position {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .department-card .staff-bio {
+    color: var(--dark-text);
+}
+
+/* Empty department message */
+
+html[data-theme="dark"] .department-card .staff-empty {
+    color: var(--dark-muted);
+}
+
+
+
+/* ========================================
+   RECRUITMENT - JOB VACANCIES DARK MODE
+======================================== */
+
+html[data-theme="dark"] .recruitment-vacancies {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .recruitment-card .vacancies-heading {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .recruitment-card .vacancies-intro {
+    color: var(--dark-muted);
+}
+
+/* Vacancy cards */
+
+html[data-theme="dark"] .vacancy-card {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .vacancy-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Vacancy header */
+
+html[data-theme="dark"] .vacancy-icon {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .vacancy-title h4 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .vacancy-department {
+    color: var(--dark-muted);
+}
+
+/* Employment tags */
+
+html[data-theme="dark"] .vacancy-type {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .vacancy-status {
+    background: var(--dark-card);
+    color: var(--dark-muted);
+}
+
+/* Job description */
+
+html[data-theme="dark"] .vacancy-description {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .vacancy-card h5 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .recruitment-card .vacancy-card p {
+    color: var(--dark-text);
+}
+
+/* Expandable job details */
+
+html[data-theme="dark"] .vacancy-details summary {
+    background: var(--dark-card);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .vacancy-details summary:hover {
+    background: var(--dark-border);
+}
+
+html[data-theme="dark"] .vacancy-details summary:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .vacancy-details-content li {
+    color: var(--dark-text);
+}
+
+/* Empty vacancy message */
+
+html[data-theme="dark"] .vacancies-empty {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .vacancies-empty h4 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .recruitment-card .vacancies-empty p {
+    color: var(--dark-muted);
+}
