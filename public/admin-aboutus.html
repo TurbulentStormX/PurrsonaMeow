@@ -308,6 +308,19 @@
             <div id="sectionsContainer">
               <p>Loading About Us content...</p>
             </div>
+
+            <button
+              type="button"
+              class="editor-button"
+              id="addSectionButton"
+              style="margin-top: 12px;"
+            >
+              + Add New Section
+            </button>
+
+            <p class="editor-hint">
+              You can add up to 30 sections. Use the arrows to rearrange them.
+            </p>
           </div>
 
           <div class="editor-card">
@@ -478,8 +491,23 @@
         youtube: 'https://www.youtube.com/@purrsonameow'
       },
 
-      gallery: []
-    };
+      gallery: [],
+
+floatingPhotos: [
+  { top: 2, left: 88, rotation: 8 },
+  { top: 10, left: 1, rotation: -9 },
+  { top: 22, left: 88, rotation: -7 },
+  { top: 22, left: 1, rotation: 8 },
+  { top: 38, left: 88, rotation: 9 },
+  { top: 47, left: 1, rotation: -8 },
+  { top: 54, left: 88, rotation: -6 },
+  { top: 68, left: 1, rotation: 7 },
+  { top: 69, left: 88, rotation: -9 },
+  { top: 83, left: 1, rotation: 6 },
+  { top: 91, left: 88, rotation: -7 },
+  { top: 97, left: 1, rotation: 9 }
+]
+};
 
     let currentContent = null;
 
@@ -493,6 +521,76 @@
         "'": '&#39;'
       })[character]);
     }
+
+    // Allow the admin to drag Polaroid pictures around the live preview.
+function enablePhotoDragging() {
+  const iframe = el('aboutUsLivePreview');
+  const previewDoc = iframe.contentDocument;
+
+  if (!previewDoc) return;
+
+  const content = previewDoc.querySelector('.content');
+  const photos = previewDoc.querySelectorAll('.floating-photo');
+
+  if (!content) return;
+
+  photos.forEach(photo => {
+    photo.addEventListener('pointerdown', event => {
+      event.preventDefault();
+
+      const index = Number(photo.dataset.photoIndex);
+      const contentRect = content.getBoundingClientRect();
+      const photoRect = photo.getBoundingClientRect();
+
+      const offsetX = event.clientX - photoRect.left;
+      const offsetY = event.clientY - photoRect.top;
+
+      photo.setPointerCapture(event.pointerId);
+
+      function movePhoto(moveEvent) {
+        const rect = content.getBoundingClientRect();
+
+        const photoWidth = photo.offsetWidth;
+        const photoHeight = photo.offsetHeight;
+
+        const maxLeft = rect.width - photoWidth;
+        const maxTop = rect.height - photoHeight;
+
+        const newLeft = Math.max(
+          0,
+          Math.min(maxLeft, moveEvent.clientX - rect.left - offsetX)
+        );
+
+        const newTop = Math.max(
+          0,
+          Math.min(maxTop, moveEvent.clientY - rect.top - offsetY)
+        );
+
+        const leftPercent = (newLeft / rect.width) * 100;
+        const topPercent = (newTop / rect.height) * 100;
+
+        photo.style.left = `${leftPercent}%`;
+        photo.style.top = `${topPercent}%`;
+
+        currentContent.floatingPhotos[index].left =
+          Number(leftPercent.toFixed(2));
+
+        currentContent.floatingPhotos[index].top =
+          Number(topPercent.toFixed(2));
+      }
+
+      function stopDragging() {
+        photo.removeEventListener('pointermove', movePhoto);
+        photo.removeEventListener('pointerup', stopDragging);
+        photo.removeEventListener('pointercancel', stopDragging);
+      }
+
+      photo.addEventListener('pointermove', movePhoto);
+      photo.addEventListener('pointerup', stopDragging);
+      photo.addEventListener('pointercancel', stopDragging);
+    });
+  });
+}
 
     // Build a preview that resembles the public scrapbook About Us page.
     function renderLivePreview() {
@@ -532,14 +630,27 @@
         `;
       }).join('');
 
-      const floatingPhotos = gallery.map((image, index) => `
-        <img
-          class="floating-photo"
-          src="${escapeHTML(image)}"
-          alt=""
-          style="--photo-index:${index}"
-        >
-      `).join('');
+      const floatingPhotos = gallery.map((image, index) => {
+        const position = currentContent.floatingPhotos[index] || {
+          top: 10 + (index * 8),
+          left: index % 2 === 0 ? 88 : 1,
+          rotation: index % 2 === 0 ? 6 : -7
+        };
+
+        return `
+          <img
+            class="floating-photo"
+            data-photo-index="${index}"
+            src="${escapeHTML(image)}"
+            alt=""
+            style="
+              top: ${position.top}%;
+              left: ${position.left}%;
+              transform: rotate(${position.rotation}deg);
+            "
+          >
+        `;
+      }).join('');
 
       const galleryHTML = gallery.map(image => `
         <div class="gallery-photo">
@@ -681,16 +792,15 @@
               background: white;
               border: 1px solid #eadfd6;
               box-shadow: 0 5px 12px rgba(80,55,40,.18);
-              top: calc(20px + (var(--photo-index) * 145px));
-              right: 0;
-              transform: rotate(6deg);
-              pointer-events: none;
+              pointer-events: auto;
+              cursor: grab;
+              touch-action: none;
+              user-select: none;
             }
 
-            .floating-photo:nth-of-type(even) {
-              right: auto;
-              left: 0;
-              transform: rotate(-7deg);
+            .floating-photo:active {
+              cursor: grabbing;
+              z-index: 10;
             }
 
             .socials {
@@ -798,7 +908,10 @@
         </html>
       `;
 
-      el('aboutUsLivePreview').srcdoc = previewHTML;
+      const previewFrame = el('aboutUsLivePreview');
+
+      previewFrame.onload = enablePhotoDragging;
+      previewFrame.srcdoc = previewHTML;
     }
 
     function renderGalleryPreview() {
@@ -825,6 +938,8 @@
 
         removeButton.addEventListener('click', () => {
           currentContent.gallery.splice(index, 1);
+          currentContent.floatingPhotos.splice(index, 1);
+
           renderGalleryPreview();
         });
 
@@ -852,66 +967,134 @@
       return { wrapper, input: textarea };
     }
 
-    function renderSections() {
-      const container = el('sectionsContainer');
-      container.innerHTML = '';
+    
+function renderSections() {
+  const container = el('sectionsContainer');
+  container.innerHTML = '';
 
-      currentContent.sections.forEach((section, index) => {
-        const card = document.createElement('div');
-        card.className = 'editor-section';
+  currentContent.sections.forEach((section, index) => {
+    const card = document.createElement('div');
+    card.className = 'editor-section';
 
-        const heading = document.createElement('h3');
-        heading.textContent = 'Section ' + (index + 1);
-        card.appendChild(heading);
+    const heading = document.createElement('h3');
+    heading.textContent = 'Section ' + (index + 1);
+    card.appendChild(heading);
 
-        const headingField = createField(
-          'Section Heading',
-          section.heading
-        );
-        card.appendChild(headingField.wrapper);
+    const headingField = createField(
+      'Section Heading',
+      section.heading
+    );
+    card.appendChild(headingField.wrapper);
 
-        const paragraphFields = [];
+    const paragraphFields = [];
 
-        section.paragraphs.forEach((paragraph, paragraphIndex) => {
-          const field = createField(
-            'Paragraph ' + (paragraphIndex + 1),
-            paragraph
-          );
+    section.paragraphs.forEach((paragraph, paragraphIndex) => {
+      const field = createField(
+        'Paragraph ' + (paragraphIndex + 1),
+        paragraph
+      );
 
-          card.appendChild(field.wrapper);
-          paragraphFields.push(field.input);
-        });
+      card.appendChild(field.wrapper);
+      paragraphFields.push(field.input);
+    });
 
-        const imageWrapper = document.createElement('div');
-        imageWrapper.className = 'editor-field';
+    const imageWrapper = document.createElement('div');
+    imageWrapper.className = 'editor-field';
 
-        const imageLabel = document.createElement('label');
-        imageLabel.textContent = 'Section Image URL (optional)';
+    const imageLabel = document.createElement('label');
+    imageLabel.textContent = 'Section Image URL (optional)';
 
-        const imageInput = document.createElement('input');
-        imageInput.type = 'text';
-        imageInput.placeholder = 'Paste an HTTPS image URL here';
-        imageInput.value = section.image || '';
+    const imageInput = document.createElement('input');
+    imageInput.type = 'text';
+    imageInput.placeholder = 'Paste an HTTPS image URL here';
+    imageInput.value = section.image || '';
 
-        imageLabel.appendChild(imageInput);
-        imageWrapper.appendChild(imageLabel);
+    imageLabel.appendChild(imageInput);
+    imageWrapper.appendChild(imageLabel);
 
-        const hint = document.createElement('p');
-        hint.className = 'editor-hint';
-        hint.textContent = 'Leave blank if this section does not need an image.';
+    const hint = document.createElement('p');
+    hint.className = 'editor-hint';
+    hint.textContent = 'Leave blank if this section does not need an image.';
 
-        imageWrapper.appendChild(hint);
-        card.appendChild(imageWrapper);
+    imageWrapper.appendChild(hint);
+    card.appendChild(imageWrapper);
 
-        section.headingInput = headingField.input;
-        section.paragraphInputs = paragraphFields;
-        section.imageInput = imageInput;
+    // Section management buttons.
+    const actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.flexWrap = 'wrap';
+    actions.style.gap = '8px';
+    actions.style.marginTop = '15px';
 
-        container.appendChild(card);
-      });
+    const moveUpButton = document.createElement('button');
+    moveUpButton.type = 'button';
+    moveUpButton.className = 'editor-button';
+    moveUpButton.textContent = '↑ Move Up';
+    moveUpButton.disabled = index === 0;
 
-      renderLivePreview();
+    moveUpButton.addEventListener('click', () => {
+      currentContent.sections = collectSections();
+      const sections = currentContent.sections;
+      [sections[index - 1], sections[index]] =
+        [sections[index], sections[index - 1]];
+
+      renderSections();
+    });
+
+    const moveDownButton = document.createElement('button');
+    moveDownButton.type = 'button';
+    moveDownButton.className = 'editor-button';
+    moveDownButton.textContent = '↓ Move Down';
+    moveDownButton.disabled = index === currentContent.sections.length - 1;
+
+    moveDownButton.addEventListener('click', () => {
+      currentContent.sections = collectSections();
+      const sections = currentContent.sections;
+      [sections[index], sections[index + 1]] =
+        [sections[index + 1], sections[index]];
+
+      renderSections();
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Delete Section';
+    deleteButton.style.background = '#C38D9E';
+    deleteButton.style.color = 'white';
+    deleteButton.style.border = 'none';
+    deleteButton.style.borderRadius = '9px';
+    deleteButton.style.padding = '12px 18px';
+    deleteButton.style.fontWeight = '600';
+    deleteButton.style.cursor = 'pointer';
+    deleteButton.disabled = currentContent.sections.length <= 1;
+
+    deleteButton.addEventListener('click', () => {
+    if (!confirm('Are you sure you want to delete this section?')) {
+      return;
     }
+
+    // Preserve any unsaved edits in the other sections.
+    currentContent.sections = collectSections();
+
+    currentContent.sections.splice(index, 1);
+    renderSections();
+  });
+
+    actions.appendChild(moveUpButton);
+    actions.appendChild(moveDownButton);
+    actions.appendChild(deleteButton);
+
+    card.appendChild(actions);
+
+    section.headingInput = headingField.input;
+    section.paragraphInputs = paragraphFields;
+    section.imageInput = imageInput;
+
+    container.appendChild(card);
+  });
+
+  renderLivePreview();
+}
 
     function collectSections() {
       return currentContent.sections.map(section => ({
@@ -921,6 +1104,43 @@
         image: section.imageInput.value.trim()
       }));
     }
+
+
+// Add a new custom About Us section.
+el('addSectionButton').addEventListener('click', () => {
+  // Save any edits currently being made before rebuilding the editor.
+  currentContent.sections = collectSections();
+
+  if (currentContent.sections.length >= 30) {
+    const message = el('editorMessage');
+    message.textContent = 'You can only have up to 30 sections.';
+    message.className = 'editor-message error';
+    return;
+  }
+
+  const newSection = {
+    id: 'custom-' + Date.now() + '-' +
+      Math.random().toString(36).slice(2, 7),
+    heading: 'New Section',
+    paragraphs: [''],
+    image: ''
+  };
+
+  currentContent.sections.push(newSection);
+
+  renderSections();
+
+  // Clear any previous messages.
+  el('editorMessage').textContent = '';
+
+  // Bring the new section into view.
+  const sectionCards = el('sectionsContainer').querySelectorAll('.editor-section');
+  sectionCards[sectionCards.length - 1]?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+});
+
 
         // Refresh the preview whenever the admin types something.
     [
@@ -980,7 +1200,18 @@
         }
 
         currentContent.gallery.push(imageData);
-        renderGalleryPreview();
+
+const newIndex = currentContent.floatingPhotos.length;
+
+currentContent.floatingPhotos.push(
+  DEFAULT_CONTENT.floatingPhotos[newIndex] || {
+    top: 10 + (newIndex * 8),
+    left: newIndex % 2 === 0 ? 88 : 1,
+    rotation: newIndex % 2 === 0 ? 6 : -7
+  }
+);
+
+renderGalleryPreview();
       }
 
       this.value = '';
@@ -1006,8 +1237,19 @@
       if (!saved) {
         currentContent.gallery = [...defaultGallery];
       }
-
       currentContent.gallery = currentContent.gallery || [];
+
+      // Make sure every gallery picture has a matching Polaroid position.
+      currentContent.floatingPhotos = Array.from(
+        { length: currentContent.gallery.length },
+        (_, index) =>
+          currentContent.floatingPhotos?.[index] ||
+          DEFAULT_CONTENT.floatingPhotos[index] || {
+            top: 10 + (index * 8),
+            left: index % 2 === 0 ? 88 : 1,
+            rotation: index % 2 === 0 ? 6 : -7
+          }
+      );
 
       currentContent.sections = currentContent.sections || [];
       currentContent.socialLinks = currentContent.socialLinks || {};
@@ -1061,8 +1303,9 @@
           youtube: el('youtubeLink').value.trim()
         },
 
-        gallery: currentContent.gallery
-      };
+        gallery: currentContent.gallery,
+        floatingPhotos: currentContent.floatingPhotos
+        };
 
       button.disabled = true;
       button.textContent = 'Saving...';
@@ -1078,6 +1321,7 @@
         currentContent.sections = payload.sections;
         currentContent.socialLinks = payload.socialLinks;
         currentContent.gallery = payload.gallery;
+        currentContent.floatingPhotos = payload.floatingPhotos;
 
         message.textContent = 'About Us content saved successfully!';
         message.className = 'editor-message success';
