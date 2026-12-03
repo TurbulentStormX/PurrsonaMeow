@@ -4,7 +4,20 @@ import { diffSnapshots } from '../lib/rules.js';
 // The admin pages (Manage Cats, Rates, Rooms, Hours, ...) save a whole list at once.
 // Every item is checked against the data model (models/index.js), fields we do not know are thrown away,
 // and a few links between collections are protected (you cannot delete a room that has bookings).
-const LIST_KEYS = ['rooms', 'sessions', 'rates', 'holidays', 'cats', 'events', 'menuItems', 'faq', 'feedbackMessages'];
+const LIST_KEYS = [
+  'rooms',
+  'sessions',
+  'rates',
+  'holidays',
+  'cats',
+  'events',
+  'menuItems',
+  'faq',
+  'feedbackMessages',
+  'teamDepartments',
+  'teamStaffProfiles',
+  'teamVacancies'
+];
 const HH_MM = /^\d{2}:\d{2}$/;
 const active = r => r.status === 'Requested' || r.status === 'Assigned';
 
@@ -30,6 +43,45 @@ export default function collectionRoutes(app, ctx) {
     const key = req.params.key;
     const input = req.body ? req.body.value : undefined;
     const bad = (status, error) => res.status(status).json({ ok: false, error });
+
+    
+    // Recruitment settings
+    if (key === 'teamRecruitmentSettings') {
+      const email = input && typeof input.email === 'string'
+        ? input.email.trim()
+        : '';
+
+      if (
+        !email ||
+        email.length > 200 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ) {
+        return bad(400, 'Please enter a valid recruitment email address.');
+      }
+
+      const clean = { email };
+
+      try {
+        await mutex.run(async () => {
+          const before = await store.loadAll();
+
+          await store.apply(
+            diffSnapshots(before, {
+              ...before,
+              [key]: clean
+            })
+          );
+        });
+
+        return res.json({ ok: true });
+
+      } catch (err) {
+        ctx.log('[collection error] ' + key + ': ' + err.message);
+        return bad(400, 'The recruitment email could not be saved.');
+      }
+    }
+
+
 
     // single documents
     if (key === 'openHours' || key === 'settings') {
@@ -97,6 +149,71 @@ export default function collectionRoutes(app, ctx) {
           const orphan = clean.find(r => r.sessionId !== '' && !sessionIds.has(r.sessionId));
           if (orphan) return { status: 400, error: '"' + orphan.name + '" is for a session that does not exist.' };
         }
+
+        
+        // ---- Team and recruitment relationships ----
+
+        if (key === 'teamDepartments') {
+
+          const assignedStaff = (snapshot.teamStaffProfiles || [])
+            .find(profile => removed.includes(profile.departmentId));
+
+          if (assignedStaff) {
+            return {
+              status: 409,
+              error: 'A department with assigned staff profiles cannot be deleted. Reassign or remove the staff profiles first.'
+            };
+          }
+
+          const assignedVacancy = (snapshot.teamVacancies || [])
+            .find(vacancy => removed.includes(vacancy.departmentId));
+
+          if (assignedVacancy) {
+            return {
+              status: 409,
+              error: 'A department with assigned job vacancies cannot be deleted. Reassign or remove the vacancies first.'
+            };
+          }
+
+          const departmentNames = new Set();
+
+          for (const department of clean) {
+            const name = department.name.trim().toLowerCase();
+
+            if (!name || departmentNames.has(name)) {
+              return {
+                status: 400,
+                error: 'Department names must be non-empty and unique.'
+              };
+            }
+
+            departmentNames.add(name);
+          }
+        }
+
+
+        if (
+          key === 'teamStaffProfiles' ||
+          key === 'teamVacancies'
+        ) {
+          const departmentIds = new Set(
+            (snapshot.teamDepartments || []).map(d => d.id)
+          );
+
+          const orphan = clean.find(
+            item => !departmentIds.has(item.departmentId)
+          );
+
+          if (orphan) {
+            return {
+              status: 400,
+              error: 'The selected department does not exist.'
+            };
+          }
+        }
+
+
+
         await store.apply(diffSnapshots({ [key]: old }, { [key]: clean }));
         return { status: 200 };
       });

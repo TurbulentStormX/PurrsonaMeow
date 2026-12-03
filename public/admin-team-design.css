@@ -1,0 +1,1458 @@
+/* ========================================
+   MANAGE JOIN OUR TEAM
+   ======================================== */
+
+.admin-team-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+  color: #45332e;
+}
+
+/* Page Heading */
+
+.team-admin-heading {
+  margin-bottom: 28px;
+}
+
+.team-admin-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #a48a5d;
+  margin-bottom: 8px;
+}
+
+.team-admin-heading h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  color: #79523f;
+  margin: 0 0 10px;
+}
+
+.team-admin-heading p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #79523f;
+  margin: 0;
+}
+
+/* Management Tabs */
+
+.team-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 8px;
+  background: #e5d6c8;
+  border-radius: 12px;
+}
+
+.team-tab {
+  flex: 1;
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #79523f;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              color 0.2s ease;
+}
+
+.team-tab:hover {
+  background: #f6eae0;
+}
+
+.team-tab.active {
+  background: #79523f;
+  color: #ffffff;
+}
+
+/* Management Panels */
+
+.team-panel {
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(69, 51, 46, 0.05);
+}
+
+.team-panel[hidden] {
+  display: none !important;
+}
+
+.team-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.team-panel-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-panel-heading h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #79523f;
+  margin: 0 0 8px;
+}
+
+.team-panel-heading p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #79523f;
+  margin: 0;
+}
+
+/* Action Buttons */
+
+.team-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 18px;
+  background: #79523f;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.team-add-btn:hover:not(:disabled) {
+  background: #5b3920;
+}
+
+.team-add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.team-tab:focus-visible,
+.team-add-btn:focus-visible {
+  outline: 2px solid #c98672;
+  outline-offset: 3px;
+}
+
+/* Management Lists */
+
+.team-admin-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.team-empty {
+  background: #f8f0e8;
+  border: 1px dashed #d8c3b2;
+  border-radius: 12px;
+  padding: 45px 20px;
+  text-align: center;
+  color: #79523f;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Recruitment Settings */
+
+.team-recruitment-settings {
+  background: #f6eae0;
+  border: 1px solid #d8c3b2;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 28px;
+}
+
+.team-recruitment-settings h3,
+.team-list-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #79523f;
+  margin: 0 0 10px;
+}
+
+.team-recruitment-settings p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #79523f;
+  margin: 0 0 20px;
+}
+
+.team-recruitment-settings label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #45332e;
+  margin-bottom: 8px;
+}
+
+.team-recruitment-settings input {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-sizing: border-box;
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 8px;
+  color: #45332e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+
+.team-recruitment-settings input:focus {
+  outline: 2px solid #c98672;
+  outline-offset: 1px;
+}
+
+.team-recruitment-settings input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.team-list-heading {
+  margin-bottom: 16px;
+}
+
+/* Notification Area */
+
+#teamNotice:empty {
+  display: none;
+}
+
+#teamNotice {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #d8c3b2;
+  border-radius: 8px;
+  background: #f6eae0;
+  color: #79523f;
+  font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 900px) {
+
+  .admin-team-page {
+    padding: 20px;
+  }
+
+  .team-panel {
+    padding: 22px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .admin-team-page {
+    padding: 14px;
+  }
+
+  .team-admin-tabs {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .team-tab {
+    padding: 11px 6px;
+    font-size: 12px;
+  }
+
+  .team-panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .team-panel-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team-panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .team-panel-heading .team-add-btn {
+    width: 100%;
+  }
+
+  .team-recruitment-settings {
+    padding: 16px;
+  }
+
+  .team-recruitment-settings .team-add-btn {
+    width: 100%;
+  }
+
+  .team-empty {
+    padding: 30px 14px;
+  }
+
+}
+
+/* ========================================
+   MANAGEMENT EDITOR FORMS
+   ======================================== */
+
+.team-editor {
+  background: #f6eae0;
+  border: 1px solid #d8c3b2;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.team-editor[hidden] {
+  display: none !important;
+}
+
+.team-editor > h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #79523f;
+  margin: 0 0 24px;
+}
+
+/* Form Grid */
+
+.team-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.team-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.team-field-full {
+  grid-column: 1 / -1;
+}
+
+/* Form Labels */
+
+.team-field label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #45332e;
+}
+
+.team-field-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #79523f;
+}
+
+/* Form Inputs */
+
+.team-field input:not([type="checkbox"]),
+.team-field textarea,
+.team-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 8px;
+  color: #45332e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+
+.team-field textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.team-field input:focus,
+.team-field textarea:focus,
+.team-field select:focus {
+  outline: 2px solid #c98672;
+  outline-offset: 1px;
+}
+
+.team-field input:disabled,
+.team-field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Colour Picker */
+
+.team-field input[type="color"] {
+  width: 100%;
+  height: 46px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* Visibility Checkbox */
+
+.team-field .team-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.team-checkbox input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #79523f;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* ========================================
+   LIVE DEPARTMENT PREVIEW
+   ======================================== */
+
+.team-preview {
+  margin-top: 28px;
+  padding: 24px;
+  background: #e5d6c8;
+  border: 1px solid #d8c3b2;
+  border-radius: 12px;
+}
+
+.team-preview > h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #79523f;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.team-department-preview {
+  --department-accent: #79523f;
+
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  background: #fffaf5;
+  border: 2px solid var(--department-accent);
+  border-radius: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px rgba(69, 51, 46, 0.06);
+}
+
+.team-preview-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 16px;
+  background: #ead8ca;
+  border-radius: 50%;
+  color: var(--department-accent);
+  font-size: 30px;
+}
+
+.team-department-preview h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #45332e;
+  margin: 0 0 12px;
+}
+
+.team-department-preview p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #79523f;
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+}
+
+.team-preview-toggle {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #79523f;
+}
+
+.team-preview-toggle::after {
+  content: "⌄";
+  display: block;
+  font-size: 24px;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+/* ========================================
+   FORM ACTION BUTTONS
+   ======================================== */
+
+.team-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d8c3b2;
+}
+
+.team-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  background: #fffaf5;
+  border: 1px solid #b69a84;
+  border-radius: 8px;
+  color: #79523f;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.team-secondary-btn:hover {
+  background: #ead8ca;
+}
+
+.team-secondary-btn:focus-visible {
+  outline: 2px solid #c98672;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   EDITOR RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .team-editor {
+    padding: 16px;
+  }
+
+  .team-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .team-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .team-preview {
+    padding: 16px;
+  }
+
+  .team-department-preview {
+    padding: 20px 14px;
+  }
+
+  .team-form-actions {
+    flex-direction: column;
+  }
+
+  .team-form-actions button {
+    width: 100%;
+  }
+
+}
+
+/* ========================================
+   DEPARTMENT RECORD CARDS
+======================================== */
+
+.team-record-card {
+  --department-accent: #79523f;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding: 22px;
+
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-left: 4px solid var(--department-accent);
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(69, 51, 46, 0.05);
+
+  transition: box-shadow 0.2s ease;
+}
+
+.team-record-card:hover {
+  box-shadow: 0 5px 15px rgba(69, 51, 46, 0.1);
+}
+
+
+/* ========================================
+   RECORD ICON
+======================================== */
+
+.team-record-icon {
+  width: 60px;
+  height: 60px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ead8ca;
+  color: var(--department-accent);
+
+  border-radius: 14px;
+
+  font-size: 28px;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   RECORD INFORMATION
+======================================== */
+
+.team-record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-record-info h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+
+  color: #45332e;
+
+  margin: 0 0 8px;
+
+  overflow-wrap: anywhere;
+}
+
+.team-record-info p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: #79523f;
+
+  margin: 0;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   RECORD METADATA
+======================================== */
+
+.team-record-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.team-record-order {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  color: #79523f;
+
+  background: #f6eae0;
+
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.team-record-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 75px;
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.team-record-status.is-visible {
+  background: #e3eee0;
+  color: #496448;
+}
+
+.team-record-status.is-hidden {
+  background: #eee5df;
+  color: #806d62;
+}
+
+
+/* ========================================
+   RECORD ACTION BUTTONS
+======================================== */
+
+.team-record-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+.team-record-actions .team-secondary-btn {
+  min-width: 70px;
+}
+
+.team-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 70px;
+
+  padding: 10px 16px;
+
+  background: #f9e9e5;
+  color: #a34f45;
+
+  border: 1px solid #e2bdb5;
+  border-radius: 8px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.team-delete-btn:hover {
+  background: #a34f45;
+  color: #ffffff;
+}
+
+.team-delete-btn:focus-visible {
+  outline: 2px solid #a34f45;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .team-record-card {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .team-record-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .team-record-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .team-record-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+    border-radius: 10px;
+  }
+
+  .team-record-info h3 {
+    font-size: 17px;
+  }
+
+  .team-record-info p {
+    font-size: 12px;
+  }
+
+  .team-record-meta {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .team-record-actions {
+    padding-top: 12px;
+    border-top: 1px solid #e5d6c8;
+  }
+
+  .team-record-actions button {
+    flex: 1;
+  }
+
+}
+
+/* ========================================
+   STAFF PROFILE PREVIEW
+======================================== */
+
+.team-staff-preview {
+  width: 100%;
+  max-width: 320px;
+
+  margin: 0 auto;
+  padding: 28px 22px;
+
+  box-sizing: border-box;
+
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 14px;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 4px 12px rgba(69, 51, 46, 0.08);
+
+  transition: opacity 0.2s ease;
+}
+
+
+/* ========================================
+   STAFF PROFILE PHOTOGRAPH
+======================================== */
+
+.team-staff-avatar {
+  width: 100px;
+  height: 100px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ead8ca;
+  color: #79523f;
+
+  border: 3px solid #d8c3b2;
+  border-radius: 50%;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.team-staff-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* ========================================
+   STAFF PROFILE INFORMATION
+======================================== */
+
+.team-staff-preview h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+
+  color: #45332e;
+
+  margin: 0 0 6px;
+}
+
+.team-staff-position {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #79523f;
+
+  margin: 0 0 12px;
+}
+
+.team-staff-department {
+  display: inline-block;
+
+  max-width: 100%;
+
+  padding: 6px 14px;
+
+  background: #f6eae0;
+  color: #79523f;
+
+  border: 1px solid #d8c3b2;
+  border-radius: 20px;
+
+  box-sizing: border-box;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.team-staff-bio {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: #79523f;
+
+  margin: 18px 0 0;
+
+  padding-top: 16px;
+
+  border-top: 1px solid #e5d6c8;
+
+  white-space: pre-wrap;
+}
+
+
+/* ========================================
+   STAFF RECORD LIST PHOTOGRAPH
+======================================== */
+
+.team-record-avatar {
+  width: 65px;
+  height: 65px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ead8ca;
+  color: #79523f;
+
+  border: 2px solid #d8c3b2;
+  border-radius: 50%;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.team-record-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.team-record-info .team-record-position {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.team-record-department {
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  background: #ead8ca;
+  color: #79523f;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   STAFF PROFILE MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .team-staff-preview {
+    padding: 22px 16px;
+  }
+
+  .team-staff-avatar {
+    width: 80px;
+    height: 80px;
+
+    font-size: 25px;
+  }
+
+  .team-staff-preview h3 {
+    font-size: 19px;
+  }
+
+  .team-staff-position {
+    font-size: 13px;
+  }
+
+  .team-staff-bio {
+    font-size: 12px;
+  }
+
+  .team-record-avatar {
+    width: 48px;
+    height: 48px;
+
+    font-size: 18px;
+  }
+
+  .team-record-department {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ========================================
+   JOB VACANCY LIVE PREVIEW
+======================================== */
+
+.team-vacancy-preview {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 26px;
+    box-sizing: border-box;
+
+    background: #fffaf5;
+    border: 1px solid #d8c3b2;
+    border-radius: 14px;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 4px 12px rgba(69, 51, 46, 0.08);
+
+    transition: opacity 0.2s ease;
+}
+
+
+/* ========================================
+   VACANCY HEADER
+======================================== */
+
+.team-vacancy-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.team-vacancy-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ead8ca;
+    color: #79523f;
+
+    border-radius: 14px;
+
+    font-size: 30px;
+
+    overflow: hidden;
+}
+
+.team-vacancy-preview-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.team-vacancy-preview-heading h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
+
+    color: #45332e;
+
+    margin: 0 0 6px;
+}
+
+.team-vacancy-preview-heading p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    color: #79523f;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   VACANCY STATUS AND EMPLOYMENT TYPE
+======================================== */
+
+.team-vacancy-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.team-vacancy-tag {
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    background: #ead8ca;
+    color: #79523f;
+
+    border-radius: 20px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.team-record-status.is-open {
+    background: #e3eee0;
+    color: #496448;
+}
+
+.team-record-status.is-closed {
+    background: #f9e9e5;
+    color: #a34f45;
+}
+
+
+/* ========================================
+   VACANCY DESCRIPTION
+======================================== */
+
+.team-vacancy-description {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #79523f;
+
+    margin: 0 0 22px;
+
+    white-space: pre-wrap;
+}
+
+
+/* ========================================
+   RESPONSIBILITIES AND REQUIREMENTS
+======================================== */
+
+.team-vacancy-section {
+    padding-top: 18px;
+    margin-top: 18px;
+
+    border-top: 1px solid #e5d6c8;
+}
+
+.team-vacancy-section h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #45332e;
+
+    margin: 0 0 12px;
+}
+
+.team-vacancy-section ul {
+    padding-left: 20px;
+    margin: 0;
+
+    list-style-type: disc;
+}
+
+.team-vacancy-section li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #79523f;
+
+    margin-bottom: 7px;
+}
+
+.team-vacancy-section li:last-child {
+    margin-bottom: 0;
+}
+
+.team-vacancy-section li::marker {
+    color: #a48a5d;
+}
+
+
+/* ========================================
+   ADDITIONAL JOB INFORMATION
+======================================== */
+
+.team-vacancy-details {
+    margin-top: 20px;
+    padding: 16px;
+
+    background: #f6eae0;
+    border-radius: 10px;
+}
+
+.team-vacancy-details p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #79523f;
+
+    margin: 0 0 8px;
+}
+
+.team-vacancy-details p:last-child {
+    margin-bottom: 0;
+}
+
+.team-vacancy-details p[hidden] {
+    display: none !important;
+}
+
+.team-vacancy-details:not(:has(p:not([hidden]))) {
+    display: none;
+}
+
+
+/* ========================================
+   APPLY VIA EMAIL PREVIEW
+======================================== */
+
+.team-vacancy-preview-apply {
+    margin-top: 24px;
+}
+
+.team-vacancy-preview-apply span {
+    display: block;
+
+    padding: 13px 20px;
+
+    background: #79523f;
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.team-vacancy-preview-apply span.is-closed {
+    background: #e5d6c8;
+    color: #806d62;
+}
+
+
+/* ========================================
+   ADMIN VACANCY RECORDS
+======================================== */
+
+.team-vacancy-record .team-record-icon {
+    background: #ead8ca;
+}
+
+.team-vacancy-record .team-record-info h3 {
+    margin-bottom: 8px;
+}
+
+.team-record-employment {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    background: #ead8ca;
+    color: #79523f;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.team-record-deadline {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    background: #f6eae0;
+    color: #79523f;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+.team-record-job-details {
+    display: grid;
+    gap: 6px;
+
+    margin-top: 12px;
+}
+
+.team-record-job-details p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #79523f;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   VACANCY MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .team-vacancy-preview {
+        padding: 18px 14px;
+    }
+
+    .team-vacancy-preview-header {
+        gap: 12px;
+    }
+
+    .team-vacancy-icon {
+        width: 48px;
+        height: 48px;
+
+        border-radius: 10px;
+
+        font-size: 24px;
+    }
+
+    .team-vacancy-preview-heading h3 {
+        font-size: 19px;
+    }
+
+    .team-vacancy-preview-heading p {
+        font-size: 12px;
+    }
+
+    .team-vacancy-description {
+        font-size: 13px;
+    }
+
+    .team-vacancy-section h4 {
+        font-size: 16px;
+    }
+
+    .team-vacancy-section li {
+        font-size: 12px;
+    }
+
+    .team-vacancy-details {
+        padding: 12px;
+    }
+
+    .team-vacancy-details p {
+        font-size: 12px;
+    }
+
+    .team-vacancy-tag,
+    .team-record-employment,
+    .team-record-deadline {
+        font-size: 11px;
+    }
+
+    .team-vacancy-preview-apply span {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+}

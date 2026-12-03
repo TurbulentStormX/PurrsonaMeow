@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +42,11 @@
             Reserve a private cat-interaction room or join a special
             cat session. Choose your own start time and hours.
           </p>
-          <p><a class="hero-book" href="booking.html">Book your purrfect visit <span aria-hidden="true">↗</span></a></p>
+          <p>
+            <a class="hero-book" href="booking.html">
+              Book your purrfect visit <span aria-hidden="true">↗</span>
+            </a>
+          </p>
           <div class="home-status">
             <div class="status-banner" id="cafeStatus"></div>
             <p class="hint-line" id="holidayNote"></p>
@@ -75,15 +78,17 @@
               <div class="who-grid" id="staffStatus"></div>
             </div>
           </div>
-                   <p class="hint">
+          <p class="hint">
             Cats and handlers rest for a while after every session.
             This board updates by itself.
           </p>
         </section>
 
-        
+
         <!-- Our Team and Departments -->
-        <section class="home-departments" aria-labelledby="departments-title">
+        <section id="meet-our-team"
+                 class="home-departments"
+                 aria-labelledby="departments-title">
 
           <div class="section-eyebrow">
             ✦ &nbsp; THE PEOPLE BEHIND THE PAWS &nbsp; ✦
@@ -95,147 +100,16 @@
             Working together to make every visit a purrfect experience.
           </p>
 
-          <div class="departments-grid">
-
-            <!-- Cat Care and Welfare -->
-            <details class="department-card" name="team-department">
-
-              <summary class="department-summary">
-                <span class="department-icon" aria-hidden="true">🐾</span>
-                <h3>Cat Care &amp; Welfare</h3>
-                <span class="department-toggle">View department</span>
-                <span class="department-arrow" aria-hidden="true">⌄</span>
-              </summary>
-
-              <div class="department-content">
-                <p>
-                  Looking after our cats' health, comfort, daily care
-                  and supervised interactions.
-                </p>
-
-                <!-- Department Staff Members -->
-                <div class="department-members">
-
-                  <h4>Meet the Members</h4>
-
-                  <div class="staff-profile-list" id="catCareMembers">
-
-                    <p class="staff-empty">
-                      Staff profiles coming soon.
-                    </p>
-
-                  </div>
-
-                  </div>
-                  </div>
-
-                  </details>
-
-            </details>
-
-            <!-- Cafe Operations -->
-            <details class="department-card" name="team-department">
-
-              <summary class="department-summary">
-                <span class="department-icon" aria-hidden="true">☕</span>
-                <h3>Café Operations</h3>
-                <span class="department-toggle">View department</span>
-                <span class="department-arrow" aria-hidden="true">⌄</span>
-              </summary>
-
-              <div class="department-content">
-                <p>
-                  Preparing food and beverages while maintaining
-                  a clean and welcoming café environment.
-                </p>
-
-                <div class="department-members">
-                  <h4>Meet the Members</h4>
-
-                  <div class="staff-profile-list"
-                      id="cafeOperationsMembers">
-
-                    <p class="staff-empty">
-                      Staff profiles coming soon.
-                    </p>
-
-                  </div>
-                </div>
-              </div>
-
-            </details>
-
-            <!-- Customer Service -->
-            <details class="department-card" name="team-department">
-
-              <summary class="department-summary">
-                <span class="department-icon" aria-hidden="true">♡</span>
-                <h3>Customer Service</h3>
-                <span class="department-toggle">View department</span>
-                <span class="department-arrow" aria-hidden="true">⌄</span>
-              </summary>
-
-              <div class="department-content">
-                <p>
-                  Assisting guests with reservations, enquiries
-                  and their café experience.
-                </p>
-
-                <div class="department-members">
-                  <h4>Meet the Members</h4>
-
-                  <div class="staff-profile-list"
-                      id="customerServiceMembers">
-
-                    <p class="staff-empty">
-                      Staff profiles coming soon.
-                    </p>
-
-                  </div>
-                </div>
-              </div>
-
-            </details>
-
-            <!-- Administration and Management -->
-            <details class="department-card" name="team-department">
-
-              <summary class="department-summary">
-                <span class="department-icon" aria-hidden="true">✦</span>
-                <h3>Administration &amp; Management</h3>
-                <span class="department-toggle">View department</span>
-                <span class="department-arrow" aria-hidden="true">⌄</span>
-              </summary>
-
-              <div class="department-content">
-                <p>
-                  Coordinating staff, schedules and the daily
-                  management of Purrsona Meow.
-                </p>
-
-                <div class="department-members">
-                  <h4>Meet the Members</h4>
-
-                  <div class="staff-profile-list"
-                      id="administrationMembers">
-
-                    <p class="staff-empty">
-                      Staff profiles coming soon.
-                    </p>
-
-                  </div>
-                </div>
-              </div>
-
-            </details>
-
-          </div>
+          <div class="departments-grid"
+               id="teamDepartmentsGrid"></div>
 
         </section>
-  
+
 
         <!-- Join Our Team -->
-        <section class="home-recruitment" aria-labelledby="recruitment-title">
+        <section id="join-our-team"
+                 class="home-recruitment"
+                 aria-labelledby="recruitment-title">
 
           <div class="section-eyebrow">
             ✦ &nbsp; GROW WITH US &nbsp; ✦
@@ -276,7 +150,8 @@
 
                 <div class="vacancies-empty">
 
-                  <span class="vacancy-icon" aria-hidden="true"
+                  <span class="vacancy-icon"
+                        aria-hidden="true"
                         style="margin: 0 auto;">
                     ♡
                   </span>
@@ -301,27 +176,28 @@
                 Recruitment Enquiries
               </span>
 
-              <span id="recruitmentEmail" class="recruitment-email">
-                snowyextraacc@gmail.com
+              <span id="recruitmentEmail"
+                    class="recruitment-email">
               </span>
 
               <div class="recruitment-actions">
 
-                <button type="button" id="copyRecruitmentEmail"
+                <button type="button"
+                        id="copyRecruitmentEmail"
                         class="recruitment-copy">
                   Copy Email
                 </button>
 
                 <a class="recruitment-apply"
-                  href="mailto:snowyextraacc@gmail.com?subject=Job%20Application">
+                   id="recruitmentApply">
                   Apply via Email ↗
                 </a>
 
               </div>
 
               <p id="recruitmentMessage"
-                class="recruitment-message"
-                role="status"></p>
+                 class="recruitment-message"
+                 role="status"></p>
 
             </div>
 
@@ -330,11 +206,9 @@
               introduction and your résumé when applying.
             </p>
 
-  </div>
+          </div>
 
-</section>
-
-       
+        </section>
 
       </div>
     </main>
@@ -349,64 +223,653 @@
   <script src="bookings.js"></script>
   <script src="actions.js"></script>
   <script src="layout.js"></script>
+
   <script>
 
     onDataReady(async function () {
+
     const who = currentUser();
-    if (who && (who.role === 'handler' || who.role === 'admin')) { window.location.replace(homePageFor(who.role)); return; }     // staff start on their own page, not the public home page
+
+    if (who && (who.role === 'handler' || who.role === 'admin')) {
+      window.location.replace(homePageFor(who.role));
+      return;
+    }
+
     renderLayout('index.html');
 
-    
 
-    // Recruitment - Copy Email
-    const copyEmailButton = document.getElementById('copyRecruitmentEmail');
-    const recruitmentEmail = document.getElementById('recruitmentEmail');
-    const recruitmentMessage = document.getElementById('recruitmentMessage');
+    // ========================================
+    // TEAM AND RECRUITMENT DISPLAY
+    // ========================================
 
-if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
+    function teamElement(tag, className, text) {
 
-  copyEmailButton.addEventListener('click', async function () {
+      const element = document.createElement(tag);
 
-    const email = recruitmentEmail.textContent.trim();
+      if (className) {
+        element.className = className;
+      }
 
-    try {
+      if (text !== undefined) {
+        element.textContent = text;
+      }
 
-      await navigator.clipboard.writeText(email);
-
-      copyEmailButton.textContent = 'Copied!';
-      recruitmentMessage.textContent =
-        'Email address copied to clipboard.';
-
-      setTimeout(function () {
-        copyEmailButton.textContent = 'Copy Email';
-        recruitmentMessage.textContent = '';
-      }, 3000);
-
-    } catch (error) {
-
-      recruitmentMessage.textContent =
-        'Unable to copy automatically. Please copy the email address manually.';
+      return element;
 
     }
 
-  });
 
-}
+    const teamDepartments = loadTeamDepartments()
+      .filter(d => d.visible === true)
+      .sort((a, b) => a.displayOrder - b.displayOrder);
 
+    const teamProfiles = loadTeamStaffProfiles()
+      .filter(p => p.visible === true)
+      .sort((a, b) => a.displayOrder - b.displayOrder);
+
+    const teamEmail = loadTeamRecruitmentSettings().email;
+
+
+    function applicationLink(title) {
+
+      return 'mailto:' +
+        encodeURIComponent(teamEmail).replace(/%40/g, '@') +
+        '?subject=' +
+        encodeURIComponent(
+          title ? 'Job Application - ' + title : 'Job Application'
+        );
+
+    }
+
+
+    // ========================================
+    // DYNAMIC DEPARTMENTS AND STAFF PROFILES
+    // ========================================
+
+    function renderTeamDepartments() {
+
+      const grid =
+        document.getElementById('teamDepartmentsGrid');
+
+      grid.replaceChildren();
+
+      if (!teamDepartments.length) {
+
+        grid.append(
+          teamElement(
+            'p',
+            'staff-empty',
+            'Department information coming soon.'
+          )
+        );
+
+      }
+
+      teamDepartments.forEach(department => {
+
+        const card = teamElement(
+          'details',
+          'department-card'
+        );
+
+        card.setAttribute('name', 'team-department');
+
+        card.style.borderTop =
+          '4px solid ' + department.color;
+
+        const summary = teamElement(
+          'summary',
+          'department-summary'
+        );
+
+        const icon = teamElement(
+          'span',
+          'department-icon',
+          department.icon
+        );
+
+        icon.setAttribute('aria-hidden', 'true');
+
+        const arrow = teamElement(
+          'span',
+          'department-arrow',
+          '⌄'
+        );
+
+        arrow.setAttribute('aria-hidden', 'true');
+
+        summary.append(
+
+          icon,
+
+          teamElement(
+            'h3',
+            '',
+            department.name
+          ),
+
+          teamElement(
+            'span',
+            'department-toggle',
+            'View department'
+          ),
+
+          arrow
+
+        );
+
+        const content = teamElement(
+          'div',
+          'department-content'
+        );
+
+        content.append(
+          teamElement(
+            'p',
+            '',
+            department.description
+          )
+        );
+
+        const members = teamElement(
+          'div',
+          'department-members'
+        );
+
+        const list = teamElement(
+          'div',
+          'staff-profile-list'
+        );
+
+        const profiles = teamProfiles.filter(
+          p => p.departmentId === department.id
+        );
+
+        if (!profiles.length) {
+
+          list.append(
+            teamElement(
+              'p',
+              'staff-empty',
+              'Staff profiles coming soon.'
+            )
+          );
+
+        }
+
+
+        // Staff profiles
+
+        profiles.forEach(profile => {
+
+          const staff = teamElement(
+            'article',
+            'staff-profile-card'
+          );
+
+          const initials = profile.name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+          const placeholder = teamElement(
+            'div',
+            'staff-profile-placeholder',
+            initials
+          );
+
+          staff.append(placeholder);
+
+          if (profile.photo) {
+
+            try {
+
+              const url = new URL(
+                profile.photo,
+                document.baseURI
+              );
+
+              if (['http:', 'https:'].includes(url.protocol)) {
+
+                const photo = teamElement(
+                  'img',
+                  'staff-profile-photo'
+                );
+
+                photo.alt = profile.name;
+
+                photo.addEventListener(
+                  'load',
+                  () => placeholder.replaceWith(photo)
+                );
+
+                photo.src = url.href;
+
+              }
+
+            } catch (error) {
+
+              // Keep initials if the photo URL is invalid.
+
+            }
+
+          }
+
+          const info = teamElement(
+            'div',
+            'staff-profile-info'
+          );
+
+          info.append(
+
+            teamElement(
+              'h5',
+              '',
+              profile.name
+            ),
+
+            teamElement(
+              'p',
+              'staff-position',
+              profile.position
+            )
+
+          );
+
+          if (profile.bio) {
+
+            info.append(
+              teamElement(
+                'p',
+                'staff-bio',
+                profile.bio
+              )
+            );
+
+          }
+
+          staff.append(info);
+
+          list.append(staff);
+
+        });
+
+        members.append(
+
+          teamElement(
+            'h4',
+            '',
+            'Meet the Members'
+          ),
+
+          list
+
+        );
+
+        content.append(members);
+
+        card.append(summary, content);
+
+        grid.append(card);
+
+      });
+
+    }
+
+
+    // ========================================
+    // DYNAMIC JOB VACANCIES
+    // ========================================
+
+    function renderTeamVacancies() {
+
+      const list =
+        document.getElementById('recruitmentVacancies');
+
+      const parts = new Intl.DateTimeFormat('en-CA', {
+
+        timeZone: 'Asia/Singapore',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+
+      }).formatToParts(new Date());
+
+      const part = type =>
+        parts.find(p => p.type === type).value;
+
+      const today =
+        `${part('year')}-${part('month')}-${part('day')}`;
+
+      const vacancies = loadTeamVacancies()
+
+        .filter(v =>
+          v.visible === true &&
+          v.status === 'open' &&
+          (!v.closingDate || v.closingDate >= today) &&
+          teamDepartments.some(d => d.id === v.departmentId)
+        )
+
+        .sort((a, b) => a.displayOrder - b.displayOrder);
+
+
+      // Keep the existing empty state if there are no vacancies.
+
+      if (!vacancies.length) return;
+
+      list.replaceChildren();
+
+
+      // Generate vacancy cards.
+
+      vacancies.forEach(vacancy => {
+
+        const department = teamDepartments.find(
+          d => d.id === vacancy.departmentId
+        );
+
+        const card = teamElement(
+          'article',
+          'vacancy-card'
+        );
+
+        const header = teamElement(
+          'div',
+          'vacancy-header'
+        );
+
+        const icon = teamElement(
+          'span',
+          'vacancy-icon',
+          vacancy.icon
+        );
+
+        icon.setAttribute('aria-hidden', 'true');
+
+        const title = teamElement(
+          'div',
+          'vacancy-title'
+        );
+
+        title.append(
+
+          teamElement(
+            'h4',
+            '',
+            vacancy.title
+          ),
+
+          teamElement(
+            'span',
+            'vacancy-department',
+            department.name
+          )
+
+        );
+
+        header.append(icon, title);
+
+        const tags = teamElement(
+          'div',
+          'vacancy-tags'
+        );
+
+        tags.append(
+
+          teamElement(
+            'span',
+            'vacancy-type',
+            vacancy.employmentType
+          ),
+
+          teamElement(
+            'span',
+            'vacancy-status',
+            'Open for Applications'
+          )
+
+        );
+
+        const description = teamElement(
+          'div',
+          'vacancy-description'
+        );
+
+        description.append(
+          teamElement(
+            'p',
+            '',
+            vacancy.description
+          )
+        );
+
+
+        // Expandable job details.
+
+        const details = teamElement(
+          'details',
+          'vacancy-details'
+        );
+
+        const content = teamElement(
+          'div',
+          'vacancy-details-content'
+        );
+
+
+        // Responsibilities and requirements.
+
+        function addBullets(label, values) {
+
+          if (!Array.isArray(values) || !values.length) return;
+
+          const bullets = teamElement('ul');
+
+          values.forEach(value => {
+
+            bullets.append(
+              teamElement('li', '', value)
+            );
+
+          });
+
+          content.append(
+
+            teamElement(
+              'h5',
+              '',
+              label
+            ),
+
+            bullets
+
+          );
+
+        }
+
+        addBullets(
+          'Key Responsibilities',
+          vacancy.responsibilities
+        );
+
+        addBullets(
+          'Job Requirements',
+          vacancy.requirements
+        );
+
+
+        // Optional job information.
+
+        if (vacancy.workingHours) {
+
+          content.append(
+            teamElement(
+              'p',
+              '',
+              'Working hours: ' + vacancy.workingHours
+            )
+          );
+
+        }
+
+        if (vacancy.salary) {
+
+          content.append(
+            teamElement(
+              'p',
+              '',
+              'Salary / allowance: ' + vacancy.salary
+            )
+          );
+
+        }
+
+        if (vacancy.closingDate) {
+
+          content.append(
+            teamElement(
+              'p',
+              '',
+              'Application closing date: ' + vacancy.closingDate
+            )
+          );
+
+        }
+
+
+        // Apply for a specific vacancy.
+
+        const apply = teamElement(
+          'a',
+          'recruitment-apply',
+          'Apply via Email ↗'
+        );
+
+        apply.href = applicationLink(vacancy.title);
+
+        content.append(apply);
+
+        details.append(
+
+          teamElement(
+            'summary',
+            '',
+            'View job details'
+          ),
+
+          content
+
+        );
+
+        card.append(
+          header,
+          tags,
+          description,
+          details
+        );
+
+        list.append(card);
+
+      });
+
+    }
+
+
+    // ========================================
+    // INITIALISE TEAM AND RECRUITMENT
+    // ========================================
+
+    document.getElementById('recruitmentEmail').textContent =
+      teamEmail;
+
+    document.getElementById('recruitmentApply').href =
+      applicationLink();
+
+    renderTeamDepartments();
+
+    renderTeamVacancies();
+
+
+    // ========================================
+    // RECRUITMENT - COPY EMAIL
+    // ========================================
+
+    const copyEmailButton =
+      document.getElementById('copyRecruitmentEmail');
+
+    const recruitmentEmail =
+      document.getElementById('recruitmentEmail');
+
+    const recruitmentMessage =
+      document.getElementById('recruitmentMessage');
+
+    if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
+
+      copyEmailButton.addEventListener('click', async function () {
+
+        const email = recruitmentEmail.textContent.trim();
+
+        try {
+
+          await navigator.clipboard.writeText(email);
+
+          copyEmailButton.textContent = 'Copied!';
+
+          recruitmentMessage.textContent =
+            'Email address copied to clipboard.';
+
+          setTimeout(function () {
+
+            copyEmailButton.textContent = 'Copy Email';
+
+            recruitmentMessage.textContent = '';
+
+          }, 3000);
+
+        } catch (error) {
+
+          recruitmentMessage.textContent =
+            'Unable to copy automatically. Please copy the email address manually.';
+
+        }
+
+      });
+
+    }
+
+
+    // ========================================
+    // EXISTING AVAILABILITY FUNCTIONS
+    // ========================================
 
     function chip(status) {
+
       const span = document.createElement('span');
+
       span.className = 'chip ' + status.state;
+
       span.textContent = status.text;
+
       return span;
+
     }
 
     function renderStatus() {
+
       const now = new Date();
+
       const cafe = cafeStatusNow(now);
+
       const banner = document.getElementById('cafeStatus');
-      banner.className = 'status-banner' + (cafe.open ? '' : ' closed');
-      banner.textContent = (cafe.open ? 'We are open. ' : 'We are closed. ') + cafe.text + '.';
+
+      banner.className =
+        'status-banner' + (cafe.open ? '' : ' closed');
+
+      banner.textContent =
+        (cafe.open ? 'We are open. ' : 'We are closed. ') +
+        cafe.text + '.';
 
       const next = loadHolidays()
         .filter(h => h.date >= todayString())
@@ -415,6 +878,7 @@ if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
       document.getElementById('holidayNote').innerHTML = '';
 
       if (next) {
+
         document.getElementById('holidayNote').appendChild(
           document.createTextNode(
             'Next public holiday: ' + next.name + ', ' +
@@ -427,82 +891,139 @@ if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
         );
 
         const link = document.createElement('a');
+
         link.href = 'hours.html';
+
         link.textContent = 'See all opening hours';
+
         document.getElementById('holidayNote').appendChild(link);
+
       }
 
+
+      // Cat availability.
+
       const cats = document.getElementById('catStatus');
+
       cats.innerHTML = '';
 
       loadCats().forEach(function (cat) {
+
         const card = document.createElement('div');
+
         card.className = 'who-card';
 
         if (cat.photo) {
+
           const img = document.createElement('img');
+
           img.src = cat.photo;
+
           img.alt = cat.name;
+
           card.appendChild(img);
+
         } else {
+
           const none = document.createElement('div');
+
           none.className = 'noimg';
+
           none.textContent = 'No photo';
+
           card.appendChild(none);
+
         }
 
         const name = document.createElement('strong');
+
         name.textContent = cat.name;
+
         card.appendChild(name);
 
         const rating = catRating(cat.id);
 
         if (rating.count > 0) {
+
           const stars = document.createElement('div');
+
           stars.className = 'stars';
-          stars.textContent = starsText(rating.avg) + ' ' + rating.avg;
+
+          stars.textContent =
+            starsText(rating.avg) + ' ' + rating.avg;
+
           card.appendChild(stars);
+
         }
 
-        card.appendChild(chip(personStatusNow('cat', cat.id, now)));
+        card.appendChild(
+          chip(personStatusNow('cat', cat.id, now))
+        );
+
         cats.appendChild(card);
+
       });
 
+
+      // Handler availability.
+
       const staff = document.getElementById('staffStatus');
+
       staff.innerHTML = '';
 
       allHandlers().forEach(function (h) {
+
         const card = document.createElement('div');
+
         card.className = 'who-card';
 
         const none = document.createElement('div');
+
         none.className = 'noimg';
+
         none.textContent = h.name.charAt(0);
+
         card.appendChild(none);
 
         const name = document.createElement('strong');
+
         name.textContent = h.name;
+
         card.appendChild(name);
 
-        card.appendChild(chip(personStatusNow('handler', h.username, now)));
+        card.appendChild(
+          chip(personStatusNow('handler', h.username, now))
+        );
+
         staff.appendChild(card);
+
       });
+
     }
+
+
+    // ========================================
+    // EXISTING SESSION CARDS
+    // ========================================
 
     const cards = document.getElementById('sessionCards');
 
     loadSessions().filter(s => s.active).forEach(function (s) {
+
       const prices = loadRates()
         .filter(r => r.active && (r.sessionId === s.id || r.sessionId === ''))
         .map(r => r.pricePerHour);
 
       const card = document.createElement('div');
+
       card.className = 'card';
 
       const title = document.createElement('h2');
+
       title.textContent = s.name;
 
       const text = document.createElement('p');
+
       text.textContent =
         'Up to ' + s.max + ' guests. ' +
         hoursText(s.minHours) +
@@ -515,16 +1036,38 @@ if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
           : '');
 
       card.appendChild(title);
+
       card.appendChild(text);
+
       cards.appendChild(card);
+
     });
 
+
+    // ========================================
+    // AUTOMATIC AVAILABILITY UPDATES
+    // ========================================
+
     renderStatus();
+
     setInterval(async function () {
-      try { await refreshData(); } catch (e) { /* keep the copy we have */ }
+
+      try {
+
+        await refreshData();
+
+      } catch (e) {
+
+        // Keep the copy we have.
+
+      }
+
       renderStatus();
+
     }, window.CATCAFE_POLL_MS || 30000);
+
     });
+
   </script>
 </body>
 </html>

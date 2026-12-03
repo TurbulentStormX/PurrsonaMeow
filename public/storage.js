@@ -9,7 +9,23 @@
 
 var USERS = [];             // the cat handlers (sent by the server; the rules use this list)
 var DATA = {};              // the copy of the data
-const ADMIN_SAVED = ['rooms', 'sessions', 'rates', 'holidays', 'cats', 'events', 'menuItems', 'faq', 'feedbackMessages', 'openHours', 'settings'];
+const ADMIN_SAVED = [
+  'rooms',
+  'sessions',
+  'rates',
+  'holidays',
+  'cats',
+  'events',
+  'menuItems',
+  'faq',
+  'feedbackMessages',
+  'openHours',
+  'settings',
+  'teamDepartments',
+  'teamStaffProfiles',
+  'teamVacancies',
+  'teamRecruitmentSettings'
+];
 
 const clone = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
 function readKey(key, fallback) { return DATA[key] === undefined ? fallback : clone(DATA[key]); }

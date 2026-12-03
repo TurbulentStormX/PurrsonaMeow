@@ -1237,3 +1237,32 @@ body:has(.home-page) .site-footer a {
     }
 
 }
+
+
+/* =========================================
+   TEAM AND RECRUITMENT SECTION NAVIGATION
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#meet-our-team,
+#join-our-team {
+  scroll-margin-top: 110px;
+}
+
+/* Mobile and tablet spacing */
+@media (max-width: 768px) {
+  #meet-our-team,
+  #join-our-team {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

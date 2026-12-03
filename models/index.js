@@ -127,6 +127,108 @@ export function buildModels(strict = true, instance = mongoose) {
       status: { type: String, enum: ['active', 'cancelled'], default: 'active' }, cancelledAt: str(40)
     }, 'id'),
 
+    
+    // ---- public team departments -------------------------------------------------------
+
+    teamDepartments: make('TeamDepartment', {
+      id: req(str(80)),
+      name: req(str(80)),
+      description: req(str(1000)),
+      icon: req(str(20)),
+      color: {
+        type: String,
+        default: '#79523f',
+        match: /^#[0-9a-fA-F]{6}$/
+      },
+      displayOrder: {
+        type: Number,
+        default: 1,
+        min: 1,
+        max: 999,
+        validate: Number.isInteger
+      },
+      visible: {
+        type: Boolean,
+        default: true
+      }
+    }, 'id'),
+
+
+    // ---- public staff profiles ---------------------------------------------------------
+
+    teamStaffProfiles: make('TeamStaffProfile', {
+      id: req(str(80)),
+      name: req(str(80)),
+      position: req(str(100)),
+      departmentId: req(str(80)),       // -> teamDepartments.id
+      photo: {
+        type: String,
+        default: '',
+        maxlength: 2000
+      },
+      bio: str(1500),
+      displayOrder: {
+        type: Number,
+        default: 1,
+        min: 1,
+        max: 999,
+        validate: Number.isInteger
+      },
+      visible: {
+        type: Boolean,
+        default: true
+      }
+    }, 'id'),
+
+
+    // ---- recruitment and job vacancies -------------------------------------------------
+
+    teamVacancies: make('TeamVacancy', {
+      id: req(str(80)),
+      title: req(str(100)),
+      departmentId: req(str(80)),       // -> teamDepartments.id
+      employmentType: {
+        type: String,
+        enum: [
+          'Full-Time',
+          'Part-Time',
+          'Internship',
+          'Contract',
+          'Volunteer'
+        ],
+        required: true
+      },
+      icon: req(str(20)),
+      description: req(str(1500)),
+      responsibilities: [str(2000)],
+      requirements: [str(2000)],
+      workingHours: str(150),
+      salary: str(100),
+      closingDate: {
+        type: String,
+        default: '',
+        validate: v => v === '' || YYYY_MM_DD.test(v)
+      },
+      displayOrder: {
+        type: Number,
+        default: 1,
+        min: 1,
+        max: 999,
+        validate: Number.isInteger
+      },
+      status: {
+        type: String,
+        enum: ['open', 'closed'],
+        default: 'open'
+      },
+      visible: {
+        type: Boolean,
+        default: true
+      }
+    }, 'id'),
+
+
+
     // ---- staff leave ------------------------------------------------------------------
     handlerLeaves: make('Leave', {
       id: req(str(60)),
@@ -195,7 +297,7 @@ export function buildModels(strict = true, instance = mongoose) {
 
   // ---- single settings documents ("config"): opening hours and the break length ----------------
   const Config = instance.model('Config', new instance.Schema({
-    key: { type: String, required: true, unique: true },   // 'openHours' or 'settings'
+    key: { type: String, required: true, unique: true },   // 'openHours', 'settings' or 'teamRecruitmentSettings'
     value: { type: instance.Schema.Types.Mixed, required: true }
   }, { versionKey: false }));
 

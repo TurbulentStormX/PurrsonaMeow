@@ -371,6 +371,91 @@ function saveSubscriptions(list) { saveList('subscriptions', list); }
 function loadReviews() { return readKey('reviews', []); }
 function saveReviews(list) { saveList('reviews', list); }
 
+
+// ---------- team departments ----------
+
+function loadTeamDepartments() {
+  return loadSeeded('teamDepartments', () => [
+    {
+      id: 'dept-cat-care',
+      name: 'Cat Care & Welfare',
+      description: "Looking after our cats' health, comfort, daily care and supervised interactions.",
+      icon: '🐾',
+      color: '#79523f',
+      displayOrder: 1,
+      visible: true
+    },
+    {
+      id: 'dept-cafe',
+      name: 'Café Operations',
+      description: 'Preparing food and beverages while maintaining a clean and welcoming café environment.',
+      icon: '☕',
+      color: '#79523f',
+      displayOrder: 2,
+      visible: true
+    },
+    {
+      id: 'dept-customer-service',
+      name: 'Customer Service',
+      description: 'Assisting guests with reservations, enquiries and their café experience.',
+      icon: '♡',
+      color: '#79523f',
+      displayOrder: 3,
+      visible: true
+    },
+    {
+      id: 'dept-administration',
+      name: 'Administration & Management',
+      description: 'Coordinating staff, schedules and the daily management of Purrsona Meow.',
+      icon: '✦',
+      color: '#79523f',
+      displayOrder: 4,
+      visible: true
+    }
+  ]);
+}
+
+function saveTeamDepartments(list) {
+  return saveList('teamDepartments', list);
+}
+
+
+// ---------- public staff profiles ----------
+
+function loadTeamStaffProfiles() {
+  return readKey('teamStaffProfiles', []);
+}
+
+function saveTeamStaffProfiles(list) {
+  return saveList('teamStaffProfiles', list);
+}
+
+
+// ---------- recruitment vacancies ----------
+
+function loadTeamVacancies() {
+  return readKey('teamVacancies', []);
+}
+
+function saveTeamVacancies(list) {
+  return saveList('teamVacancies', list);
+}
+
+
+// ---------- recruitment settings ----------
+
+function loadTeamRecruitmentSettings() {
+  return loadSeeded('teamRecruitmentSettings', () => ({
+    email: 'snowyextraacc@gmail.com'
+  }));
+}
+
+function saveTeamRecruitmentSettings(settings) {
+  return saveList('teamRecruitmentSettings', settings);
+}
+
+
+
 // ---------- photos ----------
 // Shrinks a chosen photo so it can be saved in the browser. Calls done(dataUrl) or fail(message).
 // In the real project the photo is uploaded to the server instead.

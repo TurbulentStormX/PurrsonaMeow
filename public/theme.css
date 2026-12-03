@@ -4702,3 +4702,382 @@ html[data-theme="dark"] .vacancies-empty h4 {
 html[data-theme="dark"] .recruitment-card .vacancies-empty p {
     color: var(--dark-muted);
 }
+
+
+
+/* ========================================
+   MANAGE JOIN OUR TEAM - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .admin-team-page {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+/* Page heading */
+
+html[data-theme="dark"] .team-admin-heading h1,
+html[data-theme="dark"] .team-panel-heading h2,
+html[data-theme="dark"] .team-editor > h3,
+html[data-theme="dark"] .team-list-heading,
+html[data-theme="dark"] .team-recruitment-settings h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-admin-eyebrow,
+html[data-theme="dark"] .team-admin-heading p,
+html[data-theme="dark"] .team-panel-heading p,
+html[data-theme="dark"] .team-recruitment-settings p {
+    color: var(--dark-muted);
+}
+
+/* Management tabs */
+
+html[data-theme="dark"] .team-admin-tabs {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .team-tab {
+    background: transparent;
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-tab:hover {
+    background: var(--dark-border);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-tab.active {
+    background: #79523f;
+    color: #ffffff;
+}
+
+/* Management panels */
+
+html[data-theme="dark"] .team-panel {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 15px #00000026;
+}
+
+html[data-theme="dark"] .team-empty {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+/* Recruitment settings and editor forms */
+
+html[data-theme="dark"] .team-recruitment-settings,
+html[data-theme="dark"] .team-editor {
+    background: var(--dark-surface);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-field label,
+html[data-theme="dark"] .team-recruitment-settings label {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-field-hint {
+    color: var(--dark-muted);
+}
+
+/* Form inputs */
+
+html[data-theme="dark"] .team-field input:not([type="checkbox"]),
+html[data-theme="dark"] .team-field textarea,
+html[data-theme="dark"] .team-field select,
+html[data-theme="dark"] .team-recruitment-settings input {
+    background: var(--dark-card);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-field select option {
+    background: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-field input::placeholder,
+html[data-theme="dark"] .team-field textarea::placeholder {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .team-field input:focus,
+html[data-theme="dark"] .team-field textarea:focus,
+html[data-theme="dark"] .team-field select:focus,
+html[data-theme="dark"] .team-recruitment-settings input:focus {
+    outline-color: var(--dark-accent);
+}
+
+/* Visibility checkbox */
+
+html[data-theme="dark"] .team-field .team-checkbox {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-checkbox input[type="checkbox"] {
+    accent-color: var(--dark-accent);
+}
+
+/* Notification area */
+
+html[data-theme="dark"] #teamNotice {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+/* Action buttons */
+
+html[data-theme="dark"] .team-add-btn {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .team-add-btn:hover:not(:disabled) {
+    background: #93634c;
+}
+
+html[data-theme="dark"] .team-secondary-btn {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-secondary-btn:hover {
+    background: var(--dark-border);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-delete-btn {
+    background: #593030;
+    color: #ffc1b9;
+    border-color: #795044;
+}
+
+html[data-theme="dark"] .team-delete-btn:hover {
+    background: #a34f45;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .team-tab:focus-visible,
+html[data-theme="dark"] .team-add-btn:focus-visible,
+html[data-theme="dark"] .team-secondary-btn:focus-visible,
+html[data-theme="dark"] .team-delete-btn:focus-visible {
+    outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .team-form-actions,
+html[data-theme="dark"] .team-record-actions {
+    border-color: var(--dark-border);
+}
+
+
+/* ========================================
+   DEPARTMENT PREVIEW - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .team-preview {
+    background: var(--dark-bg);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-preview > h4 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-department-preview {
+    background: var(--dark-card);
+    box-shadow: 0 4px 12px #00000033;
+}
+
+html[data-theme="dark"] .team-preview-icon {
+    background: #e5d6c8;
+}
+
+html[data-theme="dark"] .team-department-preview h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-department-preview p {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-preview-toggle {
+    color: var(--dark-muted);
+}
+
+
+/* ========================================
+   MANAGEMENT RECORD CARDS - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .team-record-card {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    border-left-color: var(--department-accent, #79523f);
+    box-shadow: 0 3px 10px #00000026;
+}
+
+html[data-theme="dark"] .team-record-card:hover {
+    box-shadow: 0 5px 15px #00000040;
+}
+
+html[data-theme="dark"] .team-record-icon,
+html[data-theme="dark"] .team-vacancy-record .team-record-icon {
+    background: #e5d6c8;
+}
+
+html[data-theme="dark"] .team-record-info h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-record-info p {
+    color: var(--dark-text);
+}
+
+/* Record metadata */
+
+html[data-theme="dark"] .team-record-order,
+html[data-theme="dark"] .team-record-department,
+html[data-theme="dark"] .team-record-employment,
+html[data-theme="dark"] .team-record-deadline {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* Visibility and vacancy status */
+
+html[data-theme="dark"] .team-record-status.is-visible,
+html[data-theme="dark"] .team-record-status.is-open {
+    background: #294536;
+    color: #b8e5c4;
+}
+
+html[data-theme="dark"] .team-record-status.is-hidden {
+    background: #4b4038;
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .team-record-status.is-closed {
+    background: #593030;
+    color: #ffc1b9;
+}
+
+
+/* ========================================
+   STAFF PROFILE PREVIEW - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .team-staff-preview {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 12px #00000033;
+}
+
+html[data-theme="dark"] .team-staff-avatar,
+html[data-theme="dark"] .team-record-avatar {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-staff-preview h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-staff-position {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-staff-department {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-staff-bio {
+    color: var(--dark-text);
+    border-color: var(--dark-border);
+}
+
+
+/* ========================================
+   JOB VACANCY PREVIEW - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .team-vacancy-preview {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 12px #00000033;
+}
+
+html[data-theme="dark"] .team-vacancy-icon {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-vacancy-preview-heading h3 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-vacancy-preview-heading p {
+    color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .team-vacancy-tag {
+    background: var(--dark-surface);
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-vacancy-description {
+    color: var(--dark-text);
+}
+
+/* Responsibilities and requirements */
+
+html[data-theme="dark"] .team-vacancy-section {
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .team-vacancy-section h4 {
+    color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .team-vacancy-section li {
+    color: var(--dark-text);
+}
+
+html[data-theme="dark"] .team-vacancy-section li::marker {
+    color: var(--dark-accent);
+}
+
+/* Additional job information */
+
+html[data-theme="dark"] .team-vacancy-details {
+    background: var(--dark-surface);
+}
+
+html[data-theme="dark"] .team-vacancy-details p,
+html[data-theme="dark"] .team-record-job-details p {
+    color: var(--dark-text);
+}
+
+/* Apply via email preview */
+
+html[data-theme="dark"] .team-vacancy-preview-apply span {
+    background: #79523f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .team-vacancy-preview-apply span.is-closed {
+    background: var(--dark-surface);
+    color: var(--dark-muted);
+}
+
+/* END - MANAGE JOIN OUR TEAM DARK MODE */

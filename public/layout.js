@@ -29,6 +29,10 @@ if (!document.getElementById('purrsona-theme-css')) {
 const PAGES = [
   ['index.html', 'Home', 'main page start welcome status today cats staff open', 'all'],
   ['aboutus.html', 'About Us', 'about us our story cafe mission team who we are socials follow', 'all'],
+
+  ['index.html#meet-our-team', 'Meet Our Team', 'staff members departments employees people cat handlers', ['visitor', 'guest']],
+  ['index.html#join-our-team', 'Join Our Team', 'jobs careers recruitment vacancies hiring employment apply work internship', ['visitor', 'guest']],
+
   ['menu.html', 'Menu', 'food drinks snacks allergy allergies allergens order coffee', 'all'],
   ['cats.html', 'Meet our cats', 'cats photos reviews rating stars', 'all'],
   ['rate.html', 'Rates', 'price prices per hour cost charge refund pay', 'all'],
@@ -62,7 +66,9 @@ const PAGES = [
   ['admin-reviews.html', 'Reviews', 'ratings reviews stars cats staff', ['admin']],
   ['admin-faq.html', 'FAQ and feedback', 'faq feedback questions supporters subscribers', ['admin']],
   ['admin-events.html', 'Manage Events', 'events offers', ['admin']],
-  ['admin-aboutus.html', 'Edit About Us', 'about us story mission paragraphs images gallery social media', ['admin']]
+  ['admin-aboutus.html', 'Edit About Us', 'about us story mission paragraphs images gallery social media', ['admin']],
+  ['admin-team.html', 'Manage Join Our Team', 'team departments staff profiles recruitment vacancies careers jobs email', ['admin']]
+
 ];
 
 function roleOf(user) { return user ? user.role : 'visitor'; }
@@ -86,6 +92,7 @@ const NAV_ICONS = {
   'admin-cats.html': '<path d="M12 21c-4 0-7-2.5-7-6 0-2 1-3.5 2-4.5L5 5l4 2c1-.3 2-.5 3-.5s2 .2 3 .5l4-2-2 5.500c1 1 2 2.500 2 4.500 0 3.500-3 6-7 6z"/><path d="M9 13h.01M15 13h.01"/>',
   'admin-staff.html': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   'admin-aboutus.html': '<path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="10"/>',
+  'admin-team.html': '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
   'admin-users.html': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'admin-reviews.html': '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.200 6.800L12 17.700 5.800 21l1.200-6.800-5-4.900 6.900-1z"/>',
   'admin-faq.html': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -105,8 +112,10 @@ function menuGroups(user) {
   const byFile = file => PAGES.find(p => p[0] === file);
   const pick = files => files.map(f => [f, byFile(f)[1]]);
   const one = files => [{ label: '', items: pick(files) }];
-  if (role === 'visitor') return one(['index.html', 'menu.html', 'cats.html', 'rate.html', 'hours.html', 'sessions.html', 'events.html', 'aboutus.html', 'faq.html', 'support.html']);
-  if (role === 'guest') return one(['index.html', 'booking.html', 'menu.html', 'cats.html', 'rate.html', 'hours.html', 'sessions.html', 'events.html', 'aboutus.html', 'faq.html', 'support.html', 'settings.html']);
+  
+  if (role === 'visitor') return one(['index.html', 'menu.html', 'cats.html', 'rate.html', 'hours.html', 'sessions.html', 'events.html', 'aboutus.html', 'index.html#join-our-team', 'faq.html', 'support.html']);
+  if (role === 'guest') return one(['index.html', 'booking.html', 'menu.html', 'cats.html', 'rate.html', 'hours.html', 'sessions.html', 'events.html', 'aboutus.html', 'index.html#join-our-team', 'faq.html', 'support.html', 'settings.html']);
+
   if (role === 'handler') {
     return [
       { label: 'My work', items: pick(['handler.html', 'session-orders.html']) },
@@ -117,7 +126,7 @@ function menuGroups(user) {
   return [
     { label: 'Overview', items: pick(['dashboard.html', 'admin.html', 'admin-orders.html', 'cat-schedule.html']) },
     { label: 'Cafe setup', items: pick(['admin-menu.html', 'admin-rooms.html', 'admin-sessions.html', 'admin-rates.html', 'admin-hours.html', 'admin-cats.html', 'admin-events.html', 'admin-aboutus.html']) },
-    { label: 'People', items: pick(['staff-status.html', 'admin-staff.html', 'admin-users.html', 'admin-reviews.html', 'admin-faq.html']) }
+    { label: 'People', items: pick(['staff-status.html', 'admin-staff.html', 'admin-team.html', 'admin-users.html', 'admin-reviews.html', 'admin-faq.html']) }
   ];
 }
 function menuFor(user) {
