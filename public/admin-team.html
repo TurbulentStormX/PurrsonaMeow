@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,7 +33,7 @@
 
         <p>
           Manage departments, public staff profiles and
-          recruitment opportunities at Purrsona Meow.
+          recruitment contact information at Purrsona Meow.
         </p>
 
       </div>
@@ -89,200 +90,200 @@
 
         <!-- Department Editor -->
         <div id="departmentEditor"
-            class="team-editor"
-            hidden>
+             class="team-editor"
+             hidden>
 
-        <h3 id="departmentEditorTitle">
+          <h3 id="departmentEditorTitle">
             Add Department
-        </h3>
+          </h3>
 
-        <form id="departmentForm">
+          <form id="departmentForm">
 
             <input type="hidden" id="departmentId">
 
             <div class="team-form-grid">
 
-            <!-- Department Name -->
-            <div class="team-field team-field-full">
+              <!-- Department Name -->
+              <div class="team-field team-field-full">
 
                 <label for="departmentName">
-                Department Name
+                  Department Name
                 </label>
 
                 <input type="text"
-                    id="departmentName"
-                    placeholder="e.g. Human Resources"
-                    maxlength="80"
-                    required>
+                       id="departmentName"
+                       placeholder="e.g. Human Resources"
+                       maxlength="80"
+                       required>
 
-            </div>
+              </div>
 
-            <!-- Department Description -->
-            <div class="team-field team-field-full">
+              <!-- Department Description -->
+              <div class="team-field team-field-full">
 
                 <label for="departmentDescription">
-                Department Description
+                  Department Description
                 </label>
 
                 <textarea id="departmentDescription"
-                        rows="4"
-                        maxlength="1000"
-                        placeholder="Describe the department's responsibilities..."
-                        required></textarea>
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Describe the department's responsibilities..."
+                          required></textarea>
 
-            </div>
+              </div>
 
-            <!-- Preset Icons -->
-            <div class="team-field">
+              <!-- Preset Icons -->
+              <div class="team-field">
 
                 <label for="departmentIconPreset">
-                Choose an Icon
+                  Choose an Icon
                 </label>
 
                 <select id="departmentIconPreset">
 
-                <option value="🐾">🐾 Paw</option>
-                <option value="☕">☕ Coffee</option>
-                <option value="♡">♡ Heart</option>
-                <option value="✦">✦ Star</option>
-                <option value="👥">👥 Team</option>
-                <option value="📋">📋 Administration</option>
-                <option value="💼">💼 Management</option>
-                <option value="💬">💬 Customer Service</option>
-                <option value="🍰">🍰 Food and Beverages</option>
-                <option value="🌿">🌿 Welfare</option>
-                <option value="custom">Custom Icon</option>
+                  <option value="🐾">🐾 Paw</option>
+                  <option value="☕">☕ Coffee</option>
+                  <option value="♡">♡ Heart</option>
+                  <option value="✦">✦ Star</option>
+                  <option value="👥">👥 Team</option>
+                  <option value="📋">📋 Administration</option>
+                  <option value="💼">💼 Management</option>
+                  <option value="💬">💬 Customer Service</option>
+                  <option value="🍰">🍰 Food and Beverages</option>
+                  <option value="🌿">🌿 Welfare</option>
+                  <option value="custom">Custom Icon</option>
 
                 </select>
 
-            </div>
+              </div>
 
-            <!-- Custom Icon -->
-            <div class="team-field">
+              <!-- Custom Icon -->
+              <div class="team-field">
 
                 <label for="departmentCustomIcon">
-                Custom Icon
+                  Custom Icon
                 </label>
 
                 <input type="text"
-                    id="departmentCustomIcon"
-                    maxlength="20"
-                    placeholder="e.g. 🌸"
-                    disabled>
+                       id="departmentCustomIcon"
+                       maxlength="20"
+                       placeholder="e.g. 🌸"
+                       disabled>
 
                 <small class="team-field-hint">
-                Select Custom Icon to enter your own
-                emoji or symbol.
+                  Select Custom Icon to enter your own
+                  emoji or symbol.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Accent Colour -->
-            <div class="team-field">
+              <!-- Accent Colour -->
+              <div class="team-field">
 
                 <label for="departmentColor">
-                Card Accent Colour
+                  Card Accent Colour
                 </label>
 
                 <input type="color"
-                    id="departmentColor"
-                    value="#79523f">
+                       id="departmentColor"
+                       value="#79523f">
 
                 <small class="team-field-hint">
-                Choose a colour that complements
-                the café's theme.
+                  Choose a colour that complements
+                  the café's theme.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Display Order -->
-            <div class="team-field">
+              <!-- Display Order -->
+              <div class="team-field">
 
                 <label for="departmentOrder">
-                Display Order
+                  Display Order
                 </label>
 
                 <input type="number"
-                    id="departmentOrder"
-                    min="1"
-                    max="999"
-                    step="1"
-                    value="1"
-                    required>
+                       id="departmentOrder"
+                       min="1"
+                       max="999"
+                       step="1"
+                       value="1"
+                       required>
 
                 <small class="team-field-hint">
-                Lower numbers appear first.
+                  Lower numbers appear first.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Public Visibility -->
-            <div class="team-field team-field-full">
+              <!-- Public Visibility -->
+              <div class="team-field team-field-full">
 
                 <label class="team-checkbox">
 
-                <input type="checkbox"
-                        id="departmentVisible"
-                        checked>
+                  <input type="checkbox"
+                         id="departmentVisible"
+                         checked>
 
-                Show this department on the customer homepage
+                  Show this department on the customer homepage
 
                 </label>
 
-            </div>
+              </div>
 
             </div>
 
             <!-- Live Preview -->
             <div class="team-preview">
 
-            <h4>Department Card Preview</h4>
+              <h4>Department Card Preview</h4>
 
-            <div id="departmentPreview"
-                class="team-department-preview">
+              <div id="departmentPreview"
+                   class="team-department-preview">
 
                 <span id="previewDepartmentIcon"
-                    class="team-preview-icon">
-                🐾
+                      class="team-preview-icon">
+                  🐾
                 </span>
 
                 <h3 id="previewDepartmentName">
-                Department Name
+                  Department Name
                 </h3>
 
                 <p id="previewDepartmentDescription">
-                Your department description will appear here.
+                  Your department description will appear here.
                 </p>
 
                 <span class="team-preview-toggle">
-                View department
+                  View department
                 </span>
 
-            </div>
+              </div>
 
             </div>
 
             <!-- Form Actions -->
             <div class="team-form-actions">
 
-            <button type="button"
-                    id="cancelDepartment"
-                    class="team-secondary-btn">
+              <button type="button"
+                      id="cancelDepartment"
+                      class="team-secondary-btn">
                 Cancel
-            </button>
+              </button>
 
-            <button type="submit"
-                    id="saveDepartment"
-                    class="team-add-btn"
-                    disabled>
+              <button type="submit"
+                      id="saveDepartment"
+                      class="team-add-btn"
+                      disabled>
                 Save Department
-            </button>
+              </button>
 
             </div>
 
-        </form>
+          </form>
 
-        </div>  
+        </div>
 
         <div id="departmentList"
              class="team-admin-list">
@@ -303,12 +304,14 @@
         <div class="team-panel-heading">
 
           <div>
+
             <h2>Manage Staff Profiles</h2>
 
             <p>
               Manage public staff information and assign
               staff members to their respective departments.
             </p>
+
           </div>
 
           <button type="button"
@@ -319,204 +322,204 @@
           </button>
 
         </div>
-    
+
         <!-- Staff Profile Editor -->
         <div id="staffProfileEditor"
-            class="team-editor"
-            hidden>
+             class="team-editor"
+             hidden>
 
-        <h3 id="staffProfileEditorTitle">
+          <h3 id="staffProfileEditorTitle">
             Add Staff Profile
-        </h3>
+          </h3>
 
-        <form id="staffProfileForm">
+          <form id="staffProfileForm">
 
             <input type="hidden" id="staffProfileId">
 
             <div class="team-form-grid">
 
-            <!-- Staff Name -->
-            <div class="team-field">
+              <!-- Staff Name -->
+              <div class="team-field">
 
                 <label for="staffProfileName">
-                Staff Name
+                  Staff Name
                 </label>
 
                 <input type="text"
-                    id="staffProfileName"
-                    placeholder="Enter staff name"
-                    maxlength="80"
-                    required>
+                       id="staffProfileName"
+                       placeholder="Enter staff name"
+                       maxlength="80"
+                       required>
 
-            </div>
+              </div>
 
-            <!-- Job Position -->
-            <div class="team-field">
+              <!-- Job Position -->
+              <div class="team-field">
 
                 <label for="staffProfilePosition">
-                Job Position
+                  Job Position
                 </label>
 
                 <input type="text"
-                    id="staffProfilePosition"
-                    placeholder="e.g. Senior Cat Handler"
-                    maxlength="100"
-                    required>
+                       id="staffProfilePosition"
+                       placeholder="e.g. Senior Cat Handler"
+                       maxlength="100"
+                       required>
 
-            </div>
+              </div>
 
-            <!-- Assigned Department -->
-            <div class="team-field team-field-full">
+              <!-- Assigned Department -->
+              <div class="team-field team-field-full">
 
                 <label for="staffProfileDepartment">
-                Assigned Department
+                  Assigned Department
                 </label>
 
                 <select id="staffProfileDepartment"
                         required>
 
-                <option value="">
+                  <option value="">
                     Select a department
-                </option>
+                  </option>
 
                 </select>
 
                 <small class="team-field-hint">
-                Departments are retrieved from the
-                Departments management tab.
+                  Departments are retrieved from the
+                  Departments management tab.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Profile Photograph -->
-            <div class="team-field team-field-full">
+              <!-- Profile Photograph -->
+              <div class="team-field team-field-full">
 
                 <label for="staffProfilePhoto">
-                Profile Photograph
+                  Profile Photograph
                 </label>
 
                 <input type="text"
-                    id="staffProfilePhoto"
-                    placeholder="Enter image URL or image path"
-                    maxlength="2000">
+                       id="staffProfilePhoto"
+                       placeholder="Enter image URL or image path"
+                       maxlength="2000">
 
                 <small class="team-field-hint">
-                Leave blank to display the staff member's
-                initials instead.
+                  Leave blank to display the staff member's
+                  initials instead.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Staff Biography -->
-            <div class="team-field team-field-full">
+              <!-- Staff Biography -->
+              <div class="team-field team-field-full">
 
                 <label for="staffProfileBio">
-                Staff Biography
+                  Staff Biography
                 </label>
 
                 <textarea id="staffProfileBio"
-                        rows="5"
-                        maxlength="1500"
-                        placeholder="Introduce this staff member, their experience, responsibilities and interests..."></textarea>
+                          rows="5"
+                          maxlength="1500"
+                          placeholder="Introduce this staff member, their experience, responsibilities and interests..."></textarea>
 
-            </div>
+              </div>
 
-            <!-- Display Order -->
-            <div class="team-field">
+              <!-- Display Order -->
+              <div class="team-field">
 
                 <label for="staffProfileOrder">
-                Display Order
+                  Display Order
                 </label>
 
                 <input type="number"
-                    id="staffProfileOrder"
-                    min="1"
-                    max="999"
-                    step="1"
-                    value="1"
-                    required>
+                       id="staffProfileOrder"
+                       min="1"
+                       max="999"
+                       step="1"
+                       value="1"
+                       required>
 
                 <small class="team-field-hint">
-                Lower numbers appear first within
-                the assigned department.
+                  Lower numbers appear first within
+                  the assigned department.
                 </small>
 
-            </div>
+              </div>
 
-            <!-- Public Visibility -->
-            <div class="team-field team-field-full">
+              <!-- Public Visibility -->
+              <div class="team-field team-field-full">
 
                 <label class="team-checkbox">
 
-                <input type="checkbox"
-                        id="staffProfileVisible"
-                        checked>
+                  <input type="checkbox"
+                         id="staffProfileVisible"
+                         checked>
 
-                Show this staff profile on the customer homepage
+                  Show this staff profile on the customer homepage
 
                 </label>
 
-            </div>
+              </div>
 
             </div>
 
             <!-- Staff Profile Preview -->
             <div class="team-preview">
 
-            <h4>Staff Profile Preview</h4>
+              <h4>Staff Profile Preview</h4>
 
-            <div id="staffProfilePreview"
-                class="team-staff-preview">
+              <div id="staffProfilePreview"
+                   class="team-staff-preview">
 
                 <div id="previewStaffPhoto"
-                    class="team-staff-avatar">
+                     class="team-staff-avatar">
 
-                <span>SN</span>
+                  <span>SN</span>
 
                 </div>
 
                 <h3 id="previewStaffName">
-                Staff Name
+                  Staff Name
                 </h3>
 
                 <p id="previewStaffPosition"
-                class="team-staff-position">
-                Job Position
+                   class="team-staff-position">
+                  Job Position
                 </p>
 
                 <span id="previewStaffDepartment"
-                    class="team-staff-department">
-                Department
+                      class="team-staff-department">
+                  Department
                 </span>
 
                 <p id="previewStaffBio"
-                class="team-staff-bio">
-                Your staff biography will appear here.
+                   class="team-staff-bio">
+                  Your staff biography will appear here.
                 </p>
 
-            </div>
+              </div>
 
             </div>
 
             <!-- Form Actions -->
             <div class="team-form-actions">
 
-            <button type="button"
-                    id="cancelStaffProfile"
-                    class="team-secondary-btn">
+              <button type="button"
+                      id="cancelStaffProfile"
+                      class="team-secondary-btn">
                 Cancel
-            </button>
+              </button>
 
-            <button type="submit"
-                    id="saveStaffProfile"
-                    class="team-add-btn"
-                    disabled>
+              <button type="submit"
+                      id="saveStaffProfile"
+                      class="team-add-btn"
+                      disabled>
                 Save Staff Profile
-            </button>
+              </button>
 
             </div>
 
-        </form>
+          </form>
 
         </div>
 
@@ -539,20 +542,15 @@
         <div class="team-panel-heading">
 
           <div>
+
             <h2>Manage Recruitment</h2>
 
             <p>
-              Manage job vacancies and recruitment
-              contact information.
+              Manage the recruitment contact information
+              displayed on the customer homepage.
             </p>
-          </div>
 
-          <button type="button"
-                  id="addVacancy"
-                  class="team-add-btn"
-                  disabled>
-            + Add Vacancy
-          </button>
+          </div>
 
         </div>
 
@@ -573,6 +571,7 @@
           <input type="email"
                  id="adminRecruitmentEmail"
                  placeholder="Enter recruitment email"
+                 maxlength="200"
                  disabled>
 
           <button type="button"
@@ -581,385 +580,6 @@
                   disabled>
             Save Email
           </button>
-
-        </div>
-
-        <!-- Vacancy Editor -->
-<div id="vacancyEditor"
-     class="team-editor"
-     hidden>
-
-  <h3 id="vacancyEditorTitle">
-    Add Job Vacancy
-  </h3>
-
-  <form id="vacancyForm">
-
-    <input type="hidden" id="vacancyId">
-
-    <div class="team-form-grid">
-
-      <!-- Job Title -->
-      <div class="team-field">
-
-        <label for="vacancyTitle">
-          Job Title
-        </label>
-
-        <input type="text"
-               id="vacancyTitle"
-               placeholder="e.g. Part-Time Cat Handler"
-               maxlength="100"
-               required>
-
-      </div>
-
-      <!-- Assigned Department -->
-      <div class="team-field">
-
-        <label for="vacancyDepartment">
-          Department
-        </label>
-
-        <select id="vacancyDepartment" required>
-
-          <option value="">
-            Select a department
-          </option>
-
-        </select>
-
-      </div>
-
-      <!-- Employment Type -->
-      <div class="team-field">
-
-        <label for="vacancyEmploymentType">
-          Employment Type
-        </label>
-
-        <select id="vacancyEmploymentType" required>
-
-          <option value="">
-            Select employment type
-          </option>
-
-          <option value="Full-Time">Full-Time</option>
-          <option value="Part-Time">Part-Time</option>
-          <option value="Internship">Internship</option>
-          <option value="Contract">Contract</option>
-          <option value="Volunteer">Volunteer</option>
-
-        </select>
-
-      </div>
-
-      <!-- Vacancy Icon -->
-      <div class="team-field">
-
-        <label for="vacancyIcon">
-          Vacancy Icon
-        </label>
-
-        <input type="text"
-               id="vacancyIcon"
-               value="💼"
-               maxlength="20"
-               required>
-
-        <small class="team-field-hint">
-          Enter an emoji or symbol representing
-          the job position.
-        </small>
-
-      </div>
-
-      <!-- Job Description -->
-      <div class="team-field team-field-full">
-
-        <label for="vacancyDescription">
-          Job Description
-        </label>
-
-        <textarea id="vacancyDescription"
-                  rows="4"
-                  maxlength="1500"
-                  placeholder="Provide an overview of the job position..."
-                  required></textarea>
-
-      </div>
-
-      <!-- Responsibilities -->
-      <div class="team-field team-field-full">
-
-        <label for="vacancyResponsibilities">
-          Key Responsibilities
-        </label>
-
-        <textarea id="vacancyResponsibilities"
-                  rows="5"
-                  maxlength="2000"
-                  placeholder="Enter each responsibility on a separate line..."
-                  required></textarea>
-
-        <small class="team-field-hint">
-          Each new line will be displayed as
-          a separate bullet point.
-        </small>
-
-      </div>
-
-      <!-- Requirements -->
-      <div class="team-field team-field-full">
-
-        <label for="vacancyRequirements">
-          Job Requirements
-        </label>
-
-        <textarea id="vacancyRequirements"
-                  rows="5"
-                  maxlength="2000"
-                  placeholder="Enter each requirement on a separate line..."
-                  required></textarea>
-
-        <small class="team-field-hint">
-          Each new line will be displayed as
-          a separate bullet point.
-        </small>
-
-      </div>
-
-      <!-- Working Hours -->
-      <div class="team-field">
-
-        <label for="vacancyWorkingHours">
-          Working Hours
-        </label>
-
-        <input type="text"
-               id="vacancyWorkingHours"
-               maxlength="150"
-               placeholder="e.g. Flexible weekend shifts">
-
-      </div>
-
-      <!-- Salary -->
-      <div class="team-field">
-
-        <label for="vacancySalary">
-          Salary / Allowance (Optional)
-        </label>
-
-        <input type="text"
-               id="vacancySalary"
-               maxlength="100"
-               placeholder="e.g. $12 per hour">
-
-        <small class="team-field-hint">
-          Leave blank if salary information
-          should not be displayed.
-        </small>
-
-      </div>
-
-      <!-- Application Deadline -->
-      <div class="team-field">
-
-        <label for="vacancyClosingDate">
-          Application Closing Date (Optional)
-        </label>
-
-        <input type="date"
-               id="vacancyClosingDate">
-
-        <small class="team-field-hint">
-          Leave blank for ongoing recruitment.
-        </small>
-
-      </div>
-
-      <!-- Display Order -->
-      <div class="team-field">
-
-        <label for="vacancyOrder">
-          Display Order
-        </label>
-
-        <input type="number"
-               id="vacancyOrder"
-               min="1"
-               max="999"
-               step="1"
-               value="1"
-               required>
-
-        <small class="team-field-hint">
-          Lower numbers appear first.
-        </small>
-
-      </div>
-
-      <!-- Recruitment Status -->
-      <div class="team-field team-field-full">
-
-        <label for="vacancyStatus">
-          Recruitment Status
-        </label>
-
-        <select id="vacancyStatus" required>
-
-          <option value="open">
-            Open for Applications
-          </option>
-
-          <option value="closed">
-            Closed for Applications
-          </option>
-
-        </select>
-
-      </div>
-
-      <!-- Public Visibility -->
-      <div class="team-field team-field-full">
-
-        <label class="team-checkbox">
-
-          <input type="checkbox"
-                 id="vacancyVisible"
-                 checked>
-
-          Show this vacancy on the customer homepage
-
-        </label>
-
-      </div>
-
-    </div>
-
-    <!-- Vacancy Live Preview -->
-    <div class="team-preview">
-
-      <h4>Job Vacancy Preview</h4>
-
-      <div id="vacancyPreview"
-           class="team-vacancy-preview">
-
-        <div class="team-vacancy-preview-header">
-
-          <span id="previewVacancyIcon"
-                class="team-vacancy-icon">
-            💼
-          </span>
-
-          <div class="team-vacancy-preview-heading">
-
-            <h3 id="previewVacancyTitle">
-              Job Title
-            </h3>
-
-            <p id="previewVacancyDepartment">
-              Department
-            </p>
-
-          </div>
-
-        </div>
-
-        <div class="team-vacancy-meta">
-
-          <span id="previewVacancyType"
-                class="team-vacancy-tag">
-            Employment Type
-          </span>
-
-          <span id="previewVacancyStatus"
-                class="team-record-status is-visible">
-            Open
-          </span>
-
-        </div>
-
-        <p id="previewVacancyDescription"
-           class="team-vacancy-description">
-          Your job description will appear here.
-        </p>
-
-        <div class="team-vacancy-section">
-
-          <h4>Key Responsibilities</h4>
-
-          <ul id="previewVacancyResponsibilities">
-            <li>Responsibilities will appear here.</li>
-          </ul>
-
-        </div>
-
-        <div class="team-vacancy-section">
-
-          <h4>Job Requirements</h4>
-
-          <ul id="previewVacancyRequirements">
-            <li>Requirements will appear here.</li>
-          </ul>
-
-        </div>
-
-        <div class="team-vacancy-details">
-
-          <p id="previewVacancyHours" hidden></p>
-
-          <p id="previewVacancySalary" hidden></p>
-
-          <p id="previewVacancyClosingDate" hidden></p>
-
-        </div>
-
-        <div class="team-vacancy-preview-apply">
-
-          <span id="previewVacancyApply">
-            Apply via Email
-          </span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- Form Actions -->
-    <div class="team-form-actions">
-
-      <button type="button"
-              id="cancelVacancy"
-              class="team-secondary-btn">
-        Cancel
-      </button>
-
-      <button type="submit"
-              id="saveVacancy"
-              class="team-add-btn"
-              disabled>
-        Save Vacancy
-      </button>
-
-    </div>
-
-  </form>
-
-</div>
-
-        <!-- Job Vacancies -->
-        <h3 class="team-list-heading">
-          Available Job Positions
-        </h3>
-
-        <div id="adminVacancyList"
-             class="team-admin-list">
-
-          <p class="team-empty">
-            No job vacancies to display.
-          </p>
 
         </div>
 
@@ -981,33 +601,48 @@
 
   <script>
 
+    // ========================================
+    // TEAM MANAGEMENT DATA
+    // ========================================
+
+    let teamDepartments = [];
+    let teamStaffProfiles = [];
+    let teamRecruitmentEmail = '';
+
+    // ========================================
+    // INITIALISE PAGE
+    // ========================================
+
     onDataReady(async function () {
 
-  renderLayout('admin-team.html');
+      renderLayout('admin-team.html');
 
-  if (guardPage(['admin'], 'manage join our team')) {
+      if (guardPage(['admin'], 'manage join our team')) {
 
-    teamDepartments = loadTeamDepartments();
+        teamDepartments = loadTeamDepartments();
 
-    teamStaffProfiles = loadTeamStaffProfiles();
+        teamStaffProfiles = loadTeamStaffProfiles();
 
-    teamVacancies = loadTeamVacancies();
+        const recruitmentSettings =
+          loadTeamRecruitmentSettings();
 
-    const recruitmentSettings = loadTeamRecruitmentSettings();
+        teamRecruitmentEmail = recruitmentSettings.email;
 
-    teamRecruitmentEmail = recruitmentSettings.email;
+        initTeamManagement();
 
-    initTeamManagement();
+      }
 
-  }
+    });
 
-});
+    // ========================================
+    // MANAGEMENT TABS
+    // ========================================
 
     function initTeamManagement() {
 
-        initDepartmentEditor();
-        initStaffProfileEditor();
-        initRecruitmentEditor();
+      initDepartmentEditor();
+      initStaffProfileEditor();
+      initRecruitmentEditor();
 
       const tabs = document.querySelectorAll('.team-tab');
 
@@ -1037,2193 +672,1172 @@
 
     }
 
-// ========================================
-// DEPARTMENT EDITOR
-// ========================================
+    // ========================================
+    // DEPARTMENT EDITOR
+    // ========================================
 
+    function initDepartmentEditor() {
 
-// ========================================
-// DEPARTMENT DATA
-// ========================================
+      const addButton = document.getElementById('addDepartment');
+      const editor = document.getElementById('departmentEditor');
+      const form = document.getElementById('departmentForm');
+      const editorTitle = document.getElementById('departmentEditorTitle');
 
-let teamDepartments = [];
+      const departmentId = document.getElementById('departmentId');
+      const nameInput = document.getElementById('departmentName');
+      const descriptionInput = document.getElementById('departmentDescription');
 
+      const iconPreset = document.getElementById('departmentIconPreset');
+      const customIcon = document.getElementById('departmentCustomIcon');
 
-function initDepartmentEditor() {
+      const colorInput = document.getElementById('departmentColor');
+      const orderInput = document.getElementById('departmentOrder');
+      const visibleInput = document.getElementById('departmentVisible');
 
-  const addButton = document.getElementById('addDepartment');
-  const editor = document.getElementById('departmentEditor');
-  const form = document.getElementById('departmentForm');
-  const editorTitle = document.getElementById('departmentEditorTitle');
+      const cancelButton = document.getElementById('cancelDepartment');
+      const saveButton = document.getElementById('saveDepartment');
 
-  const departmentId = document.getElementById('departmentId');
-  const nameInput = document.getElementById('departmentName');
-  const descriptionInput = document.getElementById('departmentDescription');
+      const departmentList = document.getElementById('departmentList');
+      const teamNotice = document.getElementById('teamNotice');
 
-  const iconPreset = document.getElementById('departmentIconPreset');
-  const customIcon = document.getElementById('departmentCustomIcon');
+      const preview = document.getElementById('departmentPreview');
+      const previewIcon = document.getElementById('previewDepartmentIcon');
+      const previewName = document.getElementById('previewDepartmentName');
+      const previewDescription = document.getElementById('previewDepartmentDescription');
 
-  const colorInput = document.getElementById('departmentColor');
-  const orderInput = document.getElementById('departmentOrder');
-  const visibleInput = document.getElementById('departmentVisible');
+      addButton.disabled = false;
+      saveButton.disabled = false;
 
-  const cancelButton = document.getElementById('cancelDepartment');
+      // ========================================
+      // EDIT DEPARTMENT
+      // ========================================
 
-  const saveButton = document.getElementById('saveDepartment');
-  const departmentList = document.getElementById('departmentList');
-  const teamNotice = document.getElementById('teamNotice');
+      function editDepartment(id) {
 
-  const preview = document.getElementById('departmentPreview');
-  const previewIcon = document.getElementById('previewDepartmentIcon');
-  const previewName = document.getElementById('previewDepartmentName');
-  const previewDescription = document.getElementById('previewDepartmentDescription');
+        const department = teamDepartments.find(
+          item => item.id === id
+        );
 
-  // Enable Add Department
-  addButton.disabled = false;
-  saveButton.disabled = false;
+        if (!department) return;
+
+        form.reset();
+
+        departmentId.value = department.id;
+
+        editorTitle.textContent = 'Edit Department';
+
+        nameInput.value = department.name;
+        descriptionInput.value = department.description;
+
+        const presetExists = Array.from(iconPreset.options).some(
+          option => option.value === department.icon &&
+                    option.value !== 'custom'
+        );
+
+        if (presetExists) {
+
+          iconPreset.value = department.icon;
+          customIcon.value = '';
+
+        } else {
+
+          iconPreset.value = 'custom';
+          customIcon.value = department.icon;
+
+        }
+
+        colorInput.value = department.color;
+        orderInput.value = department.displayOrder;
+        visibleInput.checked = department.visible;
+
+        editor.hidden = false;
+
+        updateDepartmentPreview();
+
+        editor.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+        nameInput.focus();
+
+      }
+
+      // ========================================
+      // DELETE DEPARTMENT
+      // ========================================
+
+      function deleteDepartment(id) {
+
+        const department = teamDepartments.find(
+          item => item.id === id
+        );
+
+        if (!department) return;
+
+        const hasAssignedStaff = teamStaffProfiles.some(
+          profile => profile.departmentId === id
+        );
+
+        if (hasAssignedStaff) {
+
+          teamNotice.textContent =
+            'This department has assigned staff members. ' +
+            'Please reassign or remove their profiles before deleting it.';
+
+          return;
+
+        }
+
+        const confirmed = window.confirm(
+          'Are you sure you want to delete "' +
+          department.name + '"?'
+        );
+
+        if (!confirmed) return;
+
+        teamDepartments = teamDepartments.filter(
+          item => item.id !== id
+        );
+
+        saveTeamDepartments(teamDepartments);
+
+        if (departmentId.value === id) {
+
+          form.reset();
+          departmentId.value = '';
+          editor.hidden = true;
+
+        }
+
+        renderDepartments();
+
+        teamNotice.textContent =
+          'Department removed. Saving changes...';
+
+      }
+
+      // ========================================
+      // RENDER DEPARTMENT LIST
+      // ========================================
+
+      function renderDepartments() {
+
+        departmentList.replaceChildren();
+
+        const sortedDepartments = [...teamDepartments].sort(
+          (a, b) => a.displayOrder - b.displayOrder
+        );
+
+        if (sortedDepartments.length === 0) {
+
+          const empty = document.createElement('p');
+
+          empty.className = 'team-empty';
+          empty.textContent = 'No departments have been added.';
+
+          departmentList.appendChild(empty);
+
+          return;
+
+        }
+
+        sortedDepartments.forEach(function (department) {
+
+          const card = document.createElement('article');
+
+          card.className = 'team-record-card';
+
+          card.style.setProperty(
+            '--department-accent',
+            department.color
+          );
+
+          // Department Icon
+          const icon = document.createElement('div');
+
+          icon.className = 'team-record-icon';
+          icon.textContent = department.icon;
+
+          // Department Information
+          const info = document.createElement('div');
+
+          info.className = 'team-record-info';
+
+          const name = document.createElement('h3');
+
+          name.textContent = department.name;
+
+          const description = document.createElement('p');
+
+          description.textContent = department.description;
+
+          // Department Status
+          const metadata = document.createElement('div');
+
+          metadata.className = 'team-record-meta';
+
+          const order = document.createElement('span');
+
+          order.className = 'team-record-order';
+          order.textContent = 'Order: ' + department.displayOrder;
+
+          const status = document.createElement('span');
+
+          status.className = department.visible
+            ? 'team-record-status is-visible'
+            : 'team-record-status is-hidden';
+
+          status.textContent = department.visible
+            ? 'Visible'
+            : 'Hidden';
+
+          metadata.append(order, status);
+
+          info.append(name, description, metadata);
+
+          // Action Buttons
+          const actions = document.createElement('div');
+
+          actions.className = 'team-record-actions';
+
+          const editButton = document.createElement('button');
+
+          editButton.type = 'button';
+          editButton.className = 'team-secondary-btn';
+          editButton.textContent = 'Edit';
+
+          editButton.addEventListener('click', function () {
+
+            editDepartment(department.id);
+
+          });
+
+          const deleteButton = document.createElement('button');
+
+          deleteButton.type = 'button';
+          deleteButton.className = 'team-delete-btn';
+          deleteButton.textContent = 'Delete';
+
+          deleteButton.addEventListener('click', function () {
+
+            deleteDepartment(department.id);
+
+          });
+
+          actions.append(editButton, deleteButton);
+
+          card.append(icon, info, actions);
+
+          departmentList.appendChild(card);
+
+        });
+
+      }
+
+      // ========================================
+      // UPDATE LIVE PREVIEW
+      // ========================================
+
+      function updateDepartmentPreview() {
+
+        const isCustom = iconPreset.value === 'custom';
+
+        customIcon.disabled = !isCustom;
+        customIcon.required = isCustom;
+
+        const selectedIcon = isCustom
+          ? customIcon.value.trim()
+          : iconPreset.value;
+
+        previewIcon.textContent = selectedIcon || '✦';
+
+        previewName.textContent =
+          nameInput.value.trim() || 'Department Name';
+
+        previewDescription.textContent =
+          descriptionInput.value.trim() ||
+          'Your department description will appear here.';
+
+        preview.style.setProperty(
+          '--department-accent',
+          colorInput.value
+        );
+
+        preview.style.opacity =
+          visibleInput.checked ? '1' : '0.5';
+
+      }
+
+      // ========================================
+      // OPEN ADD DEPARTMENT FORM
+      // ========================================
+
+      addButton.addEventListener('click', function () {
+
+        form.reset();
+
+        departmentId.value = '';
+
+        editorTitle.textContent = 'Add Department';
+
+        iconPreset.value = '🐾';
+
+        customIcon.value = '';
+        customIcon.disabled = true;
+
+        colorInput.value = '#79523f';
+        orderInput.value = '1';
+        visibleInput.checked = true;
+
+        editor.hidden = false;
+
+        updateDepartmentPreview();
+
+        editor.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+        nameInput.focus();
+
+      });
+
+      // ========================================
+      // CANCEL EDITING
+      // ========================================
+
+      cancelButton.addEventListener('click', function () {
+
+        form.reset();
+
+        departmentId.value = '';
+
+        editor.hidden = true;
+
+        updateDepartmentPreview();
+
+        addButton.focus();
+
+      });
+
+      // ========================================
+      // LIVE PREVIEW EVENT LISTENERS
+      // ========================================
+
+      form.addEventListener('input', updateDepartmentPreview);
+
+      form.addEventListener('change', updateDepartmentPreview);
+
+      // ========================================
+      // SAVE DEPARTMENT
+      // ========================================
+
+      form.addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+
+        const description = descriptionInput.value.trim();
+
+        const selectedIcon = iconPreset.value === 'custom'
+          ? customIcon.value.trim()
+          : iconPreset.value;
+
+        const displayOrder = Number(orderInput.value);
+
+        if (!name || !description || !selectedIcon) {
+
+          teamNotice.textContent =
+            'Please complete all required department fields.';
+
+          return;
+
+        }
+
+        if (
+          !Number.isInteger(displayOrder) ||
+          displayOrder < 1 ||
+          displayOrder > 999
+        ) {
+
+          teamNotice.textContent =
+            'Display order must be between 1 and 999.';
+
+          return;
+
+        }
+
+        const duplicateName = teamDepartments.some(
+          item =>
+            item.name.toLowerCase() === name.toLowerCase() &&
+            item.id !== departmentId.value
+        );
+
+        if (duplicateName) {
+
+          teamNotice.textContent =
+            'A department with this name already exists.';
+
+          return;
+
+        }
+
+        const existingId = departmentId.value;
+
+        const department = {
+          id: existingId || 'dept-' + crypto.randomUUID(),
+          name: name,
+          description: description,
+          icon: selectedIcon,
+          color: colorInput.value,
+          displayOrder: displayOrder,
+          visible: visibleInput.checked
+        };
+
+        if (existingId) {
+
+          teamDepartments = teamDepartments.map(
+            item => item.id === existingId
+              ? department
+              : item
+          );
+
+        } else {
+
+          teamDepartments.push(department);
+
+        }
+
+        saveTeamDepartments(teamDepartments);
+
+        renderDepartments();
+
+        form.reset();
+
+        departmentId.value = '';
+
+        editor.hidden = true;
+
+        updateDepartmentPreview();
+
+        teamNotice.textContent = existingId
+          ? 'Department updated. Saving changes...'
+          : 'Department added. Saving changes...';
+
+      });
+
+      // Initialise Preview and Department List
+      updateDepartmentPreview();
+
+      renderDepartments();
+
+    }
 
     // ========================================
-// RENDER DEPARTMENT LIST
-// ========================================
+    // STAFF PROFILE EDITOR
+    // ========================================
 
+    function initStaffProfileEditor() {
 
-   // ========================================
-// EDIT DEPARTMENT
-// ========================================
+      const addButton = document.getElementById('addStaffProfile');
+      const editor = document.getElementById('staffProfileEditor');
+      const form = document.getElementById('staffProfileForm');
+      const editorTitle = document.getElementById('staffProfileEditorTitle');
 
-function editDepartment(id) {
+      const profileId = document.getElementById('staffProfileId');
+      const nameInput = document.getElementById('staffProfileName');
+      const positionInput = document.getElementById('staffProfilePosition');
+      const departmentInput = document.getElementById('staffProfileDepartment');
+      const photoInput = document.getElementById('staffProfilePhoto');
+      const bioInput = document.getElementById('staffProfileBio');
+      const orderInput = document.getElementById('staffProfileOrder');
+      const visibleInput = document.getElementById('staffProfileVisible');
 
-  const department = teamDepartments.find(
-    item => item.id === id
-  );
+      const cancelButton = document.getElementById('cancelStaffProfile');
+      const saveButton = document.getElementById('saveStaffProfile');
 
-  if (!department) return;
+      const profileList = document.getElementById('staffProfileList');
+      const teamNotice = document.getElementById('teamNotice');
 
-  form.reset();
+      const preview = document.getElementById('staffProfilePreview');
+      const previewPhoto = document.getElementById('previewStaffPhoto');
+      const previewName = document.getElementById('previewStaffName');
+      const previewPosition = document.getElementById('previewStaffPosition');
+      const previewDepartment = document.getElementById('previewStaffDepartment');
+      const previewBio = document.getElementById('previewStaffBio');
 
-  departmentId.value = department.id;
+      addButton.disabled = false;
+      saveButton.disabled = false;
 
-  editorTitle.textContent = 'Edit Department';
+      // ========================================
+      // DYNAMIC DEPARTMENT DROPDOWN
+      // ========================================
 
-  nameInput.value = department.name;
-  descriptionInput.value = department.description;
+      function refreshDepartmentOptions(selectedId = '') {
 
-  const presetExists = Array.from(iconPreset.options).some(
-    option => option.value === department.icon &&
-              option.value !== 'custom'
-  );
+        departmentInput.replaceChildren();
 
-  if (presetExists) {
+        const placeholder = document.createElement('option');
 
-    iconPreset.value = department.icon;
-    customIcon.value = '';
+        placeholder.value = '';
+        placeholder.textContent = 'Select a department';
 
-  } else {
+        departmentInput.appendChild(placeholder);
 
-    iconPreset.value = 'custom';
-    customIcon.value = department.icon;
+        const sortedDepartments = [...teamDepartments].sort(
+          (a, b) => a.displayOrder - b.displayOrder
+        );
 
-  }
+        sortedDepartments.forEach(function (department) {
 
-  colorInput.value = department.color;
-  orderInput.value = department.displayOrder;
-  visibleInput.checked = department.visible;
+          const option = document.createElement('option');
 
-  editor.hidden = false;
+          option.value = department.id;
 
-  updateDepartmentPreview();
+          option.textContent = department.name +
+            (department.visible ? '' : ' (Hidden)');
 
-  editor.scrollIntoView({
-    behavior: 'smooth',
-    block: 'nearest'
-  });
+          departmentInput.appendChild(option);
 
-  nameInput.focus();
+        });
 
-}
-
-// ========================================
-// DELETE DEPARTMENT
-// ========================================
-
-function deleteDepartment(id) {
-
-  const department = teamDepartments.find(
-    item => item.id === id
-  );
-
-  if (!department) return;
-
-  const hasAssignedStaff = teamStaffProfiles.some(
-    profile => profile.departmentId === id
-  );
-
-  if (hasAssignedStaff) {
-
-    teamNotice.textContent =
-      'This department has assigned staff members. ' +
-      'Please reassign or remove their profiles before deleting it.';
-
-    return;
-
-  }
-
-  const hasAssignedVacancies = teamVacancies.some(
-  vacancy => vacancy.departmentId === id
-);
-
-if (hasAssignedVacancies) {
-
-  teamNotice.textContent =
-    'This department has assigned job vacancies. ' +
-    'Please reassign or remove the vacancies before deleting it.';
-
-  return;
-
-}
-
-
-  const confirmed = window.confirm(
-    'Are you sure you want to delete "' +
-    department.name + '"?'
-  );
-
-  if (!confirmed) return;
-
-    teamDepartments = teamDepartments.filter(
-    item => item.id !== id
-  );
-
-  saveTeamDepartments(teamDepartments);
-
-  if (departmentId.value === id) {
-
-    form.reset();
-    departmentId.value = '';
-    editor.hidden = true;
-
-  }
-
-  renderDepartments();
-
-    teamNotice.textContent =
-    'Department removed. Saving changes...';
-
-}
-   function renderDepartments() { 
-
-  departmentList.replaceChildren();
-
-  const sortedDepartments = [...teamDepartments].sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
-
-  if (sortedDepartments.length === 0) {
-
-    const empty = document.createElement('p');
-
-    empty.className = 'team-empty';
-    empty.textContent = 'No departments have been added.';
-
-    departmentList.appendChild(empty);
-
-    return;
-
-  }
-
-  sortedDepartments.forEach(function (department) {
-
-    const card = document.createElement('article');
-    card.className = 'team-record-card';
-
-    card.style.setProperty(
-      '--department-accent',
-      department.color
-    );
-
-    // Department Icon
-    const icon = document.createElement('div');
-    icon.className = 'team-record-icon';
-    icon.textContent = department.icon;
-
-    // Department Information
-    const info = document.createElement('div');
-    info.className = 'team-record-info';
-
-    const name = document.createElement('h3');
-    name.textContent = department.name;
-
-    const description = document.createElement('p');
-    description.textContent = department.description;
-
-    // Department Status
-    const metadata = document.createElement('div');
-    metadata.className = 'team-record-meta';
-
-    const order = document.createElement('span');
-    order.className = 'team-record-order';
-    order.textContent = 'Order: ' + department.displayOrder;
-
-    const status = document.createElement('span');
-
-    status.className = department.visible
-      ? 'team-record-status is-visible'
-      : 'team-record-status is-hidden';
-
-    status.textContent = department.visible
-      ? 'Visible'
-      : 'Hidden';
-
-    metadata.append(order, status);
-
-    info.append(name, description, metadata);
-
-    // Action Buttons
-    const actions = document.createElement('div');
-    actions.className = 'team-record-actions';
-
-    const editButton = document.createElement('button');
-
-    editButton.type = 'button';
-    editButton.className = 'team-secondary-btn';
-    editButton.textContent = 'Edit';
-
-    editButton.addEventListener('click', function () {
-      editDepartment(department.id);
-    });
-
-    const deleteButton = document.createElement('button');
-
-    deleteButton.type = 'button';
-    deleteButton.className = 'team-delete-btn';
-    deleteButton.textContent = 'Delete';
-
-    deleteButton.addEventListener('click', function () {
-      deleteDepartment(department.id);
-    });
-
-    actions.append(editButton, deleteButton);
-
-    card.append(icon, info, actions);
-
-    departmentList.appendChild(card);
-
-  });
-
-}
-
-  // ========================================
-  // UPDATE LIVE PREVIEW
-  // ========================================
-
-  function updateDepartmentPreview() {
-
-    const isCustom = iconPreset.value === 'custom';
-
-    customIcon.disabled = !isCustom;
-    customIcon.required = isCustom;
-
-    const selectedIcon = isCustom
-      ? customIcon.value.trim()
-      : iconPreset.value;
-
-    previewIcon.textContent = selectedIcon || '✦';
-
-    previewName.textContent =
-      nameInput.value.trim() || 'Department Name';
-
-    previewDescription.textContent =
-      descriptionInput.value.trim() ||
-      'Your department description will appear here.';
-
-    preview.style.setProperty(
-      '--department-accent',
-      colorInput.value
-    );
-
-    preview.style.opacity =
-      visibleInput.checked ? '1' : '0.5';
-
-  }
-
-  // ========================================
-  // OPEN ADD DEPARTMENT FORM
-  // ========================================
-
-  addButton.addEventListener('click', function () {
-
-    form.reset();
-
-    departmentId.value = '';
-    editorTitle.textContent = 'Add Department';
-
-    iconPreset.value = '🐾';
-    customIcon.value = '';
-    customIcon.disabled = true;
-
-    colorInput.value = '#79523f';
-    orderInput.value = '1';
-    visibleInput.checked = true;
-
-    editor.hidden = false;
-
-    updateDepartmentPreview();
-
-    editor.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest'
-    });
-
-    nameInput.focus();
-
-  });
-
-  // ========================================
-  // CANCEL EDITING
-  // ========================================
-
-  cancelButton.addEventListener('click', function () {
-
-    form.reset();
-
-    departmentId.value = '';
-
-    editor.hidden = true;
-
-    updateDepartmentPreview();
-
-    addButton.focus();
-
-  });
-
-  // ========================================
-  // LIVE PREVIEW EVENT LISTENERS
-  // ========================================
-
-  form.addEventListener('input', updateDepartmentPreview);
-
-  form.addEventListener('change', updateDepartmentPreview);
-
-  // ========================================
-// SAVE DEPARTMENT
-// ========================================
-
-form.addEventListener('submit', function (event) {
-
-  event.preventDefault();
-
-  const name = nameInput.value.trim();
-  const description = descriptionInput.value.trim();
-
-  const selectedIcon = iconPreset.value === 'custom'
-    ? customIcon.value.trim()
-    : iconPreset.value;
-
-  const displayOrder = Number(orderInput.value);
-
-  if (!name || !description || !selectedIcon) {
-
-    teamNotice.textContent =
-      'Please complete all required department fields.';
-
-    return;
-
-  }
-
-  if (
-    !Number.isInteger(displayOrder) ||
-    displayOrder < 1 ||
-    displayOrder > 999
-  ) {
-
-    teamNotice.textContent =
-      'Display order must be between 1 and 999.';
-
-    return;
-
-  }
-
-  const duplicateName = teamDepartments.some(
-    item =>
-      item.name.toLowerCase() === name.toLowerCase() &&
-      item.id !== departmentId.value
-  );
-
-  if (duplicateName) {
-
-    teamNotice.textContent =
-      'A department with this name already exists.';
-
-    return;
-
-  }
-
-  const existingId = departmentId.value;
-
-  const department = {
-    id: existingId || 'dept-' + crypto.randomUUID(),
-    name: name,
-    description: description,
-    icon: selectedIcon,
-    color: colorInput.value,
-    displayOrder: displayOrder,
-    visible: visibleInput.checked
-  };
-
-   if (existingId) {
-
-    teamDepartments = teamDepartments.map(
-      item => item.id === existingId
-        ? department
-        : item
-    );
-
-  } else {
-
-    teamDepartments.push(department);
-
-  }
-
-  saveTeamDepartments(teamDepartments);
-
-  renderDepartments();
-
-  form.reset();
-
-  departmentId.value = '';
-  editor.hidden = true;
-
-  updateDepartmentPreview();
-
-   teamNotice.textContent = existingId
-    ? 'Department updated. Saving changes...'
-    : 'Department added. Saving changes...';
-
-});
-
-  // Initialise Preview and Department List
-  updateDepartmentPreview();
-  renderDepartments();
-
-}
-  
-
-  // ========================================
-// STAFF PROFILE DATA
-// ========================================
-
-let teamStaffProfiles = [];
-
-
-// ========================================
-// STAFF PROFILE EDITOR
-// ========================================
-
-function initStaffProfileEditor() {
-
-  const addButton = document.getElementById('addStaffProfile');
-  const editor = document.getElementById('staffProfileEditor');
-  const form = document.getElementById('staffProfileForm');
-  const editorTitle = document.getElementById('staffProfileEditorTitle');
-
-  const profileId = document.getElementById('staffProfileId');
-  const nameInput = document.getElementById('staffProfileName');
-  const positionInput = document.getElementById('staffProfilePosition');
-  const departmentInput = document.getElementById('staffProfileDepartment');
-  const photoInput = document.getElementById('staffProfilePhoto');
-  const bioInput = document.getElementById('staffProfileBio');
-  const orderInput = document.getElementById('staffProfileOrder');
-  const visibleInput = document.getElementById('staffProfileVisible');
-
-  const cancelButton = document.getElementById('cancelStaffProfile');
-  const saveButton = document.getElementById('saveStaffProfile');
-  const profileList = document.getElementById('staffProfileList');
-  const teamNotice = document.getElementById('teamNotice');
-
-  const preview = document.getElementById('staffProfilePreview');
-  const previewPhoto = document.getElementById('previewStaffPhoto');
-  const previewName = document.getElementById('previewStaffName');
-  const previewPosition = document.getElementById('previewStaffPosition');
-  const previewDepartment = document.getElementById('previewStaffDepartment');
-  const previewBio = document.getElementById('previewStaffBio');
-
-  addButton.disabled = false;
-  saveButton.disabled = false;
-
-
-  // ========================================
-  // DYNAMIC DEPARTMENT DROPDOWN
-  // ========================================
-
-  function refreshDepartmentOptions(selectedId = '') {
-
-    departmentInput.replaceChildren();
-
-    const placeholder = document.createElement('option');
-
-    placeholder.value = '';
-    placeholder.textContent = 'Select a department';
-
-    departmentInput.appendChild(placeholder);
-
-    const sortedDepartments = [...teamDepartments].sort(
-      (a, b) => a.displayOrder - b.displayOrder
-    );
-
-    sortedDepartments.forEach(function (department) {
-
-      const option = document.createElement('option');
-
-      option.value = department.id;
-
-      option.textContent = department.name +
-        (department.visible ? '' : ' (Hidden)');
-
-      departmentInput.appendChild(option);
-
-    });
-
-    departmentInput.value = selectedId;
-
-  }
-
-
-  // ========================================
-  // STAFF INITIALS
-  // ========================================
-
-  function getStaffInitials(name) {
-
-    return name.trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map(word => word.charAt(0).toUpperCase())
-      .join('') || 'SN';
-
-  }
-
-
-  // ========================================
-  // STAFF PHOTOGRAPH
-  // ========================================
-
-  function renderStaffAvatar(container, name, photo) {
-
-    container.replaceChildren();
-
-    const initials = document.createElement('span');
-
-    initials.textContent = getStaffInitials(name);
-
-    container.appendChild(initials);
-
-    if (!photo.trim()) return;
-
-    let imageUrl;
-
-    try {
-
-      imageUrl = new URL(photo.trim(), document.baseURI);
-
-      if (!['http:', 'https:'].includes(imageUrl.protocol)) {
-        return;
-      }
-
-    } catch (error) {
-      return;
-    }
-
-    const image = document.createElement('img');
-
-    image.alt = name || 'Staff photograph';
-
-    image.addEventListener('load', function () {
-
-      if (container.contains(initials)) {
-        container.replaceChildren(image);
-      }
-
-    });
-
-    image.src = imageUrl.href;
-
-  }
-
-
-  // ========================================
-  // UPDATE STAFF LIVE PREVIEW
-  // ========================================
-
-  function updateStaffPreview() {
-
-    const name = nameInput.value.trim();
-
-    const department = teamDepartments.find(
-      item => item.id === departmentInput.value
-    );
-
-    previewName.textContent =
-      name || 'Staff Name';
-
-    previewPosition.textContent =
-      positionInput.value.trim() || 'Job Position';
-
-    previewDepartment.textContent =
-      department ? department.name : 'Department';
-
-    previewBio.textContent =
-      bioInput.value.trim() ||
-      'Your staff biography will appear here.';
-
-    renderStaffAvatar(
-      previewPhoto,
-      name,
-      photoInput.value
-    );
-
-    preview.style.opacity =
-      visibleInput.checked ? '1' : '0.5';
-
-  }
-
-
-  // ========================================
-  // OPEN ADD STAFF PROFILE FORM
-  // ========================================
-
-  addButton.addEventListener('click', function () {
-
-    if (teamDepartments.length === 0) {
-
-      teamNotice.textContent =
-        'Please create a department before adding staff profiles.';
-
-      return;
-
-    }
-
-    form.reset();
-
-    profileId.value = '';
-
-    editorTitle.textContent = 'Add Staff Profile';
-
-    refreshDepartmentOptions();
-
-    orderInput.value = '1';
-    visibleInput.checked = true;
-
-    editor.hidden = false;
-
-    teamNotice.textContent = '';
-
-    updateStaffPreview();
-
-    editor.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest'
-    });
-
-    nameInput.focus();
-
-  });
-
-
-  // ========================================
-  // CANCEL STAFF PROFILE EDITING
-  // ========================================
-
-  cancelButton.addEventListener('click', function () {
-
-    form.reset();
-
-    profileId.value = '';
-
-    editor.hidden = true;
-
-    updateStaffPreview();
-
-    addButton.focus();
-
-  });
-
-
-  // ========================================
-  // LIVE PREVIEW EVENT LISTENERS
-  // ========================================
-
-  form.addEventListener('input', updateStaffPreview);
-
-  form.addEventListener('change', updateStaffPreview);
-
-
-  // ========================================
-// RENDER STAFF PROFILE LIST
-// ========================================
-
-function renderStaffProfiles() {
-
-  profileList.replaceChildren();
-
-  const sortedProfiles = [...teamStaffProfiles].sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
-
-  if (sortedProfiles.length === 0) {
-
-    const empty = document.createElement('p');
-
-    empty.className = 'team-empty';
-    empty.textContent = 'No staff profiles have been added.';
-
-    profileList.appendChild(empty);
-
-    return;
-
-  }
-
-  sortedProfiles.forEach(function (profile) {
-
-    const department = teamDepartments.find(
-      item => item.id === profile.departmentId
-    );
-
-    const card = document.createElement('article');
-
-    card.className = 'team-record-card';
-
-    if (department) {
-
-      card.style.setProperty(
-        '--department-accent',
-        department.color
-      );
-
-    }
-
-    // Staff Photograph
-    const avatar = document.createElement('div');
-
-    avatar.className = 'team-record-avatar';
-
-    renderStaffAvatar(
-      avatar,
-      profile.name,
-      profile.photo
-    );
-
-    // Staff Information
-    const info = document.createElement('div');
-
-    info.className = 'team-record-info';
-
-    const name = document.createElement('h3');
-
-    name.textContent = profile.name;
-
-    const position = document.createElement('p');
-
-    position.className = 'team-record-position';
-    position.textContent = profile.position;
-
-    const bio = document.createElement('p');
-
-    bio.textContent =
-      profile.bio || 'No biography provided.';
-
-    // Staff Metadata
-    const metadata = document.createElement('div');
-
-    metadata.className = 'team-record-meta';
-
-    const departmentLabel = document.createElement('span');
-
-    departmentLabel.className = 'team-record-department';
-
-    departmentLabel.textContent = department
-      ? department.name
-      : 'Unassigned Department';
-
-    const order = document.createElement('span');
-
-    order.className = 'team-record-order';
-
-    order.textContent =
-      'Order: ' + profile.displayOrder;
-
-    const status = document.createElement('span');
-
-    status.className = profile.visible
-      ? 'team-record-status is-visible'
-      : 'team-record-status is-hidden';
-
-    status.textContent = profile.visible
-      ? 'Visible'
-      : 'Hidden';
-
-    metadata.append(
-      departmentLabel,
-      order,
-      status
-    );
-
-    info.append(
-      name,
-      position,
-      bio,
-      metadata
-    );
-
-    // Action Buttons
-    const actions = document.createElement('div');
-
-    actions.className = 'team-record-actions';
-
-    const editButton = document.createElement('button');
-
-    editButton.type = 'button';
-    editButton.className = 'team-secondary-btn';
-    editButton.textContent = 'Edit';
-
-    editButton.addEventListener('click', function () {
-
-      editStaffProfile(profile.id);
-
-    });
-
-    const deleteButton = document.createElement('button');
-
-    deleteButton.type = 'button';
-    deleteButton.className = 'team-delete-btn';
-    deleteButton.textContent = 'Delete';
-
-    deleteButton.addEventListener('click', function () {
-
-      deleteStaffProfile(profile.id);
-
-    });
-
-    actions.append(editButton, deleteButton);
-
-    card.append(avatar, info, actions);
-
-    profileList.appendChild(card);
-
-  });
-
-}
-
-
-// ========================================
-// EDIT STAFF PROFILE
-// ========================================
-
-function editStaffProfile(id) {
-
-  const profile = teamStaffProfiles.find(
-    item => item.id === id
-  );
-
-  if (!profile) return;
-
-  form.reset();
-
-  profileId.value = profile.id;
-
-  editorTitle.textContent = 'Edit Staff Profile';
-
-  nameInput.value = profile.name;
-  positionInput.value = profile.position;
-
-  refreshDepartmentOptions(profile.departmentId);
-
-  photoInput.value = profile.photo;
-  bioInput.value = profile.bio;
-  orderInput.value = profile.displayOrder;
-  visibleInput.checked = profile.visible;
-
-  editor.hidden = false;
-
-  teamNotice.textContent = '';
-
-  updateStaffPreview();
-
-  editor.scrollIntoView({
-    behavior: 'smooth',
-    block: 'nearest'
-  });
-
-  nameInput.focus();
-
-}
-
-
-// ========================================
-// DELETE STAFF PROFILE
-// ========================================
-
-function deleteStaffProfile(id) {
-
-  const profile = teamStaffProfiles.find(
-    item => item.id === id
-  );
-
-  if (!profile) return;
-
-  const confirmed = window.confirm(
-    'Are you sure you want to delete the staff profile for "' +
-    profile.name + '"?'
-  );
-
-  if (!confirmed) return;
-
-  teamStaffProfiles = teamStaffProfiles.filter(
-    item => item.id !== id
-  );
-
-  saveTeamStaffProfiles(teamStaffProfiles);
-
-  if (profileId.value === id) {
-
-    form.reset();
-
-    profileId.value = '';
-
-    editor.hidden = true;
-
-    updateStaffPreview();
-
-  }
-
-  renderStaffProfiles();
-
-   teamNotice.textContent =
-    'Staff profile removed. Saving changes...';
-
-}
-
-
-// ========================================
-// SAVE STAFF PROFILE
-// ========================================
-
-form.addEventListener('submit', function (event) {
-
-  event.preventDefault();
-
-  const name = nameInput.value.trim();
-
-  const position = positionInput.value.trim();
-
-  const departmentId = departmentInput.value;
-
-  const photo = photoInput.value.trim();
-
-  const bio = bioInput.value.trim();
-
-  const displayOrder = Number(orderInput.value);
-
-  if (!name || !position || !departmentId) {
-
-    teamNotice.textContent =
-      'Please complete all required staff profile fields.';
-
-    return;
-
-  }
-
-  const departmentExists = teamDepartments.some(
-    item => item.id === departmentId
-  );
-
-  if (!departmentExists) {
-
-    teamNotice.textContent =
-      'Please select an existing department.';
-
-    return;
-
-  }
-
-  if (
-    !Number.isInteger(displayOrder) ||
-    displayOrder < 1 ||
-    displayOrder > 999
-  ) {
-
-    teamNotice.textContent =
-      'Display order must be between 1 and 999.';
-
-    return;
-
-  }
-
-  if (photo) {
-
-    try {
-
-      const imageUrl = new URL(photo, document.baseURI);
-
-      if (!['http:', 'https:'].includes(imageUrl.protocol)) {
-
-        throw new Error('Invalid image URL');
+        departmentInput.value = selectedId;
 
       }
 
-    } catch (error) {
+      // ========================================
+      // STAFF INITIALS
+      // ========================================
 
-      teamNotice.textContent =
-        'Please enter a valid photograph URL or image path.';
+      function getStaffInitials(name) {
 
-      return;
+        return name.trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(word => word.charAt(0).toUpperCase())
+          .join('') || 'SN';
+
+      }
+
+      // ========================================
+      // STAFF PHOTOGRAPH
+      // ========================================
+
+      function renderStaffAvatar(container, name, photo) {
+
+        container.replaceChildren();
+
+        const initials = document.createElement('span');
+
+        initials.textContent = getStaffInitials(name);
+
+        container.appendChild(initials);
+
+        if (!photo.trim()) return;
+
+        let imageUrl;
+
+        try {
+
+          imageUrl = new URL(photo.trim(), document.baseURI);
+
+          if (!['http:', 'https:'].includes(imageUrl.protocol)) {
+            return;
+          }
+
+        } catch (error) {
+
+          return;
+
+        }
+
+        const image = document.createElement('img');
+
+        image.alt = name || 'Staff photograph';
+
+        image.addEventListener('load', function () {
+
+          if (container.contains(initials)) {
+
+            container.replaceChildren(image);
+
+          }
+
+        });
+
+        image.src = imageUrl.href;
+
+      }
+
+      // ========================================
+      // UPDATE STAFF LIVE PREVIEW
+      // ========================================
+
+      function updateStaffPreview() {
+
+        const name = nameInput.value.trim();
+
+        const department = teamDepartments.find(
+          item => item.id === departmentInput.value
+        );
+
+        previewName.textContent =
+          name || 'Staff Name';
+
+        previewPosition.textContent =
+          positionInput.value.trim() || 'Job Position';
+
+        previewDepartment.textContent =
+          department ? department.name : 'Department';
+
+        previewBio.textContent =
+          bioInput.value.trim() ||
+          'Your staff biography will appear here.';
+
+        renderStaffAvatar(
+          previewPhoto,
+          name,
+          photoInput.value
+        );
+
+        preview.style.opacity =
+          visibleInput.checked ? '1' : '0.5';
+
+      }
+
+      // ========================================
+      // OPEN ADD STAFF PROFILE FORM
+      // ========================================
+
+      addButton.addEventListener('click', function () {
+
+        if (teamDepartments.length === 0) {
+
+          teamNotice.textContent =
+            'Please create a department before adding staff profiles.';
+
+          return;
+
+        }
+
+        form.reset();
+
+        profileId.value = '';
+
+        editorTitle.textContent = 'Add Staff Profile';
+
+        refreshDepartmentOptions();
+
+        orderInput.value = '1';
+
+        visibleInput.checked = true;
+
+        editor.hidden = false;
+
+        teamNotice.textContent = '';
+
+        updateStaffPreview();
+
+        editor.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+        nameInput.focus();
+
+      });
+
+      // ========================================
+      // CANCEL STAFF PROFILE EDITING
+      // ========================================
+
+      cancelButton.addEventListener('click', function () {
+
+        form.reset();
+
+        profileId.value = '';
+
+        editor.hidden = true;
+
+        updateStaffPreview();
+
+        addButton.focus();
+
+      });
+
+      // ========================================
+      // LIVE PREVIEW EVENT LISTENERS
+      // ========================================
+
+      form.addEventListener('input', updateStaffPreview);
+
+      form.addEventListener('change', updateStaffPreview);
+
+      // ========================================
+      // RENDER STAFF PROFILE LIST
+      // ========================================
+
+      function renderStaffProfiles() {
+
+        profileList.replaceChildren();
+
+        const sortedProfiles = [...teamStaffProfiles].sort(
+          (a, b) => a.displayOrder - b.displayOrder
+        );
+
+        if (sortedProfiles.length === 0) {
+
+          const empty = document.createElement('p');
+
+          empty.className = 'team-empty';
+
+          empty.textContent = 'No staff profiles have been added.';
+
+          profileList.appendChild(empty);
+
+          return;
+
+        }
+
+        sortedProfiles.forEach(function (profile) {
+
+          const department = teamDepartments.find(
+            item => item.id === profile.departmentId
+          );
+
+          const card = document.createElement('article');
+
+          card.className = 'team-record-card';
+
+          if (department) {
+
+            card.style.setProperty(
+              '--department-accent',
+              department.color
+            );
+
+          }
+
+          // Staff Photograph
+          const avatar = document.createElement('div');
+
+          avatar.className = 'team-record-avatar';
+
+          renderStaffAvatar(
+            avatar,
+            profile.name,
+            profile.photo
+          );
+
+          // Staff Information
+          const info = document.createElement('div');
+
+          info.className = 'team-record-info';
+
+          const name = document.createElement('h3');
+
+          name.textContent = profile.name;
+
+          const position = document.createElement('p');
+
+          position.className = 'team-record-position';
+
+          position.textContent = profile.position;
+
+          const bio = document.createElement('p');
+
+          bio.textContent =
+            profile.bio || 'No biography provided.';
+
+          // Staff Metadata
+          const metadata = document.createElement('div');
+
+          metadata.className = 'team-record-meta';
+
+          const departmentLabel = document.createElement('span');
+
+          departmentLabel.className = 'team-record-department';
+
+          departmentLabel.textContent = department
+            ? department.name
+            : 'Unassigned Department';
+
+          const order = document.createElement('span');
+
+          order.className = 'team-record-order';
+
+          order.textContent =
+            'Order: ' + profile.displayOrder;
+
+          const status = document.createElement('span');
+
+          status.className = profile.visible
+            ? 'team-record-status is-visible'
+            : 'team-record-status is-hidden';
+
+          status.textContent = profile.visible
+            ? 'Visible'
+            : 'Hidden';
+
+          metadata.append(
+            departmentLabel,
+            order,
+            status
+          );
+
+          info.append(
+            name,
+            position,
+            bio,
+            metadata
+          );
+
+          // Action Buttons
+          const actions = document.createElement('div');
+
+          actions.className = 'team-record-actions';
+
+          const editButton = document.createElement('button');
+
+          editButton.type = 'button';
+          editButton.className = 'team-secondary-btn';
+          editButton.textContent = 'Edit';
+
+          editButton.addEventListener('click', function () {
+
+            editStaffProfile(profile.id);
+
+          });
+
+          const deleteButton = document.createElement('button');
+
+          deleteButton.type = 'button';
+          deleteButton.className = 'team-delete-btn';
+          deleteButton.textContent = 'Delete';
+
+          deleteButton.addEventListener('click', function () {
+
+            deleteStaffProfile(profile.id);
+
+          });
+
+          actions.append(editButton, deleteButton);
+
+          card.append(avatar, info, actions);
+
+          profileList.appendChild(card);
+
+        });
+
+      }
+
+      // ========================================
+      // EDIT STAFF PROFILE
+      // ========================================
+
+      function editStaffProfile(id) {
+
+        const profile = teamStaffProfiles.find(
+          item => item.id === id
+        );
+
+        if (!profile) return;
+
+        form.reset();
+
+        profileId.value = profile.id;
+
+        editorTitle.textContent = 'Edit Staff Profile';
+
+        nameInput.value = profile.name;
+
+        positionInput.value = profile.position;
+
+        refreshDepartmentOptions(profile.departmentId);
+
+        photoInput.value = profile.photo;
+
+        bioInput.value = profile.bio;
+
+        orderInput.value = profile.displayOrder;
+
+        visibleInput.checked = profile.visible;
+
+        editor.hidden = false;
+
+        teamNotice.textContent = '';
+
+        updateStaffPreview();
+
+        editor.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+        nameInput.focus();
+
+      }
+
+      // ========================================
+      // DELETE STAFF PROFILE
+      // ========================================
+
+      function deleteStaffProfile(id) {
+
+        const profile = teamStaffProfiles.find(
+          item => item.id === id
+        );
+
+        if (!profile) return;
+
+        const confirmed = window.confirm(
+          'Are you sure you want to delete the staff profile for "' +
+          profile.name + '"?'
+        );
+
+        if (!confirmed) return;
+
+        teamStaffProfiles = teamStaffProfiles.filter(
+          item => item.id !== id
+        );
+
+        saveTeamStaffProfiles(teamStaffProfiles);
+
+        if (profileId.value === id) {
+
+          form.reset();
+
+          profileId.value = '';
+
+          editor.hidden = true;
+
+          updateStaffPreview();
+
+        }
+
+        renderStaffProfiles();
+
+        teamNotice.textContent =
+          'Staff profile removed. Saving changes...';
+
+      }
+
+      // ========================================
+      // SAVE STAFF PROFILE
+      // ========================================
+
+      form.addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+
+        const position = positionInput.value.trim();
+
+        const departmentId = departmentInput.value;
+
+        const photo = photoInput.value.trim();
+
+        const bio = bioInput.value.trim();
+
+        const displayOrder = Number(orderInput.value);
+
+        if (!name || !position || !departmentId) {
+
+          teamNotice.textContent =
+            'Please complete all required staff profile fields.';
+
+          return;
+
+        }
+
+        const departmentExists = teamDepartments.some(
+          item => item.id === departmentId
+        );
+
+        if (!departmentExists) {
+
+          teamNotice.textContent =
+            'Please select an existing department.';
+
+          return;
+
+        }
+
+        if (
+          !Number.isInteger(displayOrder) ||
+          displayOrder < 1 ||
+          displayOrder > 999
+        ) {
+
+          teamNotice.textContent =
+            'Display order must be between 1 and 999.';
+
+          return;
+
+        }
+
+        if (photo) {
+
+          try {
+
+            const imageUrl = new URL(photo, document.baseURI);
+
+            if (!['http:', 'https:'].includes(imageUrl.protocol)) {
+
+              throw new Error('Invalid image URL');
+
+            }
+
+          } catch (error) {
+
+            teamNotice.textContent =
+              'Please enter a valid photograph URL or image path.';
+
+            return;
+
+          }
+
+        }
+
+        const existingId = profileId.value;
+
+        const profile = {
+
+          id: existingId || 'staff-' + crypto.randomUUID(),
+
+          name: name,
+
+          position: position,
+
+          departmentId: departmentId,
+
+          photo: photo,
+
+          bio: bio,
+
+          displayOrder: displayOrder,
+
+          visible: visibleInput.checked
+
+        };
+
+        if (existingId) {
+
+          teamStaffProfiles = teamStaffProfiles.map(
+            item => item.id === existingId
+              ? profile
+              : item
+          );
+
+        } else {
+
+          teamStaffProfiles.push(profile);
+
+        }
+
+        saveTeamStaffProfiles(teamStaffProfiles);
+
+        renderStaffProfiles();
+
+        form.reset();
+
+        profileId.value = '';
+
+        editor.hidden = true;
+
+        updateStaffPreview();
+
+        teamNotice.textContent = existingId
+          ? 'Staff profile updated. Saving changes...'
+          : 'Staff profile added. Saving changes...';
+
+      });
+
+      // ========================================
+      // REFRESH STAFF TAB
+      // ========================================
+
+      document.querySelector('.team-tab[data-tab="staff"]')
+        .addEventListener('click', function () {
+
+          refreshDepartmentOptions(departmentInput.value);
+
+          updateStaffPreview();
+
+          renderStaffProfiles();
+
+        });
+
+      // ========================================
+      // INITIALISE STAFF PROFILE EDITOR
+      // ========================================
+
+      refreshDepartmentOptions();
+
+      updateStaffPreview();
+
+      renderStaffProfiles();
 
     }
-
-  }
-
-  const existingId = profileId.value;
-
-  const profile = {
-
-    id: existingId || 'staff-' + crypto.randomUUID(),
-
-    name: name,
-
-    position: position,
-
-    departmentId: departmentId,
-
-    photo: photo,
-
-    bio: bio,
-
-    displayOrder: displayOrder,
-
-    visible: visibleInput.checked
-
-  };
-
-  if (existingId) {
-
-    teamStaffProfiles = teamStaffProfiles.map(
-      item => item.id === existingId
-        ? profile
-        : item
-    );
-
-  } else {
-
-    teamStaffProfiles.push(profile);
-
-  }
-
-  saveTeamStaffProfiles(teamStaffProfiles);
-
-  renderStaffProfiles();
-
-  form.reset();
-
-  profileId.value = '';
-
-  editor.hidden = true;
-
-  updateStaffPreview();
-
-    teamNotice.textContent = existingId
-    ? 'Staff profile updated. Saving changes...'
-    : 'Staff profile added. Saving changes...';
-
-});
-
-// ========================================
-// REFRESH STAFF TAB
-// ========================================
-
-document.querySelector('.team-tab[data-tab="staff"]')
-  .addEventListener('click', function () {
-
-    refreshDepartmentOptions(departmentInput.value);
-
-    updateStaffPreview();
-
-    renderStaffProfiles();
-
-  });
-
-
-// ========================================
-// INITIALISE STAFF PROFILE EDITOR
-// ========================================
-
-refreshDepartmentOptions();
-
-updateStaffPreview();
-
-renderStaffProfiles();
-
-
-}
-
-// ========================================
-// RECRUITMENT DATA
-// ========================================
-
-let teamVacancies = [];
-
-let teamRecruitmentEmail = '';
-
-
-// ========================================
-// RECRUITMENT EDITOR
-// ========================================
-
-function initRecruitmentEditor() {
-
-  const addButton = document.getElementById('addVacancy');
-  const editor = document.getElementById('vacancyEditor');
-  const form = document.getElementById('vacancyForm');
-  const editorTitle = document.getElementById('vacancyEditorTitle');
-
-  const vacancyId = document.getElementById('vacancyId');
-  const titleInput = document.getElementById('vacancyTitle');
-  const departmentInput = document.getElementById('vacancyDepartment');
-  const typeInput = document.getElementById('vacancyEmploymentType');
-  const iconInput = document.getElementById('vacancyIcon');
-
-  const descriptionInput = document.getElementById('vacancyDescription');
-  const responsibilitiesInput = document.getElementById('vacancyResponsibilities');
-  const requirementsInput = document.getElementById('vacancyRequirements');
-
-  const hoursInput = document.getElementById('vacancyWorkingHours');
-  const salaryInput = document.getElementById('vacancySalary');
-  const closingDateInput = document.getElementById('vacancyClosingDate');
-
-  const orderInput = document.getElementById('vacancyOrder');
-  const statusInput = document.getElementById('vacancyStatus');
-  const visibleInput = document.getElementById('vacancyVisible');
-
-  const cancelButton = document.getElementById('cancelVacancy');
-  const saveButton = document.getElementById('saveVacancy');
-
-  const vacancyList = document.getElementById('adminVacancyList');
-  const teamNotice = document.getElementById('teamNotice');
-
-  const emailInput = document.getElementById('adminRecruitmentEmail');
-  const saveEmailButton = document.getElementById('saveRecruitmentEmail');
-
-
-  // ========================================
-  // LIVE PREVIEW ELEMENTS
-  // ========================================
-
-  const preview = document.getElementById('vacancyPreview');
-
-  const previewIcon = document.getElementById('previewVacancyIcon');
-  const previewTitle = document.getElementById('previewVacancyTitle');
-  const previewDepartment = document.getElementById('previewVacancyDepartment');
-
-  const previewType = document.getElementById('previewVacancyType');
-  const previewStatus = document.getElementById('previewVacancyStatus');
-
-  const previewDescription = document.getElementById('previewVacancyDescription');
-
-  const previewResponsibilities = document.getElementById('previewVacancyResponsibilities');
-  const previewRequirements = document.getElementById('previewVacancyRequirements');
-
-  const previewHours = document.getElementById('previewVacancyHours');
-  const previewSalary = document.getElementById('previewVacancySalary');
-  const previewClosingDate = document.getElementById('previewVacancyClosingDate');
-
-  const previewApply = document.getElementById('previewVacancyApply');
-
-    addButton.disabled = false;
-    saveButton.disabled = false;
-
-    emailInput.disabled = false;
-    saveEmailButton.disabled = false;
-
-    emailInput.value = teamRecruitmentEmail;
 
     // ========================================
-// SAVE RECRUITMENT EMAIL
-// ========================================
+    // RECRUITMENT EDITOR
+    // ========================================
 
-saveEmailButton.addEventListener('click', function () {
+    function initRecruitmentEditor() {
 
-  const email = emailInput.value.trim();
+      const emailInput =
+        document.getElementById('adminRecruitmentEmail');
 
-  if (!email || !emailInput.checkValidity()) {
+      const saveEmailButton =
+        document.getElementById('saveRecruitmentEmail');
 
-    teamNotice.textContent =
-      'Please enter a valid recruitment email address.';
+      const teamNotice =
+        document.getElementById('teamNotice');
 
-    emailInput.focus();
+      emailInput.disabled = false;
 
-    return;
+      saveEmailButton.disabled = false;
 
-  }
+      emailInput.value = teamRecruitmentEmail;
 
-  teamRecruitmentEmail = email;
+      // ========================================
+      // SAVE RECRUITMENT EMAIL
+      // ========================================
 
-saveTeamRecruitmentSettings({
-  email: teamRecruitmentEmail
-});
+      saveEmailButton.addEventListener('click', function () {
 
-emailInput.value = teamRecruitmentEmail;
+        const email = emailInput.value.trim();
 
-teamNotice.textContent =
-  'Recruitment email updated. Saving changes...';
+        if (!email || !emailInput.checkValidity()) {
 
-});
+          teamNotice.textContent =
+            'Please enter a valid recruitment email address.';
 
+          emailInput.focus();
 
-  // ========================================
-  // DYNAMIC DEPARTMENT DROPDOWN
-  // ========================================
+          return;
 
-  function refreshDepartmentOptions(selectedId = '') {
+        }
 
-    departmentInput.replaceChildren();
+        teamRecruitmentEmail = email;
 
-    const placeholder = document.createElement('option');
+        saveTeamRecruitmentSettings({
+          email: teamRecruitmentEmail
+        });
 
-    placeholder.value = '';
-    placeholder.textContent = 'Select a department';
+        emailInput.value = teamRecruitmentEmail;
 
-    departmentInput.appendChild(placeholder);
+        teamNotice.textContent =
+          'Recruitment email updated. Saving changes...';
 
-    const sortedDepartments = [...teamDepartments].sort(
-      (a, b) => a.displayOrder - b.displayOrder
-    );
-
-    sortedDepartments.forEach(function (department) {
-
-      const option = document.createElement('option');
-
-      option.value = department.id;
-
-      option.textContent = department.name +
-        (department.visible ? '' : ' (Hidden)');
-
-      departmentInput.appendChild(option);
-
-    });
-
-    departmentInput.value = selectedId;
-
-  }
-
-
-  // ========================================
-  // CONVERT TEXT INTO BULLET POINTS
-  // ========================================
-
-  function getVacancyLines(value) {
-
-    return value
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(Boolean);
-
-  }
-
-
-  function renderVacancyBullets(container, value, placeholder) {
-
-    container.replaceChildren();
-
-    const lines = getVacancyLines(value);
-
-    if (lines.length === 0) {
-
-      const item = document.createElement('li');
-
-      item.textContent = placeholder;
-
-      container.appendChild(item);
-
-      return;
+      });
 
     }
-
-    lines.forEach(function (line) {
-
-      const item = document.createElement('li');
-
-      item.textContent = line;
-
-      container.appendChild(item);
-
-    });
-
-  }
-
-
-  // ========================================
-  // FORMAT APPLICATION CLOSING DATE
-  // ========================================
-
-  function formatVacancyDate(value) {
-
-    if (!value) return '';
-
-    const date = new Date(value + 'T00:00:00');
-
-    if (Number.isNaN(date.getTime())) return '';
-
-    return date.toLocaleDateString('en-SG', {
-
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-
-    });
-
-  }
-
-
-  // ========================================
-  // CHECK APPLICATION DEADLINE
-  // ========================================
-
-  function isVacancyExpired(closingDate) {
-
-    if (!closingDate) return false;
-
-    const today = new Intl.DateTimeFormat('en-CA', {
-
-      timeZone: 'Asia/Singapore',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-
-    }).formatToParts(new Date());
-
-    const year = today.find(part => part.type === 'year').value;
-    const month = today.find(part => part.type === 'month').value;
-    const day = today.find(part => part.type === 'day').value;
-
-    const todayDate = `${year}-${month}-${day}`;
-
-    return closingDate < todayDate;
-
-  }
-
-
-  // ========================================
-  // OPTIONAL PREVIEW INFORMATION
-  // ========================================
-
-  function updateOptionalDetail(element, label, value) {
-
-    const content = value.trim();
-
-    element.hidden = !content;
-
-    element.textContent = content
-      ? label + ': ' + content
-      : '';
-
-  }
-
-
-  // ========================================
-  // UPDATE VACANCY LIVE PREVIEW
-  // ========================================
-
-  function updateVacancyPreview() {
-
-    const department = teamDepartments.find(
-      item => item.id === departmentInput.value
-    );
-
-    previewIcon.textContent =
-      iconInput.value.trim() || '💼';
-
-    previewTitle.textContent =
-      titleInput.value.trim() || 'Job Title';
-
-    previewDepartment.textContent =
-      department ? department.name : 'Department';
-
-    previewType.textContent =
-      typeInput.value || 'Employment Type';
-
-    previewDescription.textContent =
-      descriptionInput.value.trim() ||
-      'Your job description will appear here.';
-
-
-    // Responsibilities
-
-    renderVacancyBullets(
-
-      previewResponsibilities,
-
-      responsibilitiesInput.value,
-
-      'Responsibilities will appear here.'
-
-    );
-
-
-    // Requirements
-
-    renderVacancyBullets(
-
-      previewRequirements,
-
-      requirementsInput.value,
-
-      'Requirements will appear here.'
-
-    );
-
-
-    // Optional Information
-
-    updateOptionalDetail(
-
-      previewHours,
-
-      'Working Hours',
-
-      hoursInput.value
-
-    );
-
-    updateOptionalDetail(
-
-      previewSalary,
-
-      'Salary / Allowance',
-
-      salaryInput.value
-
-    );
-
-    updateOptionalDetail(
-
-      previewClosingDate,
-
-      'Closing Date',
-
-      formatVacancyDate(closingDateInput.value)
-
-    );
-
-
-    // Recruitment Status
-
-    const expired = isVacancyExpired(
-      closingDateInput.value
-    );
-
-    const isOpen =
-      statusInput.value === 'open' && !expired;
-
-    previewStatus.className = isOpen
-      ? 'team-record-status is-open'
-      : 'team-record-status is-closed';
-
-    previewStatus.textContent = isOpen
-      ? 'Open'
-      : expired
-        ? 'Expired'
-        : 'Closed';
-
-
-    // Apply via Email Preview
-
-    previewApply.textContent = isOpen
-      ? 'Apply via Email'
-      : 'Applications Closed';
-
-    previewApply.classList.toggle(
-      'is-closed',
-      !isOpen
-    );
-
-
-    // Public Visibility
-
-    preview.style.opacity =
-      visibleInput.checked ? '1' : '0.5';
-
-  }
-
-
-  // ========================================
-  // OPEN ADD VACANCY FORM
-  // ========================================
-
-  addButton.addEventListener('click', function () {
-
-    if (teamDepartments.length === 0) {
-
-      teamNotice.textContent =
-        'Please create a department before adding job vacancies.';
-
-      return;
-
-    }
-
-    form.reset();
-
-    vacancyId.value = '';
-
-    editorTitle.textContent = 'Add Job Vacancy';
-
-    refreshDepartmentOptions();
-
-    iconInput.value = '💼';
-
-    orderInput.value = '1';
-
-    statusInput.value = 'open';
-
-    visibleInput.checked = true;
-
-    editor.hidden = false;
-
-    teamNotice.textContent = '';
-
-    updateVacancyPreview();
-
-    editor.scrollIntoView({
-
-      behavior: 'smooth',
-
-      block: 'nearest'
-
-    });
-
-    titleInput.focus();
-
-  });
-
-
-  // ========================================
-  // CANCEL VACANCY EDITING
-  // ========================================
-
-  cancelButton.addEventListener('click', function () {
-
-    form.reset();
-
-    vacancyId.value = '';
-
-    editor.hidden = true;
-
-    updateVacancyPreview();
-
-    addButton.focus();
-
-  });
-
-
-  // ========================================
-  // LIVE PREVIEW EVENT LISTENERS
-  // ========================================
-
-  form.addEventListener('input', updateVacancyPreview);
-
-  form.addEventListener('change', updateVacancyPreview);
-
-
-  // ========================================
-  // REFRESH RECRUITMENT TAB
-  // ========================================
-
-  document.querySelector('.team-tab[data-tab="recruitment"]')
-   .addEventListener('click', function () {
-
-    refreshDepartmentOptions(departmentInput.value);
-
-    updateVacancyPreview();
-
-    renderVacancies();
-
-  });
-
-
-
- // ========================================
-// RENDER VACANCY LIST
-// ========================================
-
-function renderVacancies() {
-
-  vacancyList.replaceChildren();
-
-  const sortedVacancies = [...teamVacancies].sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
-
-  if (sortedVacancies.length === 0) {
-
-    const empty = document.createElement('p');
-
-    empty.className = 'team-empty';
-    empty.textContent = 'No job vacancies have been added.';
-
-    vacancyList.appendChild(empty);
-
-    return;
-
-  }
-
-  sortedVacancies.forEach(function (vacancy) {
-
-    const department = teamDepartments.find(
-      item => item.id === vacancy.departmentId
-    );
-
-    const card = document.createElement('article');
-
-    card.className = 'team-record-card team-vacancy-record';
-
-    if (department) {
-
-      card.style.setProperty(
-        '--department-accent',
-        department.color
-      );
-
-    }
-
-
-    // Vacancy Icon
-
-    const icon = document.createElement('div');
-
-    icon.className = 'team-record-icon';
-    icon.textContent = vacancy.icon;
-
-
-    // Vacancy Information
-
-    const info = document.createElement('div');
-
-    info.className = 'team-record-info';
-
-    const title = document.createElement('h3');
-
-    title.textContent = vacancy.title;
-
-    const description = document.createElement('p');
-
-    description.textContent = vacancy.description;
-
-
-    // Vacancy Metadata
-
-    const metadata = document.createElement('div');
-
-    metadata.className = 'team-record-meta';
-
-    const departmentLabel = document.createElement('span');
-
-    departmentLabel.className = 'team-record-department';
-
-    departmentLabel.textContent = department
-      ? department.name
-      : 'Unassigned Department';
-
-
-    const employment = document.createElement('span');
-
-    employment.className = 'team-record-employment';
-
-    employment.textContent = vacancy.employmentType;
-
-
-    const order = document.createElement('span');
-
-    order.className = 'team-record-order';
-
-    order.textContent = 'Order: ' + vacancy.displayOrder;
-
-
-    // Recruitment Status
-
-    const expired = isVacancyExpired(
-      vacancy.closingDate
-    );
-
-    const isOpen =
-      vacancy.status === 'open' && !expired;
-
-    const status = document.createElement('span');
-
-    status.className = isOpen
-      ? 'team-record-status is-open'
-      : 'team-record-status is-closed';
-
-    status.textContent = isOpen
-      ? 'Open'
-      : expired
-        ? 'Expired'
-        : 'Closed';
-
-
-    // Public Visibility
-
-    const visibility = document.createElement('span');
-
-    visibility.className = vacancy.visible
-      ? 'team-record-status is-visible'
-      : 'team-record-status is-hidden';
-
-    visibility.textContent = vacancy.visible
-      ? 'Visible'
-      : 'Hidden';
-
-
-    metadata.append(
-      departmentLabel,
-      employment,
-      order,
-      status,
-      visibility
-    );
-
-
-    // Application Closing Date
-
-    if (vacancy.closingDate) {
-
-      const deadline = document.createElement('span');
-
-      deadline.className = 'team-record-deadline';
-
-      deadline.textContent =
-        'Closes: ' + formatVacancyDate(vacancy.closingDate);
-
-      metadata.appendChild(deadline);
-
-    }
-
-
-    // Additional Job Information
-
-    const details = document.createElement('div');
-
-    details.className = 'team-record-job-details';
-
-    if (vacancy.workingHours) {
-
-      const hours = document.createElement('p');
-
-      hours.textContent =
-        'Working Hours: ' + vacancy.workingHours;
-
-      details.appendChild(hours);
-
-    }
-
-    if (vacancy.salary) {
-
-      const salary = document.createElement('p');
-
-      salary.textContent =
-        'Salary / Allowance: ' + vacancy.salary;
-
-      details.appendChild(salary);
-
-    }
-
-
-    info.append(
-      title,
-      description,
-      metadata
-    );
-
-    if (details.childElementCount > 0) {
-
-      info.appendChild(details);
-
-    }
-
-
-    // Action Buttons
-
-    const actions = document.createElement('div');
-
-    actions.className = 'team-record-actions';
-
-    const editButton = document.createElement('button');
-
-    editButton.type = 'button';
-    editButton.className = 'team-secondary-btn';
-    editButton.textContent = 'Edit';
-
-    editButton.addEventListener('click', function () {
-
-      editVacancy(vacancy.id);
-
-    });
-
-
-    const deleteButton = document.createElement('button');
-
-    deleteButton.type = 'button';
-    deleteButton.className = 'team-delete-btn';
-    deleteButton.textContent = 'Delete';
-
-    deleteButton.addEventListener('click', function () {
-
-      deleteVacancy(vacancy.id);
-
-    });
-
-
-    actions.append(editButton, deleteButton);
-
-    card.append(icon, info, actions);
-
-    vacancyList.appendChild(card);
-
-  });
-
-}
-
-
-// ========================================
-// EDIT VACANCY
-// ========================================
-
-function editVacancy(id) {
-
-  const vacancy = teamVacancies.find(
-    item => item.id === id
-  );
-
-  if (!vacancy) return;
-
-  form.reset();
-
-  vacancyId.value = vacancy.id;
-
-  editorTitle.textContent = 'Edit Job Vacancy';
-
-  titleInput.value = vacancy.title;
-
-  refreshDepartmentOptions(vacancy.departmentId);
-
-  typeInput.value = vacancy.employmentType;
-
-  iconInput.value = vacancy.icon;
-
-  descriptionInput.value = vacancy.description;
-
-  responsibilitiesInput.value =
-    vacancy.responsibilities.join('\n');
-
-  requirementsInput.value =
-    vacancy.requirements.join('\n');
-
-  hoursInput.value = vacancy.workingHours;
-
-  salaryInput.value = vacancy.salary;
-
-  closingDateInput.value = vacancy.closingDate;
-
-  orderInput.value = vacancy.displayOrder;
-
-  statusInput.value = vacancy.status;
-
-  visibleInput.checked = vacancy.visible;
-
-  editor.hidden = false;
-
-  teamNotice.textContent = '';
-
-  updateVacancyPreview();
-
-  editor.scrollIntoView({
-
-    behavior: 'smooth',
-
-    block: 'nearest'
-
-  });
-
-  titleInput.focus();
-
-}
-
-
-// ========================================
-// DELETE VACANCY
-// ========================================
-
-function deleteVacancy(id) {
-
-  const vacancy = teamVacancies.find(
-    item => item.id === id
-  );
-
-  if (!vacancy) return;
-
-  const confirmed = window.confirm(
-
-    'Are you sure you want to delete the job vacancy "' +
-    vacancy.title + '"?'
-
-  );
-
-  if (!confirmed) return;
-teamVacancies = teamVacancies.filter(
-  item => item.id !== id
-);
-
-saveTeamVacancies(teamVacancies);
-
-  if (vacancyId.value === id) {
-
-    form.reset();
-
-    vacancyId.value = '';
-
-    editor.hidden = true;
-
-    updateVacancyPreview();
-
-  }
-
-  renderVacancies();
-
-  teamNotice.textContent =
-  'Job vacancy removed. Saving changes...';
-
-}
-
-
-// ========================================
-// SAVE VACANCY
-// ========================================
-
-form.addEventListener('submit', function (event) {
-
-  event.preventDefault();
-
-  const title = titleInput.value.trim();
-
-  const departmentId = departmentInput.value;
-
-  const employmentType = typeInput.value;
-
-  const icon = iconInput.value.trim();
-
-  const description = descriptionInput.value.trim();
-
-  const responsibilities = getVacancyLines(
-    responsibilitiesInput.value
-  );
-
-  const requirements = getVacancyLines(
-    requirementsInput.value
-  );
-
-  const workingHours = hoursInput.value.trim();
-
-  const salary = salaryInput.value.trim();
-
-  const closingDate = closingDateInput.value;
-
-  const displayOrder = Number(orderInput.value);
-
-  const status = statusInput.value;
-
-
-  // Required Field Validation
-
-  if (
-
-    !title ||
-    !departmentId ||
-    !employmentType ||
-    !icon ||
-    !description ||
-    responsibilities.length === 0 ||
-    requirements.length === 0
-
-  ) {
-
-    teamNotice.textContent =
-      'Please complete all required vacancy fields.';
-
-    return;
-
-  }
-
-
-  // Department Validation
-
-  const departmentExists = teamDepartments.some(
-    item => item.id === departmentId
-  );
-
-  if (!departmentExists) {
-
-    teamNotice.textContent =
-      'Please select an existing department.';
-
-    return;
-
-  }
-
-
-  // Display Order Validation
-
-  if (
-
-    !Number.isInteger(displayOrder) ||
-    displayOrder < 1 ||
-    displayOrder > 999
-
-  ) {
-
-    teamNotice.textContent =
-      'Display order must be between 1 and 999.';
-
-    return;
-
-  }
-
-
-  // Employment Type Validation
-
-  const validEmploymentTypes = [
-
-    'Full-Time',
-    'Part-Time',
-    'Internship',
-    'Contract',
-    'Volunteer'
-
-  ];
-
-  if (!validEmploymentTypes.includes(employmentType)) {
-
-    teamNotice.textContent =
-      'Please select a valid employment type.';
-
-    return;
-
-  }
-
-
-  // Recruitment Status Validation
-
-  if (!['open', 'closed'].includes(status)) {
-
-    teamNotice.textContent =
-      'Please select a valid recruitment status.';
-
-    return;
-
-  }
-
-
-  // Application Deadline Validation
-
-  if (status === 'open' && isVacancyExpired(closingDate)) {
-
-    teamNotice.textContent =
-      'An open vacancy cannot have an expired closing date.';
-
-    return;
-
-  }
-
-
-  // Create Vacancy Record
-
-  const existingId = vacancyId.value;
-
-  const vacancy = {
-
-    id: existingId || 'vacancy-' + crypto.randomUUID(),
-
-    title: title,
-
-    departmentId: departmentId,
-
-    employmentType: employmentType,
-
-    icon: icon,
-
-    description: description,
-
-    responsibilities: responsibilities,
-
-    requirements: requirements,
-
-    workingHours: workingHours,
-
-    salary: salary,
-
-    closingDate: closingDate,
-
-    displayOrder: displayOrder,
-
-    status: status,
-
-    visible: visibleInput.checked
-
-  };
-
-
-  // Update or Add Vacancy
-
-  if (existingId) {
-
-    teamVacancies = teamVacancies.map(
-      item => item.id === existingId
-        ? vacancy
-        : item
-    );
-
-  } else {
-
-    teamVacancies.push(vacancy);
-
-  }
- 
-  saveTeamVacancies(teamVacancies);
-
-  renderVacancies();
-
-  form.reset();
-
-  vacancyId.value = '';
-
-  editor.hidden = true;
-
-  updateVacancyPreview();
-
-  teamNotice.textContent = existingId
-  ? 'Job vacancy updated. Saving changes...'
-  : 'Job vacancy added. Saving changes...';
-
-});
-
-
-// ========================================
-// INITIALISE RECRUITMENT EDITOR
-// ========================================
-
-refreshDepartmentOptions();
-
-updateVacancyPreview();
-
-renderVacancies();
-
-}
 
   </script>
 

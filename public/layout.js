@@ -67,8 +67,7 @@ const PAGES = [
   ['admin-faq.html', 'FAQ and feedback', 'faq feedback questions supporters subscribers', ['admin']],
   ['admin-events.html', 'Manage Events', 'events offers', ['admin']],
   ['admin-aboutus.html', 'Edit About Us', 'about us story mission paragraphs images gallery social media', ['admin']],
-  ['admin-team.html', 'Manage Join Our Team', 'team departments staff profiles recruitment vacancies careers jobs email', ['admin']]
-
+  ['admin-team.html', 'Manage Join Our Team', 'team departments staff profiles recruitment contact email careers', ['admin']]
 ];
 
 function roleOf(user) { return user ? user.role : 'visitor'; }
@@ -183,7 +182,7 @@ function setupMenuToggle(mode) {
   button.addEventListener('click', function () { if (!permanent()) setOpen(!nav.classList.contains('open')); });
   overlay.addEventListener('click', function () { setOpen(false); });
   nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A' && !permanent()) setOpen(false);     // close after choosing a page
+    if (e.target.closest('a') && !permanent()) setOpen(false);     // close after choosing a page
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !permanent()) setOpen(false);

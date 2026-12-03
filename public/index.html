@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="home-design.css">
 </head>
+
 <body>
   <header id="site-header" class="site-header"></header>
 
@@ -15,75 +17,111 @@
     <nav id="side-nav" class="side-nav"></nav>
 
     <main class="home-page">
+
       <section class="home-hero" aria-label="Welcome to Purrsona Meow">
+
         <div class="hero-copy">
           <h1>PURRSONA MEOW</h1>
           <p>Sipping Happiness, Purrfectly Brewed.</p>
         </div>
+
         <div class="hero-stage">
-          <img class="hero-cat" src="images/hero-cat.png" alt="A tabby cat peeking up over the search bar">
-          <form class="hero-search" id="heroSearchForm" role="search" autocomplete="off">
-            <input type="search" id="heroSearch" placeholder="Search screens..." aria-label="Search screens">
+
+          <img class="hero-cat"
+               src="images/hero-cat.png"
+               alt="A tabby cat peeking up over the search bar">
+
+          <form class="hero-search"
+                id="heroSearchForm"
+                role="search"
+                autocomplete="off">
+
+            <input type="search"
+                   id="heroSearch"
+                   placeholder="Search screens..."
+                   aria-label="Search screens">
+
             <button type="submit">Search</button>
+
           </form>
+
           <div class="hero-results" id="heroResults"></div>
+
         </div>
+
       </section>
 
       <div class="home-paper">
+
         <section class="home-intro" aria-labelledby="home-welcome">
+
           <div class="section-eyebrow">
             ✦ &nbsp; WELCOME TO PURRSONA MEOW &nbsp; ✦
           </div>
+
           <h2 id="home-welcome">
             Enjoy the meow-ment with our cats~
           </h2>
+
           <p>
             Reserve a private cat-interaction room or join a special
             cat session. Choose your own start time and hours.
           </p>
+
           <p>
             <a class="hero-book" href="booking.html">
               Book your purrfect visit <span aria-hidden="true">↗</span>
             </a>
           </p>
+
           <div class="home-status">
             <div class="status-banner" id="cafeStatus"></div>
             <p class="hint-line" id="holidayNote"></p>
           </div>
+
         </section>
 
         <section class="home-sessions" aria-labelledby="sessions-title">
+
           <h2 id="sessions-title" class="handwritten-title">
             Come spend time with us
           </h2>
+
           <div class="cards" id="sessionCards"></div>
+
           <a class="cta" href="booking.html">
             Book a session now ↗
           </a>
+
         </section>
 
         <section class="home-today" aria-labelledby="today-title">
+
           <div class="today-heading">
             <h2 id="today-title">Today's Active Cats</h2>
             <span>✿</span>
           </div>
+
           <div class="home-availability">
+
             <div class="availability-group">
               <h3>Our cats right now</h3>
               <div class="who-grid" id="catStatus"></div>
             </div>
+
             <div class="availability-group">
               <h3>Our cat handlers right now</h3>
               <div class="who-grid" id="staffStatus"></div>
             </div>
+
           </div>
+
           <p class="hint">
             Cats and handlers rest for a while after every session.
             This board updates by itself.
           </p>
-        </section>
 
+        </section>
 
         <!-- Our Team and Departments -->
         <section id="meet-our-team"
@@ -104,7 +142,6 @@
                id="teamDepartmentsGrid"></div>
 
         </section>
-
 
         <!-- Join Our Team -->
         <section id="join-our-team"
@@ -133,42 +170,6 @@
               creating a welcoming environment for our guests
               and feline friends.
             </p>
-
-
-            <!-- Available Job Positions -->
-            <div class="recruitment-vacancies">
-
-              <h3 class="vacancies-heading">
-                Available Positions
-              </h3>
-
-              <p class="vacancies-intro">
-                Explore opportunities to become part of our team.
-              </p>
-
-              <div class="vacancies-list" id="recruitmentVacancies">
-
-                <div class="vacancies-empty">
-
-                  <span class="vacancy-icon"
-                        aria-hidden="true"
-                        style="margin: 0 auto;">
-                    ♡
-                  </span>
-
-                  <h4>No Vacancies Currently Listed</h4>
-
-                  <p>
-                    Please check back for future career opportunities
-                    at Purrsona Meow.
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
 
             <div class="recruitment-contact">
 
@@ -211,7 +212,9 @@
         </section>
 
       </div>
+
     </main>
+
   </div>
 
   <footer id="site-footer" class="site-footer"></footer>
@@ -228,846 +231,573 @@
 
     onDataReady(async function () {
 
-    const who = currentUser();
+      const who = currentUser();
 
-    if (who && (who.role === 'handler' || who.role === 'admin')) {
-      window.location.replace(homePageFor(who.role));
-      return;
-    }
-
-    renderLayout('index.html');
-
-
-    // ========================================
-    // TEAM AND RECRUITMENT DISPLAY
-    // ========================================
-
-    function teamElement(tag, className, text) {
-
-      const element = document.createElement(tag);
-
-      if (className) {
-        element.className = className;
+      if (who && (who.role === 'handler' || who.role === 'admin')) {
+        window.location.replace(homePageFor(who.role));
+        return;
       }
 
-      if (text !== undefined) {
-        element.textContent = text;
-      }
+      renderLayout('index.html');
 
-      return element;
+      // ========================================
+      // TEAM AND RECRUITMENT DISPLAY
+      // ========================================
 
-    }
+      function teamElement(tag, className, text) {
 
+        const element = document.createElement(tag);
 
-    const teamDepartments = loadTeamDepartments()
-      .filter(d => d.visible === true)
-      .sort((a, b) => a.displayOrder - b.displayOrder);
+        if (className) {
+          element.className = className;
+        }
 
-    const teamProfiles = loadTeamStaffProfiles()
-      .filter(p => p.visible === true)
-      .sort((a, b) => a.displayOrder - b.displayOrder);
+        if (text !== undefined) {
+          element.textContent = text;
+        }
 
-    const teamEmail = loadTeamRecruitmentSettings().email;
-
-
-    function applicationLink(title) {
-
-      return 'mailto:' +
-        encodeURIComponent(teamEmail).replace(/%40/g, '@') +
-        '?subject=' +
-        encodeURIComponent(
-          title ? 'Job Application - ' + title : 'Job Application'
-        );
-
-    }
-
-
-    // ========================================
-    // DYNAMIC DEPARTMENTS AND STAFF PROFILES
-    // ========================================
-
-    function renderTeamDepartments() {
-
-      const grid =
-        document.getElementById('teamDepartmentsGrid');
-
-      grid.replaceChildren();
-
-      if (!teamDepartments.length) {
-
-        grid.append(
-          teamElement(
-            'p',
-            'staff-empty',
-            'Department information coming soon.'
-          )
-        );
+        return element;
 
       }
 
-      teamDepartments.forEach(department => {
+      const teamDepartments = loadTeamDepartments()
+        .filter(d => d.visible === true)
+        .sort((a, b) => a.displayOrder - b.displayOrder);
 
-        const card = teamElement(
-          'details',
-          'department-card'
-        );
+      const teamProfiles = loadTeamStaffProfiles()
+        .filter(p => p.visible === true)
+        .sort((a, b) => a.displayOrder - b.displayOrder);
 
-        card.setAttribute('name', 'team-department');
+      const teamEmail = loadTeamRecruitmentSettings().email;
 
-        card.style.borderTop =
-          '4px solid ' + department.color;
+      function applicationLink() {
 
-        const summary = teamElement(
-          'summary',
-          'department-summary'
-        );
+        return 'mailto:' +
+          encodeURIComponent(teamEmail).replace(/%40/g, '@') +
+          '?subject=' +
+          encodeURIComponent('Job Application');
 
-        const icon = teamElement(
-          'span',
-          'department-icon',
-          department.icon
-        );
+      }
 
-        icon.setAttribute('aria-hidden', 'true');
+      // ========================================
+      // DYNAMIC DEPARTMENTS AND STAFF PROFILES
+      // ========================================
 
-        const arrow = teamElement(
-          'span',
-          'department-arrow',
-          '⌄'
-        );
+      function renderTeamDepartments() {
 
-        arrow.setAttribute('aria-hidden', 'true');
+        const grid =
+          document.getElementById('teamDepartmentsGrid');
 
-        summary.append(
+        grid.replaceChildren();
 
-          icon,
+        if (!teamDepartments.length) {
 
-          teamElement(
-            'h3',
-            '',
-            department.name
-          ),
-
-          teamElement(
-            'span',
-            'department-toggle',
-            'View department'
-          ),
-
-          arrow
-
-        );
-
-        const content = teamElement(
-          'div',
-          'department-content'
-        );
-
-        content.append(
-          teamElement(
-            'p',
-            '',
-            department.description
-          )
-        );
-
-        const members = teamElement(
-          'div',
-          'department-members'
-        );
-
-        const list = teamElement(
-          'div',
-          'staff-profile-list'
-        );
-
-        const profiles = teamProfiles.filter(
-          p => p.departmentId === department.id
-        );
-
-        if (!profiles.length) {
-
-          list.append(
+          grid.append(
             teamElement(
               'p',
               'staff-empty',
-              'Staff profiles coming soon.'
+              'Department information coming soon.'
             )
           );
 
         }
 
+        teamDepartments.forEach(department => {
 
-        // Staff profiles
-
-        profiles.forEach(profile => {
-
-          const staff = teamElement(
-            'article',
-            'staff-profile-card'
+          const card = teamElement(
+            'details',
+            'department-card'
           );
 
-          const initials = profile.name
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(word => word.charAt(0).toUpperCase())
-            .join('');
+          card.setAttribute('name', 'team-department');
 
-          const placeholder = teamElement(
-            'div',
-            'staff-profile-placeholder',
-            initials
+          card.style.borderTop =
+            '4px solid ' + department.color;
+
+          const summary = teamElement(
+            'summary',
+            'department-summary'
           );
 
-          staff.append(placeholder);
-
-          if (profile.photo) {
-
-            try {
-
-              const url = new URL(
-                profile.photo,
-                document.baseURI
-              );
-
-              if (['http:', 'https:'].includes(url.protocol)) {
-
-                const photo = teamElement(
-                  'img',
-                  'staff-profile-photo'
-                );
-
-                photo.alt = profile.name;
-
-                photo.addEventListener(
-                  'load',
-                  () => placeholder.replaceWith(photo)
-                );
-
-                photo.src = url.href;
-
-              }
-
-            } catch (error) {
-
-              // Keep initials if the photo URL is invalid.
-
-            }
-
-          }
-
-          const info = teamElement(
-            'div',
-            'staff-profile-info'
+          const icon = teamElement(
+            'span',
+            'department-icon',
+            department.icon
           );
 
-          info.append(
+          icon.setAttribute('aria-hidden', 'true');
+
+          const arrow = teamElement(
+            'span',
+            'department-arrow',
+            '⌄'
+          );
+
+          arrow.setAttribute('aria-hidden', 'true');
+
+          summary.append(
+
+            icon,
 
             teamElement(
-              'h5',
+              'h3',
               '',
-              profile.name
+              department.name
             ),
 
             teamElement(
-              'p',
-              'staff-position',
-              profile.position
-            )
+              'span',
+              'department-toggle',
+              'View department'
+            ),
+
+            arrow
 
           );
 
-          if (profile.bio) {
+          const content = teamElement(
+            'div',
+            'department-content'
+          );
 
-            info.append(
+          content.append(
+            teamElement(
+              'p',
+              '',
+              department.description
+            )
+          );
+
+          const members = teamElement(
+            'div',
+            'department-members'
+          );
+
+          const list = teamElement(
+            'div',
+            'staff-profile-list'
+          );
+
+          const profiles = teamProfiles.filter(
+            p => p.departmentId === department.id
+          );
+
+          if (!profiles.length) {
+
+            list.append(
               teamElement(
                 'p',
-                'staff-bio',
-                profile.bio
+                'staff-empty',
+                'Staff profiles coming soon.'
               )
             );
 
           }
 
-          staff.append(info);
+          // Staff profiles
 
-          list.append(staff);
+          profiles.forEach(profile => {
 
-        });
-
-        members.append(
-
-          teamElement(
-            'h4',
-            '',
-            'Meet the Members'
-          ),
-
-          list
-
-        );
-
-        content.append(members);
-
-        card.append(summary, content);
-
-        grid.append(card);
-
-      });
-
-    }
-
-
-    // ========================================
-    // DYNAMIC JOB VACANCIES
-    // ========================================
-
-    function renderTeamVacancies() {
-
-      const list =
-        document.getElementById('recruitmentVacancies');
-
-      const parts = new Intl.DateTimeFormat('en-CA', {
-
-        timeZone: 'Asia/Singapore',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-
-      }).formatToParts(new Date());
-
-      const part = type =>
-        parts.find(p => p.type === type).value;
-
-      const today =
-        `${part('year')}-${part('month')}-${part('day')}`;
-
-      const vacancies = loadTeamVacancies()
-
-        .filter(v =>
-          v.visible === true &&
-          v.status === 'open' &&
-          (!v.closingDate || v.closingDate >= today) &&
-          teamDepartments.some(d => d.id === v.departmentId)
-        )
-
-        .sort((a, b) => a.displayOrder - b.displayOrder);
-
-
-      // Keep the existing empty state if there are no vacancies.
-
-      if (!vacancies.length) return;
-
-      list.replaceChildren();
-
-
-      // Generate vacancy cards.
-
-      vacancies.forEach(vacancy => {
-
-        const department = teamDepartments.find(
-          d => d.id === vacancy.departmentId
-        );
-
-        const card = teamElement(
-          'article',
-          'vacancy-card'
-        );
-
-        const header = teamElement(
-          'div',
-          'vacancy-header'
-        );
-
-        const icon = teamElement(
-          'span',
-          'vacancy-icon',
-          vacancy.icon
-        );
-
-        icon.setAttribute('aria-hidden', 'true');
-
-        const title = teamElement(
-          'div',
-          'vacancy-title'
-        );
-
-        title.append(
-
-          teamElement(
-            'h4',
-            '',
-            vacancy.title
-          ),
-
-          teamElement(
-            'span',
-            'vacancy-department',
-            department.name
-          )
-
-        );
-
-        header.append(icon, title);
-
-        const tags = teamElement(
-          'div',
-          'vacancy-tags'
-        );
-
-        tags.append(
-
-          teamElement(
-            'span',
-            'vacancy-type',
-            vacancy.employmentType
-          ),
-
-          teamElement(
-            'span',
-            'vacancy-status',
-            'Open for Applications'
-          )
-
-        );
-
-        const description = teamElement(
-          'div',
-          'vacancy-description'
-        );
-
-        description.append(
-          teamElement(
-            'p',
-            '',
-            vacancy.description
-          )
-        );
-
-
-        // Expandable job details.
-
-        const details = teamElement(
-          'details',
-          'vacancy-details'
-        );
-
-        const content = teamElement(
-          'div',
-          'vacancy-details-content'
-        );
-
-
-        // Responsibilities and requirements.
-
-        function addBullets(label, values) {
-
-          if (!Array.isArray(values) || !values.length) return;
-
-          const bullets = teamElement('ul');
-
-          values.forEach(value => {
-
-            bullets.append(
-              teamElement('li', '', value)
+            const staff = teamElement(
+              'article',
+              'staff-profile-card'
             );
+
+            const initials = profile.name
+              .trim()
+              .split(/\s+/)
+              .slice(0, 2)
+              .map(word => word.charAt(0).toUpperCase())
+              .join('');
+
+            const placeholder = teamElement(
+              'div',
+              'staff-profile-placeholder',
+              initials
+            );
+
+            staff.append(placeholder);
+
+            if (profile.photo) {
+
+              try {
+
+                const url = new URL(
+                  profile.photo,
+                  document.baseURI
+                );
+
+                if (['http:', 'https:'].includes(url.protocol)) {
+
+                  const photo = teamElement(
+                    'img',
+                    'staff-profile-photo'
+                  );
+
+                  photo.alt = profile.name;
+
+                  photo.addEventListener(
+                    'load',
+                    () => placeholder.replaceWith(photo)
+                  );
+
+                  photo.src = url.href;
+
+                }
+
+              } catch (error) {
+
+                // Keep initials if the photo URL is invalid.
+
+              }
+
+            }
+
+            const info = teamElement(
+              'div',
+              'staff-profile-info'
+            );
+
+            info.append(
+
+              teamElement(
+                'h5',
+                '',
+                profile.name
+              ),
+
+              teamElement(
+                'p',
+                'staff-position',
+                profile.position
+              )
+
+            );
+
+            if (profile.bio) {
+
+              info.append(
+                teamElement(
+                  'p',
+                  'staff-bio',
+                  profile.bio
+                )
+              );
+
+            }
+
+            staff.append(info);
+
+            list.append(staff);
 
           });
 
-          content.append(
+          members.append(
 
             teamElement(
-              'h5',
+              'h4',
               '',
-              label
+              'Meet the Members'
             ),
 
-            bullets
+            list
 
           );
 
-        }
+          content.append(members);
 
-        addBullets(
-          'Key Responsibilities',
-          vacancy.responsibilities
-        );
+          card.append(summary, content);
 
-        addBullets(
-          'Job Requirements',
-          vacancy.requirements
-        );
+          grid.append(card);
 
-
-        // Optional job information.
-
-        if (vacancy.workingHours) {
-
-          content.append(
-            teamElement(
-              'p',
-              '',
-              'Working hours: ' + vacancy.workingHours
-            )
-          );
-
-        }
-
-        if (vacancy.salary) {
-
-          content.append(
-            teamElement(
-              'p',
-              '',
-              'Salary / allowance: ' + vacancy.salary
-            )
-          );
-
-        }
-
-        if (vacancy.closingDate) {
-
-          content.append(
-            teamElement(
-              'p',
-              '',
-              'Application closing date: ' + vacancy.closingDate
-            )
-          );
-
-        }
-
-
-        // Apply for a specific vacancy.
-
-        const apply = teamElement(
-          'a',
-          'recruitment-apply',
-          'Apply via Email ↗'
-        );
-
-        apply.href = applicationLink(vacancy.title);
-
-        content.append(apply);
-
-        details.append(
-
-          teamElement(
-            'summary',
-            '',
-            'View job details'
-          ),
-
-          content
-
-        );
-
-        card.append(
-          header,
-          tags,
-          description,
-          details
-        );
-
-        list.append(card);
-
-      });
-
-    }
-
-
-    // ========================================
-    // INITIALISE TEAM AND RECRUITMENT
-    // ========================================
-
-    document.getElementById('recruitmentEmail').textContent =
-      teamEmail;
-
-    document.getElementById('recruitmentApply').href =
-      applicationLink();
-
-    renderTeamDepartments();
-
-    renderTeamVacancies();
-
-
-    // ========================================
-    // RECRUITMENT - COPY EMAIL
-    // ========================================
-
-    const copyEmailButton =
-      document.getElementById('copyRecruitmentEmail');
-
-    const recruitmentEmail =
-      document.getElementById('recruitmentEmail');
-
-    const recruitmentMessage =
-      document.getElementById('recruitmentMessage');
-
-    if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
-
-      copyEmailButton.addEventListener('click', async function () {
-
-        const email = recruitmentEmail.textContent.trim();
-
-        try {
-
-          await navigator.clipboard.writeText(email);
-
-          copyEmailButton.textContent = 'Copied!';
-
-          recruitmentMessage.textContent =
-            'Email address copied to clipboard.';
-
-          setTimeout(function () {
-
-            copyEmailButton.textContent = 'Copy Email';
-
-            recruitmentMessage.textContent = '';
-
-          }, 3000);
-
-        } catch (error) {
-
-          recruitmentMessage.textContent =
-            'Unable to copy automatically. Please copy the email address manually.';
-
-        }
-
-      });
-
-    }
-
-
-    // ========================================
-    // EXISTING AVAILABILITY FUNCTIONS
-    // ========================================
-
-    function chip(status) {
-
-      const span = document.createElement('span');
-
-      span.className = 'chip ' + status.state;
-
-      span.textContent = status.text;
-
-      return span;
-
-    }
-
-    function renderStatus() {
-
-      const now = new Date();
-
-      const cafe = cafeStatusNow(now);
-
-      const banner = document.getElementById('cafeStatus');
-
-      banner.className =
-        'status-banner' + (cafe.open ? '' : ' closed');
-
-      banner.textContent =
-        (cafe.open ? 'We are open. ' : 'We are closed. ') +
-        cafe.text + '.';
-
-      const next = loadHolidays()
-        .filter(h => h.date >= todayString())
-        .sort((a, b) => a.date.localeCompare(b.date))[0];
-
-      document.getElementById('holidayNote').innerHTML = '';
-
-      if (next) {
-
-        document.getElementById('holidayNote').appendChild(
-          document.createTextNode(
-            'Next public holiday: ' + next.name + ', ' +
-            formatDate(next.date) + ' (' +
-            (next.mode === 'closed'
-              ? 'closed'
-              : 'open ' + timeLabel(next.from) + ' to ' + timeLabel(next.to)
-            ) + '). '
-          )
-        );
-
-        const link = document.createElement('a');
-
-        link.href = 'hours.html';
-
-        link.textContent = 'See all opening hours';
-
-        document.getElementById('holidayNote').appendChild(link);
+        });
 
       }
 
+      // ========================================
+      // INITIALISE TEAM AND RECRUITMENT
+      // ========================================
 
-      // Cat availability.
+      document.getElementById('recruitmentEmail').textContent =
+        teamEmail;
 
-      const cats = document.getElementById('catStatus');
+      document.getElementById('recruitmentApply').href =
+        applicationLink();
 
-      cats.innerHTML = '';
+      renderTeamDepartments();
 
-      loadCats().forEach(function (cat) {
+      // ========================================
+      // RECRUITMENT - COPY EMAIL
+      // ========================================
 
-        const card = document.createElement('div');
+      const copyEmailButton =
+        document.getElementById('copyRecruitmentEmail');
 
-        card.className = 'who-card';
+      const recruitmentEmail =
+        document.getElementById('recruitmentEmail');
 
-        if (cat.photo) {
+      const recruitmentMessage =
+        document.getElementById('recruitmentMessage');
 
-          const img = document.createElement('img');
+      if (copyEmailButton && recruitmentEmail && recruitmentMessage) {
 
-          img.src = cat.photo;
+        copyEmailButton.addEventListener('click', async function () {
 
-          img.alt = cat.name;
+          const email = recruitmentEmail.textContent.trim();
 
-          card.appendChild(img);
+          try {
 
-        } else {
+            await navigator.clipboard.writeText(email);
+
+            copyEmailButton.textContent = 'Copied!';
+
+            recruitmentMessage.textContent =
+              'Email address copied to clipboard.';
+
+            setTimeout(function () {
+
+              copyEmailButton.textContent = 'Copy Email';
+
+              recruitmentMessage.textContent = '';
+
+            }, 3000);
+
+          } catch (error) {
+
+            recruitmentMessage.textContent =
+              'Unable to copy automatically. Please copy the email address manually.';
+
+          }
+
+        });
+
+      }
+
+      // ========================================
+      // EXISTING AVAILABILITY FUNCTIONS
+      // ========================================
+
+      function chip(status) {
+
+        const span = document.createElement('span');
+
+        span.className = 'chip ' + status.state;
+
+        span.textContent = status.text;
+
+        return span;
+
+      }
+
+      function renderStatus() {
+
+        const now = new Date();
+
+        const cafe = cafeStatusNow(now);
+
+        const banner = document.getElementById('cafeStatus');
+
+        banner.className =
+          'status-banner' + (cafe.open ? '' : ' closed');
+
+        banner.textContent =
+          (cafe.open ? 'We are open. ' : 'We are closed. ') +
+          cafe.text + '.';
+
+        const next = loadHolidays()
+          .filter(h => h.date >= todayString())
+          .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+        document.getElementById('holidayNote').innerHTML = '';
+
+        if (next) {
+
+          document.getElementById('holidayNote').appendChild(
+            document.createTextNode(
+              'Next public holiday: ' + next.name + ', ' +
+              formatDate(next.date) + ' (' +
+              (next.mode === 'closed'
+                ? 'closed'
+                : 'open ' + timeLabel(next.from) + ' to ' + timeLabel(next.to)
+              ) + '). '
+            )
+          );
+
+          const link = document.createElement('a');
+
+          link.href = 'hours.html';
+
+          link.textContent = 'See all opening hours';
+
+          document.getElementById('holidayNote').appendChild(link);
+
+        }
+
+        // Cat availability.
+
+        const cats = document.getElementById('catStatus');
+
+        cats.innerHTML = '';
+
+        loadCats().forEach(function (cat) {
+
+          const card = document.createElement('div');
+
+          card.className = 'who-card';
+
+          if (cat.photo) {
+
+            const img = document.createElement('img');
+
+            img.src = cat.photo;
+
+            img.alt = cat.name;
+
+            card.appendChild(img);
+
+          } else {
+
+            const none = document.createElement('div');
+
+            none.className = 'noimg';
+
+            none.textContent = 'No photo';
+
+            card.appendChild(none);
+
+          }
+
+          const name = document.createElement('strong');
+
+          name.textContent = cat.name;
+
+          card.appendChild(name);
+
+          const rating = catRating(cat.id);
+
+          if (rating.count > 0) {
+
+            const stars = document.createElement('div');
+
+            stars.className = 'stars';
+
+            stars.textContent =
+              starsText(rating.avg) + ' ' + rating.avg;
+
+            card.appendChild(stars);
+
+          }
+
+          card.appendChild(
+            chip(personStatusNow('cat', cat.id, now))
+          );
+
+          cats.appendChild(card);
+
+        });
+
+        // Handler availability.
+
+        const staff = document.getElementById('staffStatus');
+
+        staff.innerHTML = '';
+
+        allHandlers().forEach(function (h) {
+
+          const card = document.createElement('div');
+
+          card.className = 'who-card';
 
           const none = document.createElement('div');
 
           none.className = 'noimg';
 
-          none.textContent = 'No photo';
+          none.textContent = h.name.charAt(0);
 
           card.appendChild(none);
 
-        }
+          const name = document.createElement('strong');
 
-        const name = document.createElement('strong');
+          name.textContent = h.name;
 
-        name.textContent = cat.name;
+          card.appendChild(name);
 
-        card.appendChild(name);
+          card.appendChild(
+            chip(personStatusNow('handler', h.username, now))
+          );
 
-        const rating = catRating(cat.id);
+          staff.appendChild(card);
 
-        if (rating.count > 0) {
-
-          const stars = document.createElement('div');
-
-          stars.className = 'stars';
-
-          stars.textContent =
-            starsText(rating.avg) + ' ' + rating.avg;
-
-          card.appendChild(stars);
-
-        }
-
-        card.appendChild(
-          chip(personStatusNow('cat', cat.id, now))
-        );
-
-        cats.appendChild(card);
-
-      });
-
-
-      // Handler availability.
-
-      const staff = document.getElementById('staffStatus');
-
-      staff.innerHTML = '';
-
-      allHandlers().forEach(function (h) {
-
-        const card = document.createElement('div');
-
-        card.className = 'who-card';
-
-        const none = document.createElement('div');
-
-        none.className = 'noimg';
-
-        none.textContent = h.name.charAt(0);
-
-        card.appendChild(none);
-
-        const name = document.createElement('strong');
-
-        name.textContent = h.name;
-
-        card.appendChild(name);
-
-        card.appendChild(
-          chip(personStatusNow('handler', h.username, now))
-        );
-
-        staff.appendChild(card);
-
-      });
-
-    }
-
-
-    // ========================================
-    // EXISTING SESSION CARDS
-    // ========================================
-
-    const cards = document.getElementById('sessionCards');
-
-    loadSessions().filter(s => s.active).forEach(function (s) {
-
-      const prices = loadRates()
-        .filter(r => r.active && (r.sessionId === s.id || r.sessionId === ''))
-        .map(r => r.pricePerHour);
-
-      const card = document.createElement('div');
-
-      card.className = 'card';
-
-      const title = document.createElement('h2');
-
-      title.textContent = s.name;
-
-      const text = document.createElement('p');
-
-      text.textContent =
-        'Up to ' + s.max + ' guests. ' +
-        hoursText(s.minHours) +
-        (s.maxHours > s.minHours
-          ? ' to ' + hoursText(s.maxHours)
-          : '') +
-        '. ' +
-        (prices.length
-          ? 'From ' + money(Math.min.apply(null, prices)) + ' per hour.'
-          : '');
-
-      card.appendChild(title);
-
-      card.appendChild(text);
-
-      cards.appendChild(card);
-
-    });
-
-
-    // ========================================
-    // AUTOMATIC AVAILABILITY UPDATES
-    // ========================================
-
-    renderStatus();
-
-    setInterval(async function () {
-
-      try {
-
-        await refreshData();
-
-      } catch (e) {
-
-        // Keep the copy we have.
+        });
 
       }
 
+      // ========================================
+      // EXISTING SESSION CARDS
+      // ========================================
+
+      const cards = document.getElementById('sessionCards');
+
+      loadSessions().filter(s => s.active).forEach(function (s) {
+
+        const prices = loadRates()
+          .filter(r => r.active && (r.sessionId === s.id || r.sessionId === ''))
+          .map(r => r.pricePerHour);
+
+        const card = document.createElement('div');
+
+        card.className = 'card';
+
+        const title = document.createElement('h2');
+
+        title.textContent = s.name;
+
+        const text = document.createElement('p');
+
+        text.textContent =
+          'Up to ' + s.max + ' guests. ' +
+          hoursText(s.minHours) +
+          (s.maxHours > s.minHours
+            ? ' to ' + hoursText(s.maxHours)
+            : '') +
+          '. ' +
+          (prices.length
+            ? 'From ' + money(Math.min.apply(null, prices)) + ' per hour.'
+            : '');
+
+        card.appendChild(title);
+
+        card.appendChild(text);
+
+        cards.appendChild(card);
+
+      });
+
+      // ========================================
+      // AUTOMATIC AVAILABILITY UPDATES
+      // ========================================
+
       renderStatus();
 
-    }, window.CATCAFE_POLL_MS || 30000);
+      setInterval(async function () {
+
+        try {
+
+          await refreshData();
+
+        } catch (e) {
+
+          // Keep the copy we have.
+
+        }
+
+        renderStatus();
+
+      }, window.CATCAFE_POLL_MS || 30000);
 
     });
 
   </script>
+
 </body>
 </html>
