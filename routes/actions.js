@@ -96,9 +96,34 @@ export default function actionRoutes(app, ctx) {
 
       if (result && result.ok && result.reservation && ctx.mailer) {
 
-        // Booking confirmation email
+        // Booking confirmation email to customer
         if (req.params.name === 'createReservation') {
           await ctx.mailer.bookingConfirmed(result.reservation);
+
+          // Notify only the handler assigned to this reservation
+          try {
+            const assignedHandler = result.reservation.handlerUsername
+              ? await User.findOne({
+                  username: result.reservation.handlerUsername,
+                  role: 'handler'
+                }).select('name email')
+              : null;
+
+            if (
+              assignedHandler?.email &&
+              typeof ctx.mailer.staffNewReservation === 'function'
+            ) {
+              await ctx.mailer.staffNewReservation(
+                result.reservation,
+                assignedHandler.email,
+                assignedHandler.name
+              );
+            } else {
+              ctx.log?.('[email] Assigned handler email not found; staff notification skipped.');
+            }
+          } catch (error) {
+            ctx.log?.('[email error] Staff notification failed: ' + error.message);
+          }
         }
 
         // Payment receipt email, including food orders for this reservation

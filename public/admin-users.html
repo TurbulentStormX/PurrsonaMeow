@@ -154,6 +154,138 @@
         grid-template-columns: 1fr;
       }
     }
+
+/* ===== Edit Account Modal ===== */
+
+.edit-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(55, 43, 36, 0.55);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.edit-modal-overlay.open {
+  display: flex;
+}
+
+.edit-modal {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFDF9;
+  border: 1px solid #EADFD2;
+  border-radius: 18px;
+  padding: 28px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 45px rgba(45, 35, 28, 0.2);
+  animation: editModalAppear 0.2s ease-out;
+}
+
+@keyframes editModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edit-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.edit-modal-heading h2 {
+  color: #5C5048;
+  margin: 0 0 6px;
+}
+
+.edit-modal-heading p {
+  color: #8B7C70;
+  margin: 0;
+  font-size: 14px;
+}
+
+.edit-modal-close {
+  border: none;
+  background: #F5EDE5;
+  color: #705D50;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.edit-modal-close:hover {
+  background: #EADFD2;
+}
+
+.edit-modal-field {
+  margin-bottom: 17px;
+}
+
+.edit-modal-field label {
+  display: block;
+  color: #5C5048;
+  font-weight: 600;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.edit-modal-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #DCCFC2;
+  border-radius: 9px;
+  background: white;
+  color: #5C5048;
+  font-size: 14px;
+  outline: none;
+}
+
+.edit-modal-field input:focus {
+  border-color: #85B09A;
+  box-shadow: 0 0 0 3px rgba(133, 176, 154, 0.15);
+}
+
+.edit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.edit-modal-actions button {
+  min-width: 115px;
+}
+
+@media (max-width: 500px) {
+  .edit-modal {
+    padding: 22px;
+  }
+
+  .edit-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .edit-modal-actions button {
+    width: 100%;
+  }
+}
+
   </style>
 </head>
 
@@ -300,6 +432,58 @@
         </div>
 
       </div>
+
+      <!-- Edit Account Modal -->
+      <div class="edit-modal-overlay" id="editUserModal">
+        <div class="edit-modal">
+
+          <div class="edit-modal-heading">
+            <div>
+              <h2>Edit Account</h2>
+              <p>Update the user's account information.</p>
+            </div>
+
+            <button
+              type="button"
+              class="edit-modal-close"
+              id="closeEditModal"
+              aria-label="Close"
+            >&times;</button>
+          </div>
+
+          <form id="editUserForm">
+
+            <div class="edit-modal-field">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" maxlength="80" required>
+            </div>
+
+            <div class="edit-modal-field">
+              <label for="editEmail">Email Address</label>
+              <input type="email" id="editEmail" required>
+            </div>
+
+            <div class="edit-modal-field">
+              <label for="editPhone">Phone Number</label>
+              <input type="tel" id="editPhone">
+            </div>
+
+            <p id="editUserMessage" class="user-form-message"></p>
+
+            <div class="edit-modal-actions">
+              <button type="button" class="cancel-user-button" id="cancelEditModal">
+                Cancel
+              </button>
+
+              <button type="submit" class="save-user-button" id="updateUserButton">
+                Save Changes
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
     </main>
   </div>
 
@@ -325,6 +509,7 @@
         const el = id => document.getElementById(id);
 
         let users = [];
+        let editingUser = null;
 
         const roleNames = {
           guest: 'Customer',
@@ -392,14 +577,23 @@
 
             const actionCell = tr.insertCell();
 
-            const deleteButton = document.createElement('button');
-            deleteButton.type = 'button';
-            deleteButton.className = 'delete-user-button';
-            deleteButton.textContent = 'Delete';
+            const editButton = document.createElement('button');
+          editButton.type = 'button';
+          editButton.className = 'save-user-button';
+          editButton.textContent = 'Edit';
+          editButton.style.marginRight = '8px';
 
-            deleteButton.addEventListener('click', () => deleteUser(u));
+          editButton.addEventListener('click', () => editUser(u));
 
-            actionCell.appendChild(deleteButton);
+          const deleteButton = document.createElement('button');
+          deleteButton.type = 'button';
+          deleteButton.className = 'delete-user-button';
+          deleteButton.textContent = 'Delete';
+
+          deleteButton.addEventListener('click', () => deleteUser(u));
+
+          actionCell.appendChild(editButton);
+          actionCell.appendChild(deleteButton);
           });
 
           el('userResult').textContent =
@@ -429,6 +623,67 @@
             alert(errorText(error));
           }
         }
+
+        function editUser(user) {
+        editingUser = user;
+
+        el('editName').value = user.name || '';
+        el('editEmail').value = user.email || '';
+        el('editPhone').value = user.phone || '';
+
+        el('editUserMessage').textContent = '';
+        el('editUserMessage').className = 'user-form-message';
+
+        el('editUserModal').classList.add('open');
+      }
+
+      function closeEditModal() {
+        el('editUserModal').classList.remove('open');
+        el('editUserForm').reset();
+        el('editUserMessage').textContent = '';
+        editingUser = null;
+      }
+
+      el('closeEditModal').addEventListener('click', closeEditModal);
+      el('cancelEditModal').addEventListener('click', closeEditModal);
+
+      el('editUserForm').addEventListener('submit', async event => {
+        event.preventDefault();
+
+        if (!editingUser) return;
+
+        const button = el('updateUserButton');
+        const message = el('editUserMessage');
+
+        const payload = {
+          name: el('editName').value.trim(),
+          email: el('editEmail').value.trim(),
+          phone: el('editPhone').value.trim()
+        };
+
+        button.disabled = true;
+        button.textContent = 'Saving...';
+        message.textContent = '';
+
+        try {
+          await api.put(
+            '/admin/users/' + encodeURIComponent(editingUser.id),
+            payload
+          );
+
+          await loadUsers();
+          closeEditModal();
+          alert('Account updated successfully!');
+
+        } catch (error) {
+          message.textContent = errorText(error);
+          message.className = 'user-form-message error';
+
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Save Changes';
+        }
+      });
 
         function closeUserForm() {
           el('userForm').classList.remove('open');

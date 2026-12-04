@@ -218,6 +218,68 @@ app.post('/api/admin/users', requireAuth('admin'), async (req, res) => {
   }
 });
 
+// ---- admin: update an existing account ----
+app.put('/api/admin/users/:id', requireAuth('admin'), async (req, res) => {
+  try {
+    const b = req.body || {};
+
+    const name = String(b.name || '').trim();
+    const email = String(b.email || '').trim().toLowerCase();
+    const phone = String(b.phone || '').trim();
+
+    const errors = [];
+
+    if (!name) errors.push('Name is required.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      errors.push('Enter a valid email.');
+    }
+
+    if (errors.length) {
+      return res.status(400).json({ errors });
+    }
+
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({ error: 'Account not found.' });
+    }
+
+    // Check that another account is not already using this email.
+    const existingEmail = await User.findOne({
+      email,
+      _id: { $ne: user._id }
+    });
+
+    if (existingEmail) {
+      return res.status(409).json({
+        error: 'This email is already in use.'
+      });
+    }
+
+    user.name = name.slice(0, 80);
+    user.email = email;
+    user.phone = phone;
+
+    await user.save();
+
+    res.json({
+      message: 'Account updated successfully.',
+      user: {
+        id: String(user._id),
+        name: user.name,
+        email: user.email,
+        username: user.username,
+        phone: user.phone,
+        role: user.role
+      }
+    });
+
+  } catch (error) {
+    ctx.log('Could not update user: ' + error.message);
+    res.status(500).json({ error: 'Unable to update account.' });
+  }
+});
+
 // ---- admin: delete an account ----
 app.delete('/api/admin/users/:id', requireAuth('admin'), async (req, res) => {
   try {
