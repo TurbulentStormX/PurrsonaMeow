@@ -20,7 +20,7 @@ test('seed: every list gets its starting data, staff accounts are made, and runn
   assert.equal(s.openHours.weekly.length, 7);
   assert.deepEqual(s.settings, { breakMinutes: 60 });
   assert.deepEqual(['reservations', 'orders', 'reviews', 'feedbackMessages', 'subscriptions', 'handlerLeaves'].map(k => s[k].length), [0, 0, 0, 0, 0, 0]);
-  assert.deepEqual(s.meta, { seeded: true, catTreatsAdded: true });
+  assert.deepEqual(s.meta, {seeded: true, catTreatsAdded: true, teamManagementAdded: true});
   assert.deepEqual(e.User.rows.filter(u => u.username && ['admin', 'aisha', 'ben'].includes(u.username)).map(u => [u.username, u.role]), [['admin', 'admin'], ['aisha', 'handler'], ['ben', 'handler']]);
   const again = await ensureSeeded({ store: e.store, engine: createEngine({ publicDir: PUBLIC }), User: e.User, env: {}, log: () => {} });
   assert.deepEqual([again.seededKeys, again.createdStaff], [[], []]);
@@ -47,8 +47,8 @@ test('seed: in production the staff passwords must be given and strong; the prac
   assert.deepEqual(ok.createdStaff, ['admin', 'aisha', 'ben']);
   const logs = [];
   await ensureSeeded({ store: new MemoryStore(), engine: createEngine({ publicDir: PUBLIC }), User: new FakeUsers(), env: {}, log: l => logs.push(l) });
-  assert.equal(logs.length, 3);
-  assert.match(logs[0], /PRACTICE password/);
+  assert.equal(logs.length, 4);
+  assert.ok(logs.some(l => /PRACTICE password/.test(l)));
 });
 test('data model: every document the rules create fits the schema exactly (no field is missing or misspelt)', async () => {
   const e = await world();

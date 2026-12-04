@@ -33,7 +33,7 @@ test('every page loads without a script error for the right kind of user (includ
 test('menus, About us, search and the dashboard link (which tells the dashboard where to come back to)', async () => {
   const e = await world();
   let w = await device(e).open('index.html');
-  assert.deepEqual(navLabels(w), ['Home', 'Menu', 'Meet our cats', 'Rates', 'Opening hours', 'Sessions', 'Events', 'About Us', 'FAQ', 'Support us']);
+  assert.deepEqual(navLabels(w), ['Home','Menu','Meet our cats','Rates','Opening hours','Sessions','Events','About Us','Join Our Team','FAQ','Support us']);
   assert.ok(text(w, '#site-footer').includes('About Us') && text(w, '#site-footer').includes('\u00a9 2030'));
   set(w, 'heroSearch', 'about');                                  // visitors search from the big bar on the home page
   assert.deepEqual($$(w, '#heroResults a').map(a => a.textContent), ['About Us']);
@@ -50,12 +50,54 @@ test('menus, About us, search and the dashboard link (which tells the dashboard 
   assert.deepEqual(navLabels(await h.open('handler.html')).slice(0, 6), ['My Sessions', 'Session orders', 'Dashboard', 'Cat schedule', 'Staff status', 'FAQ']);
   noErrors(admin, h);
 });
-test('About us page (yours) is shown with the same menu and footer as every page', async () => {
+
+test('About us page displays admin-managed content with the same menu and footer as every page', async () => {
   const e = await world();
+
+  const content = {
+    pageTitle: 'About Purrsona Meow',
+    hero: {
+      eyebrow: 'A LITTLE PLACE FULL OF LOVE',
+      subtitle: 'Sipping Happiness, Purrfectly Brewed.',
+      decoration: '♡ 🐾 ♡'
+    },
+    sections: [
+      {
+        id: 'test-story',
+        heading: 'Welcome to Purrsona Meow',
+        paragraphs: [
+          'A cosy little haven created for cat lovers and their furry companions.'
+        ],
+        image: ''
+      }
+    ],
+    socialLinks: {
+      instagram: '',
+      x: '',
+      youtube: ''
+    },
+    gallery: [],
+    floatingPhotos: [],
+    galleryInitialized: true
+  };
+
+  const saved = await e.call(
+    'PUT',
+    '/api/admin/about-us',
+    content,
+    e.tokens.admin
+  );
+
+  assert.equal(saved.status, 200);
+  assert.equal(saved.data.ok, true);
+
   const w = await device(e).open('aboutus.html');
-  assert.ok(text(w, 'main').includes('About Us') && text(w, 'main').includes('Welcome to Purrsona Meow'));
+
+  assert.ok(text(w, 'main').includes('About Purrsona Meow'));
+  assert.ok(text(w, 'main').includes('Welcome to Purrsona Meow'));
   assert.equal($(w, '#side-nav a.active').textContent, 'About Us');
 });
+
 
 // ======================================================= accounts through the pages
 test('login page: wrong details give a message; guests and staff log in; log out forgets the login', async () => {
