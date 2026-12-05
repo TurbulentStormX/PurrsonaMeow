@@ -422,7 +422,7 @@ export default function collectionRoutes(app, ctx) {
             if (assignedStaff) {
               return {
                 status: 409,
-                error: 'A department with assigned staff profiles cannot be deleted. Reassign or remove the staff profiles first.'
+                                error: 'A role with assigned staff profiles cannot be deleted. Reassign or remove the staff profiles first.'
               };
             }
 
@@ -439,7 +439,7 @@ export default function collectionRoutes(app, ctx) {
               if (!name || departmentNames.has(name)) {
                 return {
                   status: 400,
-                  error: 'Department names must be non-empty and unique.'
+                  error: 'Role names must be non-empty and unique.'
                 };
               }
 
@@ -466,7 +466,7 @@ export default function collectionRoutes(app, ctx) {
             if (orphan) {
               return {
                 status: 400,
-                error: 'The selected department does not exist.'
+               error: 'The selected role does not exist.'
               };
             }
           }

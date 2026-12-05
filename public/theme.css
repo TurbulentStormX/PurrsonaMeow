@@ -478,7 +478,6 @@ html[data-theme="dark"] .home-page .cards .card p {
     color: var(--dark-text);
 }
 
-html[data-theme="dark"] .home-page .cta,
 html[data-theme="dark"] .hero-book {
     background: #79523f;
     color: #ffffff;
@@ -4864,6 +4863,17 @@ html[data-theme="dark"] .team-staff-bio {
     border-color: var(--dark-border);
 }
 
+/* ========================================
+   REQUIRED AND OPTIONAL FIELDS - DARK MODE
+======================================== */
 
+html[data-theme="dark"] .admin-team-page .team-required {
+    color: #ffaaa0;
+}
+
+html[data-theme="dark"] .admin-team-page .team-optional,
+html[data-theme="dark"] .admin-team-page .team-required-note {
+    color: var(--dark-muted);
+}
 
 /* END - MANAGE JOIN OUR TEAM DARK MODE */

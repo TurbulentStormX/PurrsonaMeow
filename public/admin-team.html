@@ -32,7 +32,7 @@
         <h1>Manage Join Our Team</h1>
 
         <p>
-          Manage departments, public staff profiles and
+          Manage roles, public staff profiles and
           recruitment contact information at Purrsona Meow.
         </p>
 
@@ -45,9 +45,9 @@
       <div class="team-admin-tabs">
 
         <button type="button"
-                class="team-tab active"
-                data-tab="departments">
-          Departments
+        class="team-tab active"
+        data-tab="departments">
+          Roles
         </button>
 
         <button type="button"
@@ -71,19 +71,19 @@
         <div class="team-panel-heading">
 
           <div>
-            <h2>Manage Departments</h2>
+            <h2>Manage Roles</h2>
 
             <p>
-              Organise and customise the departments
+              Organise and customise the roles
               displayed on the customer homepage.
             </p>
           </div>
 
-          <button type="button"
+         <button type="button"
                   id="addDepartment"
                   class="team-add-btn"
                   disabled>
-            + Add Department
+            + Add Role
           </button>
 
         </div>
@@ -94,11 +94,11 @@
              hidden>
 
           <h3 id="departmentEditorTitle">
-            Add Department
+            Add Role
           </h3>
 
           <form id="departmentForm">
-
+              <p class="team-required-note">Fields marked with <span class="team-required">*</span> are required.</p>
             <input type="hidden" id="departmentId">
 
             <div class="team-form-grid">
@@ -107,7 +107,7 @@
               <div class="team-field team-field-full">
 
                 <label for="departmentName">
-                  Department Name
+                 Role Name <span class="team-required">*</span>
                 </label>
 
                 <input type="text"
@@ -118,17 +118,17 @@
 
               </div>
 
-              <!-- Department Description -->
+              <!-- Role Description -->
               <div class="team-field team-field-full">
 
                 <label for="departmentDescription">
-                  Department Description
+                  Role Description <span class="team-required">*</span>
                 </label>
 
                 <textarea id="departmentDescription"
                           rows="4"
                           maxlength="1000"
-                          placeholder="Describe the department's responsibilities..."
+                          placeholder="Describe the role's responsibilities..."
                           required></textarea>
 
               </div>
@@ -137,7 +137,7 @@
               <div class="team-field">
 
                 <label for="departmentIconPreset">
-                  Choose an Icon
+                  Choose an Icon <span class="team-required">*</span>
                 </label>
 
                 <select id="departmentIconPreset">
@@ -162,7 +162,7 @@
               <div class="team-field">
 
                 <label for="departmentCustomIcon">
-                  Custom Icon
+                  Custom Icon <span id="customIconIndicator" class="team-optional">(Optional)</span>
                 </label>
 
                 <input type="text"
@@ -182,7 +182,7 @@
               <div class="team-field">
 
                 <label for="departmentColor">
-                  Card Accent Colour
+                  Card Accent Colour <span class="team-optional">(Optional)</span>
                 </label>
 
                 <input type="color"
@@ -200,7 +200,7 @@
               <div class="team-field">
 
                 <label for="departmentOrder">
-                  Display Order
+                  Display Order <span class="team-required">*</span>
                 </label>
 
                 <input type="number"
@@ -226,7 +226,7 @@
                          id="departmentVisible"
                          checked>
 
-                  Show this department on the customer homepage
+                  Show this role on the customer homepage
 
                 </label>
 
@@ -237,7 +237,7 @@
             <!-- Live Preview -->
             <div class="team-preview">
 
-              <h4>Department Card Preview</h4>
+              <h4>Role Card Preview</h4>
 
               <div id="departmentPreview"
                    class="team-department-preview">
@@ -248,15 +248,15 @@
                 </span>
 
                 <h3 id="previewDepartmentName">
-                  Department Name
+                  Role Name
                 </h3>
 
                 <p id="previewDepartmentDescription">
-                  Your department description will appear here.
+                  Your role description will appear here.
                 </p>
 
                 <span class="team-preview-toggle">
-                  View department
+                  View role
                 </span>
 
               </div>
@@ -276,7 +276,7 @@
                       id="saveDepartment"
                       class="team-add-btn"
                       disabled>
-                Save Department
+                Save Role
               </button>
 
             </div>
@@ -289,7 +289,7 @@
              class="team-admin-list">
 
           <p class="team-empty">
-            Department management will appear here.
+            Role management will appear here.
           </p>
 
         </div>
@@ -309,7 +309,7 @@
 
             <p>
               Manage public staff information and assign
-              staff members to their respective departments.
+              staff members to their respective roles.
             </p>
 
           </div>
@@ -333,7 +333,7 @@
           </h3>
 
           <form id="staffProfileForm">
-
+              <p class="team-required-note">Fields marked with <span class="team-required">*</span> are required.</p>
             <input type="hidden" id="staffProfileId">
 
             <div class="team-form-grid">
@@ -342,7 +342,7 @@
               <div class="team-field">
 
                 <label for="staffProfileName">
-                  Staff Name
+                  Staff Name <span class="team-required">*</span>
                 </label>
 
                 <input type="text"
@@ -357,7 +357,7 @@
               <div class="team-field">
 
                 <label for="staffProfilePosition">
-                  Job Position
+                  Job Position <span class="team-required">*</span>
                 </label>
 
                 <input type="text"
@@ -372,21 +372,21 @@
               <div class="team-field team-field-full">
 
                 <label for="staffProfileDepartment">
-                  Assigned Department
+                  Assigned Role <span class="team-required">*</span>
                 </label>
 
                 <select id="staffProfileDepartment"
                         required>
 
                   <option value="">
-                    Select a department
+                    Select a role
                   </option>
 
                 </select>
 
                 <small class="team-field-hint">
-                  Departments are retrieved from the
-                  Departments management tab.
+                 Roles are retrieved from the
+                  Roles management tab.
                 </small>
 
               </div>
@@ -395,7 +395,7 @@
               <div class="team-field team-field-full">
 
                 <label for="staffProfilePhoto">
-                  Profile Photograph
+                  Profile Photograph <span class="team-optional">(Optional)</span>
                 </label>
 
                 <input type="text"
@@ -414,7 +414,7 @@
               <div class="team-field team-field-full">
 
                 <label for="staffProfileBio">
-                  Staff Biography
+                 Staff Biography <span class="team-optional">(Optional)</span>
                 </label>
 
                 <textarea id="staffProfileBio"
@@ -428,7 +428,7 @@
               <div class="team-field">
 
                 <label for="staffProfileOrder">
-                  Display Order
+                  Display Order <span class="team-required">*</span>
                 </label>
 
                 <input type="number"
@@ -441,7 +441,7 @@
 
                 <small class="team-field-hint">
                   Lower numbers appear first within
-                  the assigned department.
+                  the assigned role.
                 </small>
 
               </div>
@@ -489,7 +489,7 @@
 
                 <span id="previewStaffDepartment"
                       class="team-staff-department">
-                  Department
+                  Role
                 </span>
 
                 <p id="previewStaffBio"
@@ -563,9 +563,9 @@
             Applications will be directed to the
             recruitment email address below.
           </p>
-
+          <p class="team-required-note">Fields marked with <span class="team-required">*</span> are required.</p>
           <label for="adminRecruitmentEmail">
-            Recruitment Email Address
+           Recruitment Email Address <span class="team-required">*</span>
           </label>
 
           <input type="email"
@@ -689,7 +689,7 @@
 
       const iconPreset = document.getElementById('departmentIconPreset');
       const customIcon = document.getElementById('departmentCustomIcon');
-
+      const customIconIndicator = document.getElementById('customIconIndicator');
       const colorInput = document.getElementById('departmentColor');
       const orderInput = document.getElementById('departmentOrder');
       const visibleInput = document.getElementById('departmentVisible');
@@ -724,7 +724,7 @@
 
         departmentId.value = department.id;
 
-        editorTitle.textContent = 'Edit Department';
+        editorTitle.textContent = 'Edit Role';
 
         nameInput.value = department.name;
         descriptionInput.value = department.description;
@@ -782,7 +782,7 @@
         if (hasAssignedStaff) {
 
           teamNotice.textContent =
-            'This department has assigned staff members. ' +
+            'This role has assigned staff members. ' +
             'Please reassign or remove their profiles before deleting it.';
 
           return;
@@ -813,7 +813,7 @@
         renderDepartments();
 
         teamNotice.textContent =
-          'Department removed. Saving changes...';
+          'Role removed. Saving changes...';
 
       }
 
@@ -834,7 +834,7 @@
           const empty = document.createElement('p');
 
           empty.className = 'team-empty';
-          empty.textContent = 'No departments have been added.';
+          empty.textContent = 'No roles have been added.';
 
           departmentList.appendChild(empty);
 
@@ -946,6 +946,9 @@
         customIcon.disabled = !isCustom;
         customIcon.required = isCustom;
 
+        customIconIndicator.textContent = isCustom ? '*' : '(Optional)';
+        customIconIndicator.className = isCustom ? 'team-required' : 'team-optional';
+
         const selectedIcon = isCustom
           ? customIcon.value.trim()
           : iconPreset.value;
@@ -953,11 +956,11 @@
         previewIcon.textContent = selectedIcon || '✦';
 
         previewName.textContent =
-          nameInput.value.trim() || 'Department Name';
+          nameInput.value.trim() || 'Role Name';
 
-        previewDescription.textContent =
-          descriptionInput.value.trim() ||
-          'Your department description will appear here.';
+       previewDescription.textContent =
+        descriptionInput.value.trim() ||
+        'Your role description will appear here.';
 
         preview.style.setProperty(
           '--department-accent',
@@ -979,7 +982,7 @@
 
         departmentId.value = '';
 
-        editorTitle.textContent = 'Add Department';
+        editorTitle.textContent = 'Add Role';
 
         iconPreset.value = '🐾';
 
@@ -1050,7 +1053,7 @@
         if (!name || !description || !selectedIcon) {
 
           teamNotice.textContent =
-            'Please complete all required department fields.';
+            'Please complete all required role fields.';
 
           return;
 
@@ -1078,7 +1081,7 @@
         if (duplicateName) {
 
           teamNotice.textContent =
-            'A department with this name already exists.';
+            'A role with this name already exists.';
 
           return;
 
@@ -1123,8 +1126,8 @@
         updateDepartmentPreview();
 
         teamNotice.textContent = existingId
-          ? 'Department updated. Saving changes...'
-          : 'Department added. Saving changes...';
+          ? 'Role updated. Saving changes...'
+          : 'Role added. Saving changes...';
 
       });
 
@@ -1182,7 +1185,7 @@
         const placeholder = document.createElement('option');
 
         placeholder.value = '';
-        placeholder.textContent = 'Select a department';
+        placeholder.textContent = 'Select a role';
 
         departmentInput.appendChild(placeholder);
 
@@ -1291,7 +1294,7 @@
           positionInput.value.trim() || 'Job Position';
 
         previewDepartment.textContent =
-          department ? department.name : 'Department';
+          department ? department.name : 'Role';
 
         previewBio.textContent =
           bioInput.value.trim() ||
@@ -1317,7 +1320,7 @@
         if (teamDepartments.length === 0) {
 
           teamNotice.textContent =
-            'Please create a department before adding staff profiles.';
+            'Please create a role before adding staff profiles.';
 
           return;
 
@@ -1463,7 +1466,7 @@
 
           departmentLabel.textContent = department
             ? department.name
-            : 'Unassigned Department';
+            : 'Unassigned Role';
 
           const order = document.createElement('span');
 
@@ -1661,7 +1664,7 @@
         if (!departmentExists) {
 
           teamNotice.textContent =
-            'Please select an existing department.';
+            'Please select an existing role.';
 
           return;
 

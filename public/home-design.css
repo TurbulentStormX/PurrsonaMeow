@@ -184,8 +184,7 @@ body:has(.home-page) .site-footer a {
     box-shadow: 0 4px 15px #73453640;
 }
 
-.hero-book:hover,
-.home-page .cta:hover {
+.hero-book:hover {
     transform: translateY(-2px);
     filter: brightness(1.05);
 }
@@ -290,14 +289,7 @@ body:has(.home-page) .site-footer a {
     margin: 0;
 }
 
-.home-page .cta {
-    background: #a48a5d;
-    color: white;
-    border-radius: 999px;
-    margin-top: 8px;
-    padding: 12px 24px;
-    font-weight: 700;
-}
+
 
 .home-today {
     max-width: 1050px;

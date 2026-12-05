@@ -30,7 +30,7 @@ const PAGES = [
   ['index.html', 'Home', 'main page start welcome status today cats staff open', 'all'],
   ['aboutus.html', 'About Us', 'about us our story cafe mission team who we are socials follow', 'all'],
 
-  ['index.html#meet-our-team', 'Meet Our Team', 'staff members departments employees people cat handlers', ['visitor', 'guest']],
+   ['index.html#meet-our-team', 'Meet Our Team', 'staff members roles departments employees people cat handlers', ['visitor', 'guest']],
   ['index.html#join-our-team', 'Join Our Team', 'jobs careers recruitment vacancies hiring employment apply work internship', ['visitor', 'guest']],
 
   ['menu.html', 'Menu', 'food drinks snacks allergy allergies allergens order coffee', 'all'],
@@ -67,7 +67,7 @@ const PAGES = [
   ['admin-faq.html', 'FAQ and feedback', 'faq feedback questions supporters subscribers', ['admin']],
   ['admin-events.html', 'Manage Events', 'events offers', ['admin']],
   ['admin-aboutus.html', 'Edit About Us', 'about us story mission paragraphs images gallery social media', ['admin']],
-  ['admin-team.html', 'Manage Join Our Team', 'team departments staff profiles recruitment contact email careers', ['admin']]
+  ['admin-team.html', 'Manage Join Our Team', 'team roles departments staff profiles recruitment contact email careers', ['admin']]
 ];
 
 function roleOf(user) { return user ? user.role : 'visitor'; }
