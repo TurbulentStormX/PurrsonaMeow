@@ -177,3 +177,126 @@
     font-size: 13px;
   }
 }
+
+
+/* ========================================
+   DYNAMIC CAFE RULES
+======================================== */
+
+.info-page .customer-rule-item {
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--info-border);
+  overflow-wrap: anywhere;
+}
+
+.info-page .customer-rule-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-page .customer-rule-heading {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--info-brown);
+}
+
+.info-page .customer-rule-icon {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 18px;
+}
+
+.info-page .customer-rule-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #665347;
+  white-space: pre-line;
+}
+
+.info-page #terms p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TERMS & RULES - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .info-page {
+  --info-brown: var(--dark-heading);
+  --info-peach: var(--dark-accent);
+  --info-border: var(--dark-border);
+  --info-cream: var(--dark-card);
+
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .info-page > h1,
+html[data-theme="dark"] .info-page #terms h2,
+html[data-theme="dark"] .customer-rule-heading {
+  color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .info-page > p,
+html[data-theme="dark"] .info-page #terms p,
+html[data-theme="dark"] .info-page li,
+html[data-theme="dark"] .customer-rule-content {
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .info-page > p.hint {
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .info-page .card.wide-card {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .info-page #terms h2,
+html[data-theme="dark"] .customer-rule-item {
+  border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .info-page a {
+  color: var(--dark-heading);
+}
+
+/* ========================================
+   MOBILE POLICY FORMATTING
+======================================== */
+
+@media (max-width: 600px) {
+
+  .info-page {
+    padding: 24px 14px 40px;
+  }
+
+  .info-page .card.wide-card {
+    padding: 20px 18px;
+  }
+
+  .info-page .customer-rule-heading {
+    font-size: 14px;
+  }
+
+  .info-page .customer-rule-content {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .info-page #terms h2 {
+    margin-top: 22px;
+  }
+
+  .info-page #terms h2:first-child {
+    margin-top: 0;
+  }
+
+}
+

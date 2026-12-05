@@ -1,0 +1,653 @@
+
+/* ========================================
+   MANAGE TERMS & RULES
+   ======================================== */
+
+.admin-terms-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 30px clamp(16px, 4vw, 45px);
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #45332e;
+}
+
+.admin-terms-page [hidden] {
+  display: none !important;
+}
+
+/* Page heading */
+
+.policy-admin-heading {
+  margin-bottom: 28px;
+}
+
+.policy-admin-eyebrow {
+  color: #79523f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.policy-admin-heading h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  color: #79523f;
+  margin: 0 0 10px;
+}
+
+.policy-admin-heading p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #79523f;
+  margin: 0;
+}
+
+/* Management tabs */
+
+.policy-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.admin-terms-page .policy-tab {
+  margin: 0;
+  padding: 12px 22px;
+  border: 1px solid #d8c3b2;
+  border-radius: 9px;
+  background: #f6eae0;
+  color: #79523f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-terms-page .policy-tab:hover {
+  background: #e5d6c8;
+}
+
+.admin-terms-page .policy-tab.active {
+  background: #79523f;
+  border-color: #79523f;
+  color: #ffffff;
+}
+
+/* Main management panel */
+
+.policy-panel {
+  box-sizing: border-box;
+  background: #fffaf5;
+  border: 1px solid #d8c3b2;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 4px 14px rgba(121, 82, 63, 0.07);
+}
+
+.policy-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.policy-panel-heading h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  color: #79523f;
+  margin: 0 0 8px;
+}
+
+.policy-panel-heading p {
+  color: #79523f;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Shared button styling */
+
+.admin-terms-page .policy-add-btn,
+.admin-terms-page .policy-save-btn,
+.admin-terms-page .policy-cancel-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 20px;
+  border: 1px solid #79523f;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-terms-page .policy-add-btn,
+.admin-terms-page .policy-save-btn {
+  background: #79523f;
+  color: #ffffff;
+}
+
+.admin-terms-page .policy-add-btn:hover,
+.admin-terms-page .policy-save-btn:hover {
+  background: #634333;
+}
+
+.admin-terms-page .policy-cancel-btn {
+  background: transparent;
+  color: #79523f;
+}
+
+.admin-terms-page .policy-cancel-btn:hover {
+  background: #e5d6c8;
+}
+
+.admin-terms-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Policy editor */
+
+.policy-editor {
+  background: #f6eae0;
+  border: 1px solid #d8c3b2;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.policy-editor > h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #79523f;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.policy-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+#policyForm {
+  min-width: 0;
+  margin: 0;
+}
+
+.policy-field {
+  margin-bottom: 20px;
+}
+
+.policy-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #45332e;
+  margin-bottom: 8px;
+}
+
+.admin-terms-page .policy-field input,
+.admin-terms-page .policy-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d8c3b2;
+  border-radius: 8px;
+  background: #fffaf5;
+  color: #45332e;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-terms-page .policy-field textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.admin-terms-page .policy-field input:focus,
+.admin-terms-page .policy-field textarea:focus {
+  outline: 2px solid #b69a84;
+  outline-offset: 1px;
+}
+
+.policy-field-hint {
+  display: block;
+  color: #79523f;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* Required and optional indicators */
+
+.policy-required {
+  color: #b42318;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.policy-optional {
+  color: #707070;
+  font-size: 11px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.policy-required-note {
+  color: #707070;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+/* Visibility checkbox */
+
+.policy-visibility {
+  margin: 8px 0 22px;
+}
+
+.policy-visibility label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #45332e;
+  cursor: pointer;
+}
+
+.admin-terms-page .policy-visibility input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #79523f;
+}
+
+.policy-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========================================
+   LIVE PREVIEW
+   ======================================== */
+
+.policy-preview {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #d8c3b2;
+  border-radius: 14px;
+  background: #fffaf5;
+}
+
+.policy-preview-label {
+  color: #79523f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.policy-preview > h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: #79523f;
+  margin: 0 0 18px;
+}
+
+.policy-preview-card {
+  padding: 22px;
+  border: 1px solid #d8c3b2;
+  border-radius: 12px;
+  background: #f6eae0;
+  overflow-wrap: anywhere;
+}
+
+.policy-preview-icon {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.policy-preview-card h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #79523f;
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d8c3b2;
+}
+
+.policy-preview-content {
+  font-size: 13px;
+  color: #45332e;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.policy-preview-status {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-top: 16px;
+  border-radius: 20px;
+  background: #e3efdf;
+  color: #42683b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.policy-preview-status.is-hidden {
+  background: #e5ded7;
+  color: #70665e;
+}
+
+.policy-preview-note {
+  color: #79523f;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* ========================================
+   EXISTING POLICY RECORDS
+   ======================================== */
+
+.policy-records {
+  margin-top: 26px;
+}
+
+.policy-records-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.policy-records-heading h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  color: #79523f;
+  margin: 0;
+}
+
+.policy-record-count {
+  font-size: 12px;
+  color: #79523f;
+  background: #f1e5d9;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.policy-records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.policy-record {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #d8c3b2;
+  border-left: 4px solid #79523f;
+  border-radius: 10px;
+  background: #fffaf5;
+}
+
+.policy-record-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.policy-record-icon {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.policy-record-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  color: #79523f;
+  margin: 0 0 8px;
+}
+
+.policy-record-content {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #45332e;
+  margin: 0 0 10px;
+ display: -webkit-box;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+.policy-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.policy-record-order {
+  color: #79523f;
+  font-size: 11px;
+}
+
+.policy-record-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #e3efdf;
+  color: #42683b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.policy-record-status.is-hidden {
+  background: #e5ded7;
+  color: #70665e;
+}
+
+.policy-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-terms-page .policy-record-actions button {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #d8c3b2;
+  border-radius: 7px;
+  background: #f6eae0;
+  color: #79523f;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-terms-page .policy-record-actions button:hover {
+  background: #e5d6c8;
+}
+
+.admin-terms-page .policy-record-actions .policy-delete-btn {
+  background: #f9e5e2;
+  border-color: #e8bdb6;
+  color: #a33b32;
+}
+
+.admin-terms-page .policy-record-actions .policy-delete-btn:hover {
+  background: #f1cfca;
+}
+
+.policy-empty {
+  padding: 28px 16px;
+  border: 1px dashed #d8c3b2;
+  border-radius: 10px;
+  color: #79523f;
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+}
+
+/* ========================================
+   NOTICES AND FEEDBACK
+   ======================================== */
+
+#policyNotice:empty {
+  display: none;
+}
+
+#policyNotice {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #f1e5d9;
+  color: #79523f;
+}
+
+#policyNotice.success {
+  background: #e3efdf;
+  color: #42683b;
+}
+
+#policyNotice.error {
+  background: #f9e5e2;
+  color: #a33b32;
+}
+
+.policy-management-note {
+  background: #f6eae0;
+  border: 1px solid #d8c3b2;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 28px;
+}
+
+.policy-management-note strong {
+  font-size: 13px;
+  color: #79523f;
+}
+
+.policy-management-note p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #79523f;
+  margin: 8px 0 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1000px) {
+
+  .policy-editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .admin-terms-page {
+    padding: 20px 12px;
+  }
+
+  .policy-panel {
+    padding: 16px;
+  }
+
+  .policy-admin-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .admin-terms-page .policy-tab {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .policy-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .policy-panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .policy-editor {
+    padding: 16px;
+  }
+
+  .policy-preview {
+    padding: 16px;
+  }
+
+  .policy-preview-card {
+    padding: 16px;
+  }
+
+  .policy-record {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .policy-record-actions {
+    width: 100%;
+  }
+
+  .admin-terms-page .policy-record-actions button {
+    flex: 1;
+  }
+
+  .policy-form-actions {
+    flex-direction: column;
+  }
+
+  .admin-terms-page .policy-add-btn,
+  .admin-terms-page .policy-save-btn,
+  .admin-terms-page .policy-cancel-btn {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .admin-terms-page button {
+    transition: none;
+  }
+
+}

@@ -4876,4 +4876,285 @@ html[data-theme="dark"] .admin-team-page .team-required-note {
     color: var(--dark-muted);
 }
 
+
 /* END - MANAGE JOIN OUR TEAM DARK MODE */
+
+
+/* ========================================
+   MANAGE TERMS & RULES - DARK MODE
+======================================== */
+
+html[data-theme="dark"] .admin-terms-page {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Headings and descriptions */
+
+html[data-theme="dark"] .admin-terms-page h1,
+html[data-theme="dark"] .admin-terms-page h2,
+html[data-theme="dark"] .admin-terms-page h3,
+html[data-theme="dark"] .admin-terms-page h4,
+html[data-theme="dark"] .policy-admin-eyebrow {
+  color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .policy-admin-heading p,
+html[data-theme="dark"] .policy-panel-heading p,
+html[data-theme="dark"] .policy-field-hint,
+html[data-theme="dark"] .policy-required-note,
+html[data-theme="dark"] .policy-optional,
+html[data-theme="dark"] .policy-preview-note,
+html[data-theme="dark"] .policy-record-count,
+html[data-theme="dark"] .policy-record-order,
+html[data-theme="dark"] .policy-empty {
+  color: var(--dark-muted);
+}
+
+/* Main containers */
+
+html[data-theme="dark"] .policy-panel,
+html[data-theme="dark"] .policy-record,
+html[data-theme="dark"] .policy-preview-card {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-editor,
+html[data-theme="dark"] .policy-preview,
+html[data-theme="dark"] .policy-management-note {
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+/* Tabs */
+
+html[data-theme="dark"] .policy-admin-tabs {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .policy-tab {
+  background: transparent;
+  border-color: var(--dark-border);
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .policy-tab:hover {
+  background: var(--dark-surface);
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-tab.active {
+  background: var(--dark-accent);
+  border-color: var(--dark-accent);
+  color: #211b17;
+}
+
+/* Form fields */
+
+html[data-theme="dark"] .policy-field label,
+html[data-theme="dark"] .policy-visibility label {
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-field input,
+html[data-theme="dark"] .policy-field textarea {
+  background: var(--dark-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-field input::placeholder,
+html[data-theme="dark"] .policy-field textarea::placeholder {
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .policy-field input:focus,
+html[data-theme="dark"] .policy-field textarea:focus {
+  border-color: var(--dark-accent);
+  outline-color: var(--dark-accent);
+}
+
+html[data-theme="dark"] .policy-required {
+  color: #ff9a9a;
+}
+
+html[data-theme="dark"] .policy-field-hint code {
+  background: var(--dark-card);
+  color: var(--dark-heading);
+}
+
+/* Live preview */
+
+html[data-theme="dark"] .policy-preview-label {
+  color: var(--dark-heading);
+}
+
+html[data-theme="dark"] .policy-preview-content,
+html[data-theme="dark"] .policy-record-content {
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-record-icon {
+  background: var(--dark-surface);
+}
+
+/* Action buttons */
+
+html[data-theme="dark"] .policy-add-btn,
+html[data-theme="dark"] .policy-save-btn {
+  background: var(--dark-accent);
+  border-color: var(--dark-accent);
+  color: #211b17;
+}
+
+html[data-theme="dark"] .policy-add-btn:hover,
+html[data-theme="dark"] .policy-save-btn:hover {
+  background: var(--dark-heading);
+}
+
+html[data-theme="dark"] .policy-cancel-btn,
+html[data-theme="dark"] .policy-record-actions button {
+  background: var(--dark-surface);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+html[data-theme="dark"] .policy-record-actions button:hover,
+html[data-theme="dark"] .policy-cancel-btn:hover {
+  background: var(--dark-border);
+}
+
+html[data-theme="dark"] .policy-record-actions .policy-delete-btn {
+  color: #ffaaaa;
+  border-color: #875353;
+}
+
+/* Visibility status */
+
+html[data-theme="dark"] .policy-record-status,
+html[data-theme="dark"] .policy-preview-status {
+  background: #294536;
+  color: #b7e5c8;
+}
+
+html[data-theme="dark"] .policy-record-status.is-hidden,
+html[data-theme="dark"] .policy-preview-status.is-hidden {
+  background: var(--dark-surface);
+  color: var(--dark-muted);
+}
+
+/* Notifications */
+
+html[data-theme="dark"] #policyNotice.success {
+  background: #294536;
+  border-color: #476c56;
+  color: #b7e5c8;
+}
+
+html[data-theme="dark"] #policyNotice.error {
+  background: #482d2d;
+  border-color: #875353;
+  color: #ffb5b5;
+}
+
+/* Disabled controls */
+
+.admin-terms-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   ADDITIONAL RESPONSIVE PROTECTION
+======================================== */
+
+.admin-terms-page,
+.policy-panel,
+.policy-editor,
+.policy-editor-grid,
+.policy-record-info,
+.policy-preview {
+  min-width: 0;
+}
+
+.policy-record-title,
+.policy-record-content,
+.policy-preview-content {
+  overflow-wrap: anywhere;
+}
+
+.policy-preview-content {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 768px) {
+
+  .policy-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .policy-record-actions {
+    flex-wrap: wrap;
+  }
+
+  .policy-field input,
+  .policy-field textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .policy-admin-tabs {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .policy-tab {
+    width: 100%;
+  }
+
+  .policy-panel-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .policy-add-btn {
+    width: 100%;
+  }
+
+  .policy-record {
+    flex-wrap: wrap;
+  }
+
+  .policy-record-info {
+    flex: 1 1 75%;
+  }
+
+  .policy-record-actions {
+    display: flex;
+    width: 100%;
+  }
+
+  .policy-record-actions button {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  .policy-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .policy-form-actions button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+}
+

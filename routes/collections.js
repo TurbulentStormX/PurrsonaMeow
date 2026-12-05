@@ -6,6 +6,7 @@ import { diffSnapshots } from '../lib/rules.js';
 // Every item is checked against the data model (models/index.js), fields we do not know are thrown away,
 // and a few links between collections are protected (you cannot delete a room that has bookings).
 
+
 const LIST_KEYS = [
   'rooms',
   'sessions',
@@ -17,8 +18,11 @@ const LIST_KEYS = [
   'faq',
   'feedbackMessages',
   'teamDepartments',
-  'teamStaffProfiles'
+  'teamStaffProfiles',
+  'termsSections',
+  'cafeRules'
 ];
+
 
 const HH_MM = /^\d{2}:\d{2}$/;
 
@@ -470,6 +474,255 @@ export default function collectionRoutes(app, ctx) {
               };
             }
           }
+
+
+          // ========================================
+          // TERMS AND RULES VALIDATION
+          // ========================================
+
+          if (
+            key === 'termsSections' ||
+            key === 'cafeRules'
+          ) {
+
+            const isRules = key === 'cafeRules';
+
+            const prefix = isRules
+              ? 'rule-'
+              : 'term-';
+
+            const defaultCount = isRules
+              ? 11
+              : 9;
+
+
+            // Protect all original policies and rules.
+
+            for (let i = 1; i <= defaultCount; i++) {
+
+              const protectedId = prefix + i;
+
+              const record = clean.find(
+                item => item.id === protectedId
+              );
+
+              if (!record) {
+
+                return {
+                  status: 409,
+                  error: 'Default policies and rules cannot be deleted.'
+                };
+
+              }
+
+              if (record.visible !== true) {
+
+                return {
+                  status: 409,
+                  error: 'Default policies and rules must remain visible.'
+                };
+
+              }
+
+            }
+
+
+            // Validate headings and content.
+
+            const policyTitles = new Set();
+
+            const allowedPlaceholders = [
+              '{{refundRules}}',
+              '{{breakDuration}}',
+              '{{currentYear}}'
+            ];
+
+            const requiredPlaceholders = isRules
+
+              ? {}
+
+              : {
+                  'term-3': '{{refundRules}}',
+                  'term-4': '{{breakDuration}}',
+                  'term-8': '{{currentYear}}'
+                };
+
+
+            for (const record of clean) {
+
+              // Validate record identifier.
+
+              if (
+                typeof record.id !== 'string' ||
+                !record.id.startsWith(prefix) ||
+                !/^[a-zA-Z0-9-]+$/.test(record.id)
+              ) {
+
+                return {
+                  status: 400,
+                  error: 'Invalid policy identifier.'
+                };
+
+              }
+
+
+              // Remove unnecessary whitespace.
+
+              record.title = record.title.trim();
+
+              record.content = record.content.trim();
+
+              record.icon = (record.icon || '').trim();
+
+
+              // Heading is required.
+
+              if (!record.title) {
+
+                return {
+                  status: 400,
+                  error: 'Every policy must have a heading.'
+                };
+
+              }
+
+
+              // Content is required.
+
+              if (!record.content) {
+
+                return {
+                  status: 400,
+                  error: 'Every policy must have content.'
+                };
+
+              }
+
+
+              // Prevent duplicate headings.
+
+              const title = record.title.toLowerCase();
+
+              if (policyTitles.has(title)) {
+
+                return {
+                  status: 400,
+                  error: 'Policy headings must be unique.'
+                };
+
+              }
+
+              policyTitles.add(title);
+
+
+              // Validate display order.
+
+              if (
+                !Number.isInteger(record.displayOrder) ||
+                record.displayOrder < 1 ||
+                record.displayOrder > 999
+              ) {
+
+                return {
+                  status: 400,
+                  error: 'Display order must be a whole number between 1 and 999.'
+                };
+
+              }
+
+
+              // Only café rules support icons.
+
+              if (!isRules) {
+
+                record.icon = '';
+
+              }
+
+
+              // Preserve required dynamic placeholders.
+
+              const required =
+                requiredPlaceholders[record.id];
+
+              if (
+                required &&
+                !record.content.includes(required)
+              ) {
+
+                return {
+                  status: 400,
+                  error: 'Please retain the dynamic placeholder ' +
+                    required + '.'
+                };
+
+              }
+
+
+              // Preserve placeholders from existing records.
+
+              const previous = old.find(
+                item => item.id === record.id
+              );
+
+              if (previous) {
+
+                for (const placeholder of allowedPlaceholders) {
+
+                  if (
+                    previous.content.includes(placeholder) &&
+                    !record.content.includes(placeholder)
+                  ) {
+
+                    return {
+                      status: 400,
+                      error: 'Please retain the dynamic placeholder ' +
+                        placeholder + '.'
+                    };
+
+                  }
+
+                }
+
+              }
+
+
+              // Reject unknown placeholders.
+
+              const usedPlaceholders =
+                record.content.match(/\{\{[^{}]+\}\}/g) || [];
+
+              for (const placeholder of usedPlaceholders) {
+
+                if (!allowedPlaceholders.includes(placeholder)) {
+
+                  return {
+                    status: 400,
+                    error: 'Unknown dynamic placeholder: ' +
+                      placeholder
+                  };
+
+                }
+
+              }
+
+            }
+
+
+            // At least one policy must remain visible.
+
+            if (!clean.some(record => record.visible === true)) {
+
+              return {
+                status: 400,
+                error: 'At least one policy must remain visible.'
+              };
+
+            }
+
+          }
+
+
 
 
           // ========================================

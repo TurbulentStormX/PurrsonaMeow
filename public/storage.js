@@ -24,7 +24,9 @@ const ADMIN_SAVED = [
   'teamDepartments',
   'teamStaffProfiles',
   'teamVacancies',
-  'teamRecruitmentSettings'
+  'teamRecruitmentSettings',
+  'termsSections',
+  'cafeRules'
 ];
 
 const clone = x => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));

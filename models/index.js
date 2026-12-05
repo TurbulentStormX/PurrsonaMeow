@@ -228,6 +228,79 @@ export function buildModels(strict = true, instance = mongoose) {
     }, 'id'),
 
 
+    // ---- terms and conditions ----------------------------------------------------------
+
+    termsSections: make('TermSection', {
+
+      id: req(str(60)),
+
+      title: req(str(150)),
+
+      content: req(str(10000)),
+
+      icon: {
+        type: String,
+        maxlength: 20,
+        default: ''
+      },
+
+      displayOrder: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 999,
+        validate: {
+          validator: Number.isInteger,
+          message: 'Display order must be a whole number.'
+        }
+      },
+
+      visible: {
+        type: Boolean,
+        required: true,
+        default: true
+      }
+
+    }, 'id'),
+
+
+    // ---- cafe rules --------------------------------------------------------------------
+
+    cafeRules: make('CafeRule', {
+
+      id: req(str(60)),
+
+      title: req(str(150)),
+
+      content: req(str(10000)),
+
+      icon: {
+        type: String,
+        maxlength: 20,
+        default: ''
+      },
+
+      displayOrder: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 999,
+        validate: {
+          validator: Number.isInteger,
+          message: 'Display order must be a whole number.'
+        }
+      },
+
+      visible: {
+        type: Boolean,
+        required: true,
+        default: true
+      }
+
+    }, 'id'),
+
+
+
 
     // ---- staff leave ------------------------------------------------------------------
     handlerLeaves: make('Leave', {

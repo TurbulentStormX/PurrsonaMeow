@@ -1,0 +1,1833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PURRSONA MEOW - Manage Terms &amp; Rules</title>
+
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="admin-terms-design.css">
+</head>
+
+<body>
+
+  <header id="site-header" class="site-header"></header>
+
+  <div class="layout">
+
+    <nav id="side-nav" class="side-nav"></nav>
+
+    <main class="admin-terms-page">
+
+      <!-- Page Heading -->
+      <div class="policy-admin-heading">
+
+        <div class="policy-admin-eyebrow">
+          POLICIES &amp; GUIDELINES
+        </div>
+
+        <h1>Manage Terms &amp; Rules</h1>
+
+        <p>
+          Manage customer policies, café rules
+          and safety guidelines at Purrsona Meow.
+        </p>
+
+      </div>
+
+      <!-- Notification Area -->
+      <div id="policyNotice" role="status"></div>
+
+      <!-- Management Tabs -->
+      <div class="policy-admin-tabs">
+
+        <button type="button"
+                class="policy-tab active"
+                data-tab="terms"
+                aria-pressed="true">
+          Terms &amp; Conditions
+        </button>
+
+        <button type="button"
+                class="policy-tab"
+                data-tab="rules"
+                aria-pressed="false">
+          Café Rules
+        </button>
+
+      </div>
+
+      <!-- Management Panel -->
+      <section class="policy-panel">
+
+        <div class="policy-panel-heading">
+
+          <div>
+
+            <h2 id="policyPanelTitle">
+              Manage Terms &amp; Conditions
+            </h2>
+
+            <p id="policyPanelDescription">
+              Manage the policies displayed
+              on the customer-facing website.
+            </p>
+
+          </div>
+
+          <button type="button"
+                  id="addPolicy"
+                  class="policy-add-btn"
+                  disabled>
+            + Add Section
+          </button>
+
+        </div>
+
+        <!-- Policy Editor -->
+        <div id="policyEditor"
+             class="policy-editor"
+             hidden>
+
+          <h3 id="policyEditorTitle">
+            Add Section
+          </h3>
+
+          <p class="policy-required-note">
+            Fields marked with
+            <span class="policy-required">*</span>
+            are required.
+          </p>
+
+          <div class="policy-editor-grid">
+
+            <!-- Editing Form -->
+            <form id="policyForm">
+
+              <div class="policy-field">
+
+                <label for="policyTitle">
+                  Heading
+                  <span class="policy-required">*</span>
+                </label>
+
+                <input type="text"
+                       id="policyTitle"
+                       maxlength="150"
+                       placeholder="Enter heading"
+                       required>
+
+              </div>
+
+              <div class="policy-field">
+
+                <label for="policyContent">
+                  Content
+                  <span class="policy-required">*</span>
+                </label>
+
+                <textarea id="policyContent"
+                          rows="8"
+                          maxlength="10000"
+                          placeholder="Enter policy or rule content"
+                          required></textarea>
+
+                <small class="policy-field-hint">
+                  Separate paragraphs using a blank line.
+                </small>
+
+                <small class="policy-field-hint"
+                       id="policyPlaceholderHint">
+
+                  Available dynamic placeholders:
+                  <code>{{refundRules}}</code>,
+                  <code>{{breakDuration}}</code> and
+                  <code>{{currentYear}}</code>.
+
+                </small>
+
+              </div>
+
+              <div class="policy-field"
+                   id="policyIconField"
+                   hidden>
+
+                <label for="policyIcon">
+
+                  Rule Icon
+
+                  <span class="policy-optional">
+                    (Optional)
+                  </span>
+
+                </label>
+
+                <input type="text"
+                       id="policyIcon"
+                       maxlength="20"
+                       placeholder="e.g. 🐾">
+
+                <small class="policy-field-hint">
+                  Press Windows + . to select an emoji.
+                </small>
+
+              </div>
+
+              <div class="policy-field">
+
+                <label for="policyOrder">
+
+                  Display Order
+
+                  <span class="policy-required">*</span>
+
+                </label>
+
+                <input type="number"
+                       id="policyOrder"
+                       min="1"
+                       max="999"
+                       step="1"
+                       value="1"
+                       required>
+
+                <small class="policy-field-hint">
+                  Lower numbers appear first.
+                </small>
+
+              </div>
+
+              <div class="policy-visibility">
+
+                <label for="policyVisible">
+
+                  <input type="checkbox"
+                         id="policyVisible"
+                         checked>
+
+                  Visible to customers
+
+                </label>
+
+              </div>
+
+              <div class="policy-form-actions">
+
+                <button type="submit"
+                        id="savePolicy"
+                        class="policy-save-btn"
+                        disabled>
+                  Save Section
+                </button>
+
+                <button type="button"
+                        id="cancelPolicy"
+                        class="policy-cancel-btn">
+                  Cancel
+                </button>
+
+              </div>
+
+            </form>
+
+            <!-- Live Preview -->
+            <aside class="policy-preview">
+
+              <div class="policy-preview-label">
+                LIVE PREVIEW
+              </div>
+
+              <h3>Customer View</h3>
+
+              <div class="policy-preview-card">
+
+                <span id="previewPolicyIcon"
+                      class="policy-preview-icon"
+                      hidden></span>
+
+                <h4 id="previewPolicyTitle">
+                  Section Heading
+                </h4>
+
+                <div id="previewPolicyContent"
+                     class="policy-preview-content">
+                  Your content will appear here.
+                </div>
+
+              </div>
+
+              <div id="previewPolicyVisibility"
+                   class="policy-preview-status">
+                Visible to customers
+              </div>
+
+              <p class="policy-preview-note">
+                Preview your changes before saving.
+              </p>
+
+            </aside>
+
+          </div>
+
+        </div>
+
+        <!-- Existing Records -->
+        <div class="policy-records">
+
+          <div class="policy-records-heading">
+
+            <h3 id="policyRecordsTitle">
+              Existing Sections
+            </h3>
+
+            <span id="policyRecordCount"
+                  class="policy-record-count">
+              0 sections
+            </span>
+
+          </div>
+
+          <div id="policyRecordsList"
+               class="policy-records-list">
+
+            <p class="policy-empty">
+              Loading policies...
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Important Notice -->
+        <div class="policy-management-note">
+
+          <strong>Important</strong>
+
+          <p>
+            Changes to policy wording do not automatically
+            change booking restrictions, payment calculations
+            or cancellation and refund calculations.
+            Ensure all published policies remain consistent
+            with the café's actual operations.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="data.js"></script>
+  <script src="bookings.js"></script>
+  <script src="actions.js"></script>
+  <script src="layout.js"></script>
+
+  
+<script>
+
+  // ========================================
+  // POLICY MANAGEMENT STATE
+  // ========================================
+
+  let activePolicyTab = 'terms';
+  let editingPolicyId = null;
+
+  let termsSections = [];
+  let cafeRules = [];
+
+  // Saving will be enabled in Phase 4.
+  const policyPersistenceReady = true;
+  let policySaving = false;
+
+  // ========================================
+  // ELEMENT REFERENCES
+  // ========================================
+
+  const policyTabs =
+    document.querySelectorAll('.policy-tab');
+
+  const policyNotice =
+    document.getElementById('policyNotice');
+
+  const policyPanelTitle =
+    document.getElementById('policyPanelTitle');
+
+  const policyPanelDescription =
+    document.getElementById('policyPanelDescription');
+
+  const addPolicy =
+    document.getElementById('addPolicy');
+
+  const policyEditor =
+    document.getElementById('policyEditor');
+
+  const policyEditorTitle =
+    document.getElementById('policyEditorTitle');
+
+  const policyForm =
+    document.getElementById('policyForm');
+
+  const policyTitle =
+    document.getElementById('policyTitle');
+
+  const policyContent =
+    document.getElementById('policyContent');
+
+  const policyPlaceholderHint =
+    document.getElementById('policyPlaceholderHint');
+
+  const policyIcon =
+    document.getElementById('policyIcon');
+
+  const policyIconField =
+    document.getElementById('policyIconField');
+
+  const policyOrder =
+    document.getElementById('policyOrder');
+
+  const policyVisible =
+    document.getElementById('policyVisible');
+
+  const savePolicy =
+    document.getElementById('savePolicy');
+
+  const cancelPolicy =
+    document.getElementById('cancelPolicy');
+
+  const policyRecordsTitle =
+    document.getElementById('policyRecordsTitle');
+
+  const policyRecordCount =
+    document.getElementById('policyRecordCount');
+
+  const policyRecordsList =
+    document.getElementById('policyRecordsList');
+
+  const previewPolicyTitle =
+    document.getElementById('previewPolicyTitle');
+
+  const previewPolicyContent =
+    document.getElementById('previewPolicyContent');
+
+  const previewPolicyIcon =
+    document.getElementById('previewPolicyIcon');
+
+  const previewPolicyVisibility =
+    document.getElementById('previewPolicyVisibility');
+
+
+  // ========================================
+  // HELPER FUNCTIONS
+  // ========================================
+
+  function getActivePolicies() {
+
+    return activePolicyTab === 'rules'
+      ? cafeRules
+      : termsSections;
+
+  }
+
+
+  function getPolicyLabel() {
+
+    return activePolicyTab === 'rules'
+      ? 'Rule'
+      : 'Section';
+
+  }
+
+
+  function policyElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+
+      element.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+      element.textContent = text;
+
+    }
+
+    return element;
+
+  }
+
+
+  function showPolicyNotice(message, type = '') {
+
+    policyNotice.textContent = message;
+
+    policyNotice.className = type;
+
+  }
+
+
+  function clearPolicyNotice() {
+
+    policyNotice.textContent = '';
+
+    policyNotice.className = '';
+
+  }
+
+
+  function getNextPolicyOrder() {
+
+    const records = getActivePolicies();
+
+    if (!records.length) {
+
+      return 1;
+
+    }
+
+    const highestOrder = Math.max(
+
+      0,
+
+      ...records.map(record =>
+        Number(record.displayOrder) || 0
+      )
+
+    );
+
+    return Math.min(highestOrder + 1, 999);
+
+  }
+
+
+  function createPolicyId() {
+
+    const prefix = activePolicyTab === 'rules'
+      ? 'rule-'
+      : 'term-';
+
+    if (
+      window.crypto &&
+      typeof window.crypto.randomUUID === 'function'
+    ) {
+
+      return prefix + window.crypto.randomUUID();
+
+    }
+
+    return prefix +
+      Date.now() + '-' +
+      Math.random().toString(36).slice(2, 10);
+
+  }
+
+
+  // ========================================
+  // PROTECTED DEFAULT POLICIES
+  // ========================================
+
+  function isProtectedPolicy(record) {
+
+    if (!record) return false;
+
+    if (activePolicyTab === 'terms') {
+
+      return /^term-[1-9]$/.test(record.id);
+
+    }
+
+    return /^rule-(?:[1-9]|10|11)$/.test(record.id);
+
+  }
+
+
+  function confirmDiscardPolicy() {
+
+    if (policyEditor.hidden) {
+
+      return true;
+
+    }
+
+    return window.confirm(
+      'Discard unsaved changes?'
+    );
+
+  }
+
+
+  // ========================================
+  // LIVE PREVIEW
+  // ========================================
+
+  function updatePolicyPreview() {
+
+    const isRules = activePolicyTab === 'rules';
+
+    previewPolicyTitle.textContent =
+      policyTitle.value.trim() ||
+      (isRules ? 'Rule Heading' : 'Section Heading');
+
+    previewPolicyContent.textContent =
+      resolvePolicyContent(
+        policyContent.value.trim()
+      ) ||
+      'Your content will appear here.';
+
+    previewPolicyIcon.textContent =
+      isRules ? policyIcon.value.trim() : '';
+
+    previewPolicyIcon.hidden =
+      !isRules || !policyIcon.value.trim();
+
+    previewPolicyVisibility.textContent =
+      policyVisible.checked
+        ? 'Visible to customers'
+        : 'Hidden from customers';
+
+    previewPolicyVisibility.classList.toggle(
+      'is-hidden',
+      !policyVisible.checked
+    );
+
+  }
+
+
+  // ========================================
+  // RESET AND CLOSE EDITOR
+  // ========================================
+
+  function resetPolicyEditor() {
+
+    editingPolicyId = null;
+
+    policyForm.reset();
+
+    policyOrder.value = getNextPolicyOrder();
+
+    policyVisible.checked = true;
+
+    policyVisible.disabled = false;
+
+    policyEditorTitle.textContent =
+      'Add ' + getPolicyLabel();
+
+    savePolicy.textContent =
+      'Save ' + getPolicyLabel();
+
+    savePolicy.disabled =
+      !policyPersistenceReady;
+
+    updatePolicyPreview();
+
+  }
+
+
+  function closePolicyEditor() {
+
+    policyEditor.hidden = true;
+
+    resetPolicyEditor();
+
+  }
+
+
+  function revealPolicyEditor() {
+
+    policyEditor.hidden = false;
+
+    policyTitle.focus();
+
+    policyEditor.scrollIntoView({
+
+      behavior: 'smooth',
+
+      block: 'nearest'
+
+    });
+
+  }
+
+
+  // ========================================
+  // ADD NEW POLICY
+  // ========================================
+
+  function openNewPolicyEditor() {
+
+    if (!confirmDiscardPolicy()) {
+
+      return;
+
+    }
+
+    clearPolicyNotice();
+
+    resetPolicyEditor();
+
+    revealPolicyEditor();
+
+  }
+
+
+  // ========================================
+  // EDIT EXISTING POLICY
+  // ========================================
+
+  function openEditPolicyEditor(id) {
+
+    if (!confirmDiscardPolicy()) {
+
+      return;
+
+    }
+
+    const record = getActivePolicies().find(
+      item => item.id === id
+    );
+
+    if (!record) {
+
+      showPolicyNotice(
+        'The selected record could not be found.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    clearPolicyNotice();
+
+    resetPolicyEditor();
+
+    editingPolicyId = record.id;
+
+    policyTitle.value = record.title || '';
+
+    policyContent.value = record.content || '';
+
+    policyIcon.value = record.icon || '';
+
+    policyOrder.value = record.displayOrder || 1;
+
+    policyVisible.checked =
+      isProtectedPolicy(record) ||
+      record.visible === true;
+
+    policyVisible.disabled =
+      isProtectedPolicy(record);
+
+    policyEditorTitle.textContent =
+      'Edit ' + getPolicyLabel();
+
+    savePolicy.textContent = 'Save Changes';
+
+    updatePolicyPreview();
+
+    revealPolicyEditor();
+
+  }
+
+
+  // ========================================
+  // VALIDATE POLICY RECORD
+  // ========================================
+
+  function validatePolicyRecord(record, original) {
+
+    if (!record.title.trim()) {
+
+      return 'Please enter a heading.';
+
+    }
+
+    if (record.title.length > 150) {
+
+      return 'The heading must not exceed 150 characters.';
+
+    }
+
+    if (!record.content.trim()) {
+
+      return 'Please enter the policy content.';
+
+    }
+
+    if (record.content.length > 10000) {
+
+      return 'The content must not exceed 10,000 characters.';
+
+    }
+
+    if (record.icon.length > 20) {
+
+      return 'The rule icon must not exceed 20 characters.';
+
+    }
+
+    if (
+      !Number.isInteger(record.displayOrder) ||
+      record.displayOrder < 1 ||
+      record.displayOrder > 999
+    ) {
+
+      return 'Display order must be a whole number between 1 and 999.';
+
+    }
+
+    const duplicate = getActivePolicies().some(item =>
+
+      item.id !== record.id &&
+
+      item.title.trim().toLowerCase() ===
+      record.title.trim().toLowerCase()
+
+    );
+
+    if (duplicate) {
+
+      return 'A record with this heading already exists.';
+
+    }
+
+    if (
+      original &&
+      isProtectedPolicy(original) &&
+      !record.visible
+    ) {
+
+      return 'Default policies and rules must remain visible.';
+
+    }
+
+
+    // Preserve dynamic policy placeholders.
+
+    const placeholders = [
+
+      '{{refundRules}}',
+
+      '{{breakDuration}}',
+
+      '{{currentYear}}'
+
+    ];
+
+    if (original) {
+
+      for (const placeholder of placeholders) {
+
+        if (
+          original.content.includes(placeholder) &&
+          !record.content.includes(placeholder)
+        ) {
+
+          return 'Please retain the dynamic placeholder ' +
+            placeholder + '.';
+
+        }
+
+      }
+
+    }
+
+
+    // Reject unknown dynamic placeholders.
+
+    const usedPlaceholders =
+      record.content.match(/\{\{[^{}]+\}\}/g) || [];
+
+    for (const placeholder of usedPlaceholders) {
+
+      if (!placeholders.includes(placeholder)) {
+
+        return 'Unknown dynamic placeholder: ' +
+          placeholder;
+
+      }
+
+    }
+
+    return '';
+
+  }
+
+
+  // ========================================
+  // SAVE POLICY RECORDS
+  // ========================================
+
+ 
+  async function persistPolicyRecords(records) {
+
+    if (!policyPersistenceReady) {
+
+      throw new Error(
+        'Database integration is not ready yet.'
+      );
+
+    }
+
+    if (policySaving) {
+
+      throw new Error(
+        'Please wait for the current save to finish.'
+      );
+
+    }
+
+
+    // Identify the active collection.
+
+    const savingTab = activePolicyTab;
+
+    const collectionKey = savingTab === 'rules'
+      ? 'cafeRules'
+      : 'termsSections';
+
+
+    // Prevent multiple operations during saving.
+
+    policySaving = true;
+
+    const controls = [
+
+      ...policyTabs,
+
+      addPolicy,
+
+      savePolicy,
+
+      cancelPolicy,
+
+      policyTitle,
+
+      policyContent,
+
+      policyIcon,
+
+      policyOrder,
+
+      policyVisible,
+
+      ...policyRecordsList.querySelectorAll('button')
+
+    ];
+
+    const previousStates = controls.map(control => ({
+
+      control: control,
+
+      disabled: control.disabled
+
+    }));
+
+    const previousSaveLabel = savePolicy.textContent;
+
+    controls.forEach(control => {
+
+      control.disabled = true;
+
+    });
+
+    savePolicy.textContent = 'Saving...';
+
+    clearPolicyNotice();
+
+
+    try {
+
+      // Send the updated records to the server.
+
+      await api.put(
+
+        '/collection/' + collectionKey,
+
+        {
+
+          value: records
+
+        }
+
+      );
+
+
+      // Update the browser's data only after
+      // the server confirms a successful save.
+
+      DATA[collectionKey] = clone(records);
+
+
+      // Update the admin page's records.
+
+      if (savingTab === 'rules') {
+
+        cafeRules = clone(records);
+
+      } else {
+
+        termsSections = clone(records);
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        'Unable to save policy records:',
+        error
+      );
+
+      throw new Error(
+
+        error.message ||
+        'Unable to save policy changes.'
+
+      );
+
+    } finally {
+
+      // Restore the controls after saving.
+
+      policySaving = false;
+
+      previousStates.forEach(item => {
+
+        item.control.disabled = item.disabled;
+
+      });
+
+      savePolicy.textContent = previousSaveLabel;
+
+    }
+
+  }
+
+
+  // ========================================
+  // ADD OR UPDATE POLICY
+  // ========================================
+
+  async function submitPolicyForm(event) {
+
+    event.preventDefault();
+
+    if (!policyPersistenceReady) {
+
+      showPolicyNotice(
+        'Saving will be available after database integration.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    const records = getActivePolicies();
+
+    const original = editingPolicyId
+
+      ? records.find(
+          item => item.id === editingPolicyId
+        )
+
+      : null;
+
+    if (editingPolicyId && !original) {
+
+      showPolicyNotice(
+        'The selected record no longer exists.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    const record = {
+
+      id: editingPolicyId || createPolicyId(),
+
+      title: policyTitle.value.trim(),
+
+      content: policyContent.value.trim(),
+
+      icon: activePolicyTab === 'rules'
+        ? policyIcon.value.trim()
+        : '',
+
+      displayOrder: Number(policyOrder.value),
+
+      visible: original && isProtectedPolicy(original)
+        ? true
+        : policyVisible.checked
+
+    };
+
+    const validationError =
+      validatePolicyRecord(record, original);
+
+    if (validationError) {
+
+      showPolicyNotice(
+        validationError,
+        'error'
+      );
+
+      return;
+
+    }
+
+    const updatedRecords = original
+
+      ? records.map(item =>
+          item.id === record.id
+            ? record
+            : item
+        )
+
+      : [...records, record];
+
+    try {
+
+      await persistPolicyRecords(updatedRecords);
+
+      closePolicyEditor();
+
+      renderPolicyRecords();
+
+      showPolicyNotice(
+
+        getPolicyLabel() +
+          (original ? ' updated successfully.' : ' added successfully.'),
+
+        'success'
+
+      );
+
+    } catch (error) {
+
+      showPolicyNotice(
+        error.message || 'Unable to save changes.',
+        'error'
+      );
+
+    }
+
+  }
+
+
+  // ========================================
+  // SHOW OR HIDE POLICY
+  // ========================================
+
+  async function togglePolicyVisibility(id) {
+
+    if (!policyPersistenceReady) return;
+
+    const records = getActivePolicies();
+
+    const record = records.find(
+      item => item.id === id
+    );
+
+    if (!record) return;
+
+    if (isProtectedPolicy(record)) {
+
+      showPolicyNotice(
+        'Default policies and rules cannot be hidden.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    if (!confirmDiscardPolicy()) return;
+
+    const confirmed = window.confirm(
+
+      (record.visible ? 'Hide' : 'Show') +
+
+      ' "' + record.title + '"?'
+
+    );
+
+    if (!confirmed) return;
+
+    const updatedRecords = records.map(item =>
+
+      item.id === id
+
+        ? {
+
+            ...item,
+
+            visible: !item.visible
+
+          }
+
+        : item
+
+    );
+
+    if (!updatedRecords.some(item => item.visible)) {
+
+      showPolicyNotice(
+        'At least one record must remain visible.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    try {
+
+      await persistPolicyRecords(updatedRecords);
+
+      closePolicyEditor();
+
+      renderPolicyRecords();
+
+      showPolicyNotice(
+
+        getPolicyLabel() +
+          (record.visible ? ' hidden.' : ' made visible.'),
+
+        'success'
+
+      );
+
+    } catch (error) {
+
+      showPolicyNotice(
+        error.message || 'Unable to update visibility.',
+        'error'
+      );
+
+    }
+
+  }
+
+
+  // ========================================
+  // DELETE POLICY
+  // ========================================
+
+  async function deletePolicyRecord(id) {
+
+    if (!policyPersistenceReady) return;
+
+    const records = getActivePolicies();
+
+    const record = records.find(
+      item => item.id === id
+    );
+
+    if (!record) return;
+
+    if (isProtectedPolicy(record)) {
+
+      showPolicyNotice(
+        'Default policies and rules cannot be deleted.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    if (!confirmDiscardPolicy()) return;
+
+    const confirmed = window.confirm(
+
+      'Delete "' + record.title + '"?\n\n' +
+
+      'This action cannot be undone.'
+
+    );
+
+    if (!confirmed) return;
+
+    const updatedRecords = records.filter(
+      item => item.id !== id
+    );
+
+    if (!updatedRecords.some(item => item.visible)) {
+
+      showPolicyNotice(
+        'At least one record must remain visible.',
+        'error'
+      );
+
+      return;
+
+    }
+
+    try {
+
+      await persistPolicyRecords(updatedRecords);
+
+      closePolicyEditor();
+
+      renderPolicyRecords();
+
+      showPolicyNotice(
+
+        getPolicyLabel() + ' deleted successfully.',
+
+        'success'
+
+      );
+
+    } catch (error) {
+
+      showPolicyNotice(
+        error.message || 'Unable to delete the record.',
+        'error'
+      );
+
+    }
+
+  }
+
+
+  // ========================================
+  // DISPLAY EXISTING RECORDS
+  // ========================================
+
+  function renderPolicyRecords() {
+
+    const isRules = activePolicyTab === 'rules';
+
+    const records = [...getActivePolicies()].sort(
+
+      (a, b) =>
+        Number(a.displayOrder) - Number(b.displayOrder)
+
+    );
+
+    policyRecordsList.replaceChildren();
+
+    const recordLabel = isRules
+
+      ? (records.length === 1 ? 'rule' : 'rules')
+
+      : (records.length === 1 ? 'section' : 'sections');
+
+    policyRecordCount.textContent =
+      records.length + ' ' + recordLabel;
+
+
+    // Empty state
+
+    if (!records.length) {
+
+      policyRecordsList.appendChild(
+
+        policyElement(
+
+          'p',
+
+          'policy-empty',
+
+          isRules
+            ? 'No café rules have been added yet.'
+            : 'No policy sections have been added yet.'
+
+        )
+
+      );
+
+      return;
+
+    }
+
+
+    // Render each record
+
+    records.forEach(record => {
+
+      const protectedRecord =
+        isProtectedPolicy(record);
+
+      const card = policyElement(
+        'article',
+        'policy-record'
+      );
+
+
+      // Optional rule icon
+
+      if (isRules && record.icon) {
+
+        card.appendChild(
+
+          policyElement(
+            'span',
+            'policy-record-icon',
+            record.icon
+          )
+
+        );
+
+      }
+
+
+      // Record information
+
+      const info = policyElement(
+        'div',
+        'policy-record-info'
+      );
+
+      const title = policyElement(
+        'h4',
+        'policy-record-title',
+        record.title
+      );
+
+      const content = policyElement(
+        'p',
+        'policy-record-content',
+        resolvePolicyContent(record.content)
+      );
+
+
+      // Record metadata
+
+      const meta = policyElement(
+        'div',
+        'policy-record-meta'
+      );
+
+      const order = policyElement(
+        'span',
+        'policy-record-order',
+        'Display order: ' + record.displayOrder
+      );
+
+      const status = policyElement(
+        'span',
+        'policy-record-status',
+        record.visible ? 'Visible' : 'Hidden'
+      );
+
+      status.classList.toggle(
+        'is-hidden',
+        !record.visible
+      );
+
+      meta.append(order, status);
+
+
+      // Protected record indicator
+
+      if (protectedRecord) {
+
+        const protectedLabel = policyElement(
+          'span',
+          'policy-record-order',
+          '🔒 Default policy'
+        );
+
+        protectedLabel.title =
+          'This record can be edited but cannot be hidden or deleted.';
+
+        meta.appendChild(protectedLabel);
+
+      }
+
+      info.append(title, content, meta);
+
+
+      // Record action buttons
+
+      const actions = policyElement(
+        'div',
+        'policy-record-actions'
+      );
+
+
+      // Edit
+
+      const editButton = policyElement(
+        'button',
+        '',
+        'Edit'
+      );
+
+      editButton.type = 'button';
+
+      editButton.addEventListener('click', () => {
+
+        openEditPolicyEditor(record.id);
+
+      });
+
+
+      // Show or hide
+
+      const visibilityButton = policyElement(
+        'button',
+        '',
+        record.visible ? 'Hide' : 'Show'
+      );
+
+      visibilityButton.type = 'button';
+
+      visibilityButton.disabled =
+        protectedRecord || !policyPersistenceReady;
+
+      if (protectedRecord) {
+
+        visibilityButton.title =
+          'Default policies must remain visible.';
+
+      }
+
+      visibilityButton.addEventListener('click', () => {
+
+        togglePolicyVisibility(record.id);
+
+      });
+
+
+      // Delete
+
+      const deleteButton = policyElement(
+        'button',
+        'policy-delete-btn',
+        'Delete'
+      );
+
+      deleteButton.type = 'button';
+
+      deleteButton.disabled =
+        protectedRecord || !policyPersistenceReady;
+
+      if (protectedRecord) {
+
+        deleteButton.title =
+          'Default policies cannot be deleted.';
+
+      }
+
+      deleteButton.addEventListener('click', () => {
+
+        deletePolicyRecord(record.id);
+
+      });
+
+
+      // Assemble record
+
+      actions.append(
+
+        editButton,
+
+        visibilityButton,
+
+        deleteButton
+
+      );
+
+      card.append(info, actions);
+
+      policyRecordsList.appendChild(card);
+
+    });
+
+  }
+
+
+  // ========================================
+  // SWITCH MANAGEMENT TABS
+  // ========================================
+
+  function switchPolicyTab(tab) {
+
+    if (!['terms', 'rules'].includes(tab)) {
+
+      return;
+
+    }
+
+    activePolicyTab = tab;
+
+    const isRules = tab === 'rules';
+
+
+    // Update tab appearance
+
+    policyTabs.forEach(button => {
+
+      const isActive = button.dataset.tab === tab;
+
+      button.classList.toggle(
+        'active',
+        isActive
+      );
+
+      button.setAttribute(
+        'aria-pressed',
+        String(isActive)
+      );
+
+    });
+
+
+    // Update panel headings
+
+    policyPanelTitle.textContent =
+
+      isRules
+
+        ? 'Manage Café Rules'
+
+        : 'Manage Terms & Conditions';
+
+    policyPanelDescription.textContent =
+
+      isRules
+
+        ? 'Manage café rules, cat welfare and customer safety guidelines.'
+
+        : 'Manage the policies displayed on the customer-facing website.';
+
+
+    // Update buttons
+
+    addPolicy.textContent =
+      isRules ? '+ Add Rule' : '+ Add Section';
+
+    policyRecordsTitle.textContent =
+      isRules ? 'Existing Rules' : 'Existing Sections';
+
+
+    // Rule-specific fields
+
+    policyIconField.hidden = !isRules;
+
+    policyIcon.disabled = !isRules;
+
+    policyPlaceholderHint.hidden = isRules;
+
+
+    // Reset editor and render records
+
+    clearPolicyNotice();
+
+    closePolicyEditor();
+
+    renderPolicyRecords();
+
+  }
+
+
+  // ========================================
+  // EVENT LISTENERS
+  // ========================================
+
+  function initialisePolicyEvents() {
+
+
+    // Tab switching
+
+    policyTabs.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        if (
+          button.dataset.tab === activePolicyTab
+        ) {
+
+          return;
+
+        }
+
+        if (!confirmDiscardPolicy()) {
+
+          return;
+
+        }
+
+        switchPolicyTab(button.dataset.tab);
+
+      });
+
+    });
+
+
+    // Add section or rule
+
+    addPolicy.addEventListener(
+
+      'click',
+
+      openNewPolicyEditor
+
+    );
+
+
+    // Cancel editing
+
+    cancelPolicy.addEventListener('click', () => {
+
+      if (!confirmDiscardPolicy()) {
+
+        return;
+
+      }
+
+      closePolicyEditor();
+
+      clearPolicyNotice();
+
+    });
+
+
+    // Live preview
+
+    policyTitle.addEventListener(
+
+      'input',
+
+      updatePolicyPreview
+
+    );
+
+    policyContent.addEventListener(
+
+      'input',
+
+      updatePolicyPreview
+
+    );
+
+    policyIcon.addEventListener(
+
+      'input',
+
+      updatePolicyPreview
+
+    );
+
+    policyVisible.addEventListener(
+
+      'change',
+
+      updatePolicyPreview
+
+    );
+
+
+    // Save record
+
+    policyForm.addEventListener(
+
+      'submit',
+
+      submitPolicyForm
+
+    );
+
+  }
+
+
+  // ========================================
+  // INITIALISE PAGE
+  // ========================================
+
+  onDataReady(async function () {
+
+    if (!guardPage(['admin'])) return;
+
+    renderLayout('admin-terms.html');
+
+    try {
+
+      termsSections = loadTermsSections();
+
+      cafeRules = loadCafeRules();
+
+      if (
+
+        !Array.isArray(termsSections) ||
+
+        !Array.isArray(cafeRules)
+
+      ) {
+
+        throw new Error('Invalid policy data.');
+
+      }
+
+      initialisePolicyEvents();
+
+      switchPolicyTab('terms');
+
+      addPolicy.disabled = false;
+
+      savePolicy.disabled =
+        !policyPersistenceReady;
+
+    } catch (error) {
+
+      console.error(
+
+        'Unable to initialise policy management:',
+
+        error
+
+      );
+
+      showPolicyNotice(
+
+        'Unable to load policies. Please refresh the page.',
+
+        'error'
+
+      );
+
+      policyRecordsList.replaceChildren(
+
+        policyElement(
+
+          'p',
+
+          'policy-empty',
+
+          'Policy data could not be loaded.'
+
+        )
+
+      );
+
+      addPolicy.disabled = true;
+
+      savePolicy.disabled = true;
+
+    }
+
+  });
+
+</script>
+
+
+</body>
+</html>
