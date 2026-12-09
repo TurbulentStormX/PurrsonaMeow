@@ -538,19 +538,9 @@
   // PROTECTED DEFAULT POLICIES
   // ========================================
 
-  function isProtectedPolicy(record) {
-
-    if (!record) return false;
-
-    if (activePolicyTab === 'terms') {
-
-      return /^term-[1-9]$/.test(record.id);
-
-    }
-
-    return /^rule-(?:[1-9]|10|11)$/.test(record.id);
-
-  }
+ function isProtectedPolicy(record) {
+  return false;
+}
 
 
   function confirmDiscardPolicy() {

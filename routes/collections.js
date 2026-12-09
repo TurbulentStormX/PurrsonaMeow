@@ -491,42 +491,7 @@ export default function collectionRoutes(app, ctx) {
               ? 'rule-'
               : 'term-';
 
-            const defaultCount = isRules
-              ? 11
-              : 9;
-
-
-            // Protect all original policies and rules.
-
-            for (let i = 1; i <= defaultCount; i++) {
-
-              const protectedId = prefix + i;
-
-              const record = clean.find(
-                item => item.id === protectedId
-              );
-
-              if (!record) {
-
-                return {
-                  status: 409,
-                  error: 'Default policies and rules cannot be deleted.'
-                };
-
-              }
-
-              if (record.visible !== true) {
-
-                return {
-                  status: 409,
-                  error: 'Default policies and rules must remain visible.'
-                };
-
-              }
-
-            }
-
-
+            
             // Validate headings and content.
 
             const policyTitles = new Set();
